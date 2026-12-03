@@ -35,7 +35,7 @@ const AppointmentUpdateModal = ({
             <Modal.Body>
                 <Form>
                     <Form.Group controlId="appointmentDate">
-                        <Form.Label className="me-2">Date</Form.Label>
+                        <Form.Label className=" me-2">Date</Form.Label>
                         <DatePicker
                             selected={appointmentDate}
                             onChange={(date) => setAppointmentDate(date)}
@@ -44,8 +44,8 @@ const AppointmentUpdateModal = ({
                         />
                     </Form.Group>
 
-                    <Form.Group controlId="formAppointmentTime" className="mt-4">
-                        <Form.Label className="me-2">Time</Form.Label>
+                    <Form.Group controlId="appointmentTime" className="mt-4">
+                        <Form.Label className=" me-2">Time</Form.Label>
                         <DatePicker
                             selected={appointmentTime}
                             onChange={(time) => setApopintmentTime(time)}
@@ -57,6 +57,17 @@ const AppointmentUpdateModal = ({
                             className="form-control"
                             placeholderText="Select time"
                             required
+                        />
+                    </Form.Group>
+
+                    <Form.Group controlId="reason" className="mt-2">
+                        <Form.Label>Reason</Form.Label>
+                        <Form.Control
+                            as={"textarea"}
+                            rows={3}
+                            placeholder="Enter reason"
+                            value={reason}
+                            onChange={(e) => setReason(e.target.value)}
                         />
                     </Form.Group>
                 </Form>
