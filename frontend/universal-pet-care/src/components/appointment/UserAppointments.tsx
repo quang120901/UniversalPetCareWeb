@@ -5,6 +5,7 @@ import PetsTable from "../pet/PetsTable";
 import { formatAppointmentStatus, UserType } from "../utils/utilities";
 import useColorMapping from "../hooks/ColorMapping";
 import PatientActions from "../actions/PatientActions";
+import VeterinarianActions from "../actions/VeterinarianActions";
 
 const UserAppointments = ({ user, appointments }) => {
     const handlePetsUpdate = () => {    }
@@ -103,7 +104,13 @@ const UserAppointments = ({ user, appointments }) => {
 
                                 />
 
-                                
+                                <VeterinarianActions
+                                    onApprove={handleApproveAppointment}
+                                    onDecline={handleDeclineAppointment}
+                                    isDisabled={!isWaitingForApproval}
+
+
+                                />
                             </div>
                         </Accordion.Body>
                     </Accordion.Item>)
