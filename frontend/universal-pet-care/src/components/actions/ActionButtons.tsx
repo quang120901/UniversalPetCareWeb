@@ -10,14 +10,17 @@ const ActionButtons = ({
     className = "",
 }) => {
     return (
-        <Button
-            variant={variant}
-            size="sm"
-            disabled={disabled || isProcessing}
-            onClick={onClick}
-            className={className}>
-            {isProcessing ? "Processing..." : title}
-        </Button>
+        <div className="d-flex justify-content-end gap-2 mt-2 mb-2">
+            <Button
+                variant={variant}
+                size="sm"
+                disabled={disabled || isProcessing}
+                onClick={onClick}
+                className={className}>
+                {isProcessing ? "Processing..." : title}
+            </Button>
+        </div>
+        
     );
 };
 
