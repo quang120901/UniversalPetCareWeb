@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import { Accordion, Button, Col, Container, Row } from "react-bootstrap";
 import ReactDatePicker from "react-datepicker";
 import PetsTable from "../pet/PetsTable";
@@ -8,7 +8,9 @@ import PatientActions from "../actions/PatientActions";
 import VeterinarianActions from "../actions/VeterinarianActions";
 import UseMessageAlerts from "../hooks/UseMessageAlerts";
 
-const UserAppointments = ({ user, appointments }) => {
+const UserAppointments = ({ user, appointments:initialAppointments }) => {
+    const [appointments, setAppointments] = useState(initialAppointments)
+
     const handlePetsUpdate = () => {    }
     const colors = useColorMapping();
 
