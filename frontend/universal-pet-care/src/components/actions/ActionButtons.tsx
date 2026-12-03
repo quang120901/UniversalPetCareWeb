@@ -10,8 +10,15 @@ const ActionButtons = ({
     className = "",
 }) => {
     return (
-        <Button>
-            
+        <Button
+            variant={variant}
+            size="sm"
+            disabled={disabled || isProcessing}
+            onClick={onClick}
+            className={className}>
+            {isProcessing ? "Processing..." : title}
         </Button>
-    )
-}
+    );
+};
+
+export default ActionButtons;
