@@ -25,7 +25,7 @@ const PatientActions = ({ onCancel, onUpdate, isDisabled }) => {
     }
 
     return (
-        <div>
+        <section>
             <ActionButtons
             title={"Update Appointment"}
             variant={"danger"}
@@ -40,7 +40,7 @@ const PatientActions = ({ onCancel, onUpdate, isDisabled }) => {
             disabled={isDisabled}
             isProcessing={isProcessing}
             />   
-        </div>
+        </section>
     );
 };
 
