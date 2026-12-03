@@ -6,10 +6,22 @@ import { formatAppointmentStatus, UserType } from "../utils/utilities";
 import useColorMapping from "../hooks/ColorMapping";
 import PatientActions from "../actions/PatientActions";
 import VeterinarianActions from "../actions/VeterinarianActions";
+import UseMessageAlerts from "../hooks/UseMessageAlerts";
 
 const UserAppointments = ({ user, appointments }) => {
     const handlePetsUpdate = () => {    }
     const colors = useColorMapping();
+
+    const {
+    successMessage,
+    setSuccessMessage,
+    errorMessage,
+    setErrorMessage,
+    showSuccessAlert,
+    setShowSuccessAlert,
+    showErrorAlert,
+    setShowErrorAlert,
+  } = UseMessageAlerts();
 
     // For Vets:
 
