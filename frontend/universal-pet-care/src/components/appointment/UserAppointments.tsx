@@ -42,7 +42,8 @@ const UserAppointments = ({ user, appointments:initialAppointments }) => {
     const handleCancelAppointment = async(id) => {
         try {
             const response = await cancelAppointment(id);
-            setSuccessMessage(response.data.message);
+            console.log("The cancellation response: ",response);
+            setSuccessMessage(response.message);
             setShowSuccessAlert(true);
         } catch (error) {
             setErrorMessage(error.response.data.message);
