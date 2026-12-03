@@ -118,7 +118,26 @@ public class AppointmentController {
             return ResponseEntity.ok(new ApiResponse(FeedBackMessage.UPDATE_SUCCESS, appointment));    
         } catch (IllegalStateException e) {
             return ResponseEntity.status(NOT_ACCEPTABLE).body(new ApiResponse(e.getMessage(), null));
-        }
-        
+        }   
+    }
+
+    @PutMapping(UrlMapping.APPROVE_APPOINTMENT)
+    public ResponseEntity<ApiResponse> approveAppointment(@PathVariable Long id) {
+        try {
+            Appointment appointment = appointmentService.approveAppointment(id);
+            return ResponseEntity.ok(new ApiResponse(FeedBackMessage.UPDATE_SUCCESS, appointment));    
+        } catch (IllegalStateException e) {
+            return ResponseEntity.status(NOT_ACCEPTABLE).body(new ApiResponse(e.getMessage(), null));
+        }   
+    }
+
+    @PutMapping(UrlMapping.DECLINE_APPOINTMENT)
+    public ResponseEntity<ApiResponse> declineAppointment(@PathVariable Long id) {
+        try {
+            Appointment appointment = appointmentService.declineAppointment(id);
+            return ResponseEntity.ok(new ApiResponse(FeedBackMessage.UPDATE_SUCCESS, appointment));    
+        } catch (ResourceNotFoundException e) {
+            return ResponseEntity.status(NOT_FOUND).body(new ApiResponse(e.getMessage(), null));
+        }   
     }
 }
