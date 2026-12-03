@@ -20,11 +20,19 @@ const PatientActions = ({ onCancel, onUpdate, isDisabled, appointment }) => {
 
     }
 
-    const handleCloseMedal = () => {
-        setShowUpdateModal(false);
+    const handleUpdateAppointment = async(updatedAppointment) => {
+        setIsProcessing(false);
+        try {
+            await onUpdate(updatedAppointment)
+            handleCloseModal()
+        } catch (error) {
+            console.error(error)
+        }
     }
 
-    
+    const handleCloseModal = () => {
+        setShowUpdateModal(false);
+    }
 
     return (
         <React.Fragment>
@@ -49,8 +57,8 @@ const PatientActions = ({ onCancel, onUpdate, isDisabled, appointment }) => {
                 <AppointmentUpdateModal
                     show={showUpdateModal}
                     appointment={appointment}
-                    handleClose={handleCloseMedal}
-                    handleUpdate={}
+                    handleClose={handleCloseModal}
+                    handleUpdate={handleUpdateAppointment}
                 />
             )}
         </React.Fragment>
