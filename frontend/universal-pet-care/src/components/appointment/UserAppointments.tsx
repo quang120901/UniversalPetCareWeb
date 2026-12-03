@@ -39,8 +39,15 @@ const UserAppointments = ({ user, appointments:initialAppointments }) => {
 
     //Patients:
     //Cancel Appointment
-    const handleCancelAppointment = () => {
-        
+    const handleCancelAppointment = async(id) => {
+        try {
+            const response = await cancelAppointment(id);
+            setSuccessMessage(response.data.message);
+            setShowSuccessAlert(true);
+        } catch (error) {
+            setErrorMessage(error.response.data.message);
+            setShowErrorAlert(true);
+        }
     }
     //Update Appointment
     const handleUpdateAppointment = async(updatedAppointment) => {
