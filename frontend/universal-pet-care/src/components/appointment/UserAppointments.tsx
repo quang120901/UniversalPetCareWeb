@@ -95,7 +95,17 @@ const UserAppointments = ({ user, appointments }) => {
                                     />
                                 </Col>
                             </Row>
-
+                            
+                            
+                            {user && user.userType === UserType.PATIENT && (
+                                <div>
+                                    <PatientActions
+                                        onCancel={handleCancelAppointment}
+                                        onUpdate={handleUpdateAppointment}
+                                        isDisabled={!isWaitingForApproval}
+                                    />
+                                </div>
+                            )}
                             <div>
                                 <PatientActions
                                     onCancel={handleCancelAppointment}
