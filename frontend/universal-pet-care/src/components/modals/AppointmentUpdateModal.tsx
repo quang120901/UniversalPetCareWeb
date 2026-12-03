@@ -12,6 +12,20 @@ const AppointmentUpdateModal = ({
             `${appointment.appointmentDate}T${appointment.appointmentTime}`
         )
     )
+    const [reason, setReason] = useState(appointment.reason);
+
+    const handleSubmit = () => {
+        const updatedAppointment = {
+            ...appointment,
+            appointmentDate: appointmentDate.toISOString().split("T")[0],
+            appointmentTime: appointmentTime
+                .toTimeString()
+                .split(" ")[0]
+                .substring(0, 5),
+            reason,
+        };
+        handleUpdate(updatedAppointment);
+    };
 
     return (
         <div>
