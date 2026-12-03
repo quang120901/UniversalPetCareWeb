@@ -26,7 +26,7 @@ const VeterinarianActions = ({ onApprove, onDecline, isDisabled }) => {
     }
 
     return (
-        <section>
+        <section className="d-flex justify-content-end gap-2 mt-2 mb-2">
             <ActionButtons
             title={"Approve Appointment"}
             variant={"success"}
