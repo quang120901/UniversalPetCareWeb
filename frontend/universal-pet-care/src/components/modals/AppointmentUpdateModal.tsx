@@ -18,10 +18,7 @@ const AppointmentUpdateModal = ({
         const updatedAppointment = {
             ...appointment,
             appointmentDate: appointmentDate.toISOString().split("T")[0],
-            appointmentTime: appointmentTime
-                .toTimeString()
-                .split(" ")[0]
-                .substring(0, 5),
+            appointmentTime: appointmentTime.toTimeString().split(" ")[0].substring(0, 5),
             reason,
         };
         handleUpdate(updatedAppointment);
