@@ -12,7 +12,7 @@ const PatientActions = ({ onCancel, onUpdate, isDisabled, appointment }) => {
             if (actionType === "Update") {
                 setShowUpdateModal(true);
             } else {
-                onCancel();
+                onCancel(appointment.id);
             }
         } catch (error) {
             console.error(error);
@@ -42,14 +42,12 @@ const PatientActions = ({ onCancel, onUpdate, isDisabled, appointment }) => {
                     variant={"warning"}
                     onClick={() => handleActionClick("Update")}
                     disabled={isDisabled}
-                    isProcessing={isProcessing}
                 />
                 <ActionButtons
                     title={"Cancel Appointment"}
                     variant={"danger"}
-                    onClick={() => handleActionClick("Cancel")}
+                    onClick={() => onCancel(appointment.id)}
                     disabled={isDisabled}
-                    isProcessing={isProcessing}
                 />
             </section>
 
