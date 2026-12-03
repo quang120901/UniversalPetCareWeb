@@ -7,7 +7,7 @@ import useColorMapping from "../hooks/ColorMapping";
 import PatientActions from "../actions/PatientActions";
 import VeterinarianActions from "../actions/VeterinarianActions";
 import UseMessageAlerts from "../hooks/UseMessageAlerts";
-import { updateAppointment } from "./AppointmentService";
+import { cancelAppointment, updateAppointment } from "./AppointmentService";
 
 const UserAppointments = ({ user, appointments:initialAppointments }) => {
     const [appointments, setAppointments] = useState(initialAppointments)
