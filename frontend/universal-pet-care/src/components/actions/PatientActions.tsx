@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import ActionButtons from "./ActionButtons";
 
 const PatientActions = ({ onCancel, onUpdate, isDisabled }) => {
     const [isProcessing, setIsProcessing] = useState(false);
@@ -25,7 +26,13 @@ const PatientActions = ({ onCancel, onUpdate, isDisabled }) => {
 
     return (
         <div>
-
+            <ActionButtons
+            title={"Cancel"}
+            variant={"danger"}
+            onClick={() => handleActionClick("Cancel")}
+            disabled={isDisabled}
+            isProcessing={isProcessing}
+        />
         </div>
     );
 };
