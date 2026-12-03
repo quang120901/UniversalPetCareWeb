@@ -9,6 +9,27 @@ const UserAppointments = ({ user, appointments }) => {
     const handlePetsUpdate = () => {    }
     const colors = useColorMapping();
 
+    // For Vets:
+
+    // Approve Appointment
+    const handleApproveAppointment = () => {
+
+    }
+    //Decline Appointment
+    const handleDeclineAppointment = () => {
+        
+    }
+
+    //Patients:
+    //Cancel Appointment
+    const handleCancelAppointment = () => {
+        
+    }
+    //Update Appointment
+    const handleUpdateAppointment = () => {
+        
+    }
+
     return (
         <Container className="p-5">
             <Accordion className="mt-4 mb-5">
@@ -74,12 +95,7 @@ const UserAppointments = ({ user, appointments }) => {
                             </Row>
 
                             <div>
-                                <Button variant="warning" size="sm">
-                                    Update appointment
-                                </Button>
-                                <Button variant="danger" size="sm" className="ms-2">
-                                    Cancel appointment
-                                </Button>
+                            
                             </div>
                         </Accordion.Body>
                     </Accordion.Item>)
