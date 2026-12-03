@@ -37,3 +37,25 @@ export async function cancelAppointment(appointmentId) {
     throw error;
   }
 }
+
+export async function approveAppointment(appointmentId) {
+  try {
+    const response = await api.put(
+      `/appointments/appointment/${appointmentId}/approve`
+    );
+    return response.data;
+  } catch (error) {
+    throw error;
+  }
+}
+
+export async function declineAppointment(appointmentId) {
+  try {
+    const response = await api.put(
+      `/appointments/appointment/${appointmentId}/decline`
+    );
+    return response.data;
+  } catch (error) {
+    throw error;
+  }
+}
