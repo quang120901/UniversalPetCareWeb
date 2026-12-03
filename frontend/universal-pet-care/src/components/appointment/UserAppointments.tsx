@@ -4,6 +4,7 @@ import ReactDatePicker from "react-datepicker";
 import PetsTable from "../pet/PetsTable";
 import { formatAppointmentStatus, UserType } from "../utils/utilities";
 import useColorMapping from "../hooks/ColorMapping";
+import PatientActions from "../actions/PatientActions";
 
 const UserAppointments = ({ user, appointments }) => {
     const handlePetsUpdate = () => {    }
@@ -95,7 +96,14 @@ const UserAppointments = ({ user, appointments }) => {
                             </Row>
 
                             <div>
-                            
+                                <PatientActions
+                                    onCancel={handleCancelAppointment}
+                                    onUpdate={handleUpdateAppointment}
+                                    isDisabled={!isWaitingForApproval}
+
+                                />
+
+                                
                             </div>
                         </Accordion.Body>
                     </Accordion.Item>)
