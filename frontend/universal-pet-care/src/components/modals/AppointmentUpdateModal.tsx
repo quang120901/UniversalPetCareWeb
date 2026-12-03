@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Form, Modal } from "react-bootstrap";
+import { Button, Form, Modal } from "react-bootstrap";
 import DatePicker from "react-datepicker";
 
 const AppointmentUpdateModal = ({
@@ -72,6 +72,15 @@ const AppointmentUpdateModal = ({
                     </Form.Group>
                 </Form>
             </Modal.Body>
+
+            <Modal.Footer>
+                <Button variant="secondary" onClick={handleClose}>
+                    Close
+                </Button>
+                <Button variant="info" onClick={handleSubmit}>
+                    Save Update
+                </Button>
+            </Modal.Footer>
         </Modal>
     )
 }
