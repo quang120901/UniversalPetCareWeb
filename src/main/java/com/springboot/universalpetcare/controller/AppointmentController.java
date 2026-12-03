@@ -110,4 +110,15 @@ public class AppointmentController {
             return ResponseEntity.status(NOT_ACCEPTABLE).body(new ApiResponse(e.getMessage(), null));
         }
     }
+    
+    @PutMapping(UrlMapping.CANCEL_APPOINTMENT)
+    public ResponseEntity<ApiResponse> cancelAppointment(@PathVariable Long id) {
+        try {
+            Appointment appointment = appointmentService.cancelAppointment(id);
+            return ResponseEntity.ok(new ApiResponse(FeedBackMessage.UPDATE_SUCCESS, appointment));    
+        } catch (IllegalStateException e) {
+            return ResponseEntity.status(NOT_ACCEPTABLE).body(new ApiResponse(e.getMessage(), null));
+        }
+        
+    }
 }
