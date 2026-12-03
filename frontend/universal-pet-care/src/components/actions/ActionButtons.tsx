@@ -10,7 +10,6 @@ const ActionButtons = ({
     className = "",
 }) => {
     return (
-        <div className="d-flex justify-content-end gap-2 mt-2 mb-2">
             <Button
                 variant={variant}
                 size="sm"
@@ -19,8 +18,6 @@ const ActionButtons = ({
                 className={className}>
                 {isProcessing ? "Processing..." : title}
             </Button>
-        </div>
-        
     );
 };
 
