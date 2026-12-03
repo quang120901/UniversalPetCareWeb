@@ -29,13 +29,30 @@ const UserAppointments = ({ user, appointments:initialAppointments }) => {
     // For Vets:
 
     // Approve Appointment
-    const handleApproveAppointment = () => {
-
+    const handleDeclineAppointment = async(appointmentId) => {
+        try {
+            const response = await declineAppointment(appointmentId);
+            console.log("The cancellation response: ",response);
+            setSuccessMessage(response.message);
+            setShowSuccessAlert(true);
+        } catch (error) {
+            setErrorMessage(error.response.data.message);
+            setShowErrorAlert(true);
+        }
     }
     //Decline Appointment
-    const handleDeclineAppointment = () => {
-        
+    const handleApproveAppointment = async(appointmentId) => {
+        try {
+            const response = await approveAppointment(appointmentId);
+            console.log("The cancellation response: ",response);
+            setSuccessMessage(response.message);
+            setShowSuccessAlert(true);
+        } catch (error) {
+            setErrorMessage(error.response.data.message);
+            setShowErrorAlert(true);
+        }
     }
+
 
     //Patients:
     //Cancel Appointment
