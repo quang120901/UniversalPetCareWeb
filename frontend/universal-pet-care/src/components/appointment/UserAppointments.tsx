@@ -96,7 +96,6 @@ const UserAppointments = ({ user, appointments }) => {
                                 </Col>
                             </Row>
                             
-                            
                             {user && user.userType === UserType.PATIENT && (
                                 <div>
                                     <PatientActions
@@ -106,22 +105,16 @@ const UserAppointments = ({ user, appointments }) => {
                                     />
                                 </div>
                             )}
-                            <div>
-                                <PatientActions
-                                    onCancel={handleCancelAppointment}
-                                    onUpdate={handleUpdateAppointment}
-                                    isDisabled={!isWaitingForApproval}
 
-                                />
-
-                                <VeterinarianActions
-                                    onApprove={handleApproveAppointment}
-                                    onDecline={handleDeclineAppointment}
-                                    isDisabled={!isWaitingForApproval}
-
-
-                                />
-                            </div>
+                            {user && user.userType === UserType.VET && (
+                                <div>
+                                    <VeterinarianActions
+                                        onApprove={handleApproveAppointment}
+                                        onDecline={handleDeclineAppointment}
+                                        isDisabled={!isWaitingForApproval}
+                                    />
+                                </div>
+                            )}
                         </Accordion.Body>
                     </Accordion.Item>)
                 })}
