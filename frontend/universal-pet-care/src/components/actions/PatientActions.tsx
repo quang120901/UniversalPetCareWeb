@@ -27,12 +27,19 @@ const PatientActions = ({ onCancel, onUpdate, isDisabled }) => {
     return (
         <div>
             <ActionButtons
-            title={"Cancel"}
+            title={"Update Appointment"}
+            variant={"danger"}
+            onClick={() => handleActionClick("Update")}
+            disabled={isDisabled}
+            isProcessing={isProcessing}
+            />
+            <ActionButtons
+            title={"Cancel Appointment"}
             variant={"danger"}
             onClick={() => handleActionClick("Cancel")}
             disabled={isDisabled}
             isProcessing={isProcessing}
-        />
+            />   
         </div>
     );
 };
