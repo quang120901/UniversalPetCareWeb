@@ -16,8 +16,8 @@ const useColorMapping = () => {
             pending: rootStyle.getPropertyValue("--color-pending"),
             approved: rootStyle.getPropertyValue("--color-approved"),
             default: rootStyle.getPropertyValue("--color-default"),
-        })
-    })
+        });
+    }, [])
 
     return (
         <div>
