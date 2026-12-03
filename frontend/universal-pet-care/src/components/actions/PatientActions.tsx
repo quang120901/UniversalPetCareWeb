@@ -28,7 +28,7 @@ const PatientActions = ({ onCancel, onUpdate, isDisabled }) => {
         <section>
             <ActionButtons
             title={"Update Appointment"}
-            variant={"danger"}
+            variant={"warning"}
             onClick={() => handleActionClick("Update")}
             disabled={isDisabled}
             isProcessing={isProcessing}
