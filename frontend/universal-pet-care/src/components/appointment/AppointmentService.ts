@@ -14,4 +14,15 @@ export async function bookAppointment(senderId, recipientId, appointmentRequest)
   
 }
 
-/*   `/appointments/book-appointment/${senderId}/${recipientId}` */
+export const updateAppointment = async (appointmentId, appointmentData) => {
+  try {
+    const response = await api.put(
+      `appointments/appointment/${appointmentId}/update`,
+      appointmentData
+    );
+    console.log("Two :", response.data.message);
+    return response;
+  } catch (error) {
+    throw error;
+  }
+}
