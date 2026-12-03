@@ -1,46 +1,47 @@
 import React, { useState } from "react";
 import ActionButtons from "./ActionButtons";
 
-const VeterinarianActions = ({ onCancel, onUpdate, isDisabled }) => {
+const VeterinarianActions = ({ onApprove, onDecline, isDisabled }) => {
     const [isProcessing, setIsProcessing] = useState(false);
+
     const handleActionClick = (actionType) => {
         setIsProcessing(true);
-        if(actionType === "Update") {
-            onUpdate()
+        if(actionType === "Approve") {
+            onApprove()
                 .then(() => {
-                    setIsProcessing(false); // Reset loading state on success
+                    setIsProcessing(false);
                 })
                 .catch(() => {
-                    setIsProcessing(false); // Reset loading state on failure
+                    setIsProcessing(false);
                 });
         } else {
-            onCancel()
+            onDecline()
                 .then(() => {
-                    setIsProcessing(false); // Reset loading state on success
+                    setIsProcessing(false);
                 })
                 .catch(() => {
-                    setIsProcessing(false); // Reset loading state on failure
+                    setIsProcessing(false);
                 });
         }
     }
 
     return (
-        <div>
+        <section>
             <ActionButtons
-            title={"Update Appointment"}
-            variant={"danger"}
-            onClick={() => handleActionClick("Update")}
+            title={"Approve Appointment"}
+            variant={"success"}
+            onClick={() => handleActionClick("Approve")}
             disabled={isDisabled}
             isProcessing={isProcessing}
             />
             <ActionButtons
-            title={"Cancel Appointment"}
-            variant={"danger"}
-            onClick={() => handleActionClick("Cancel")}
+            title={"Decline Appointment"}
+            variant={"secondary"}
+            onClick={() => handleActionClick("Decline")}
             disabled={isDisabled}
             isProcessing={isProcessing}
             />   
-        </div>
+        </section>
     );
 };
 
