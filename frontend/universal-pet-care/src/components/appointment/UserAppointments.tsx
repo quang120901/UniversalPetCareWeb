@@ -36,6 +36,7 @@ const UserAppointments = ({ user, appointments:initialAppointments }) => {
             setSuccessMessage(response.message);
             setShowSuccessAlert(true);
         } catch (error) {
+            console.log("The cancellation error: ",error);
             setErrorMessage(error.response.data.message);
             setShowErrorAlert(true);
         }
@@ -48,6 +49,7 @@ const UserAppointments = ({ user, appointments:initialAppointments }) => {
             setSuccessMessage(response.message);
             setShowSuccessAlert(true);
         } catch (error) {
+            console.log("The decline error: ",error);
             setErrorMessage(error.response.data.message);
             setShowErrorAlert(true);
         }
