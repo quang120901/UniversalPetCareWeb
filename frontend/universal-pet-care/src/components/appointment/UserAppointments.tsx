@@ -28,8 +28,25 @@ const UserAppointments = ({ user, appointments }) => {
         
     }
     //Update Appointment
-    const handleUpdateAppointment = () => {
-        
+    const handleUpdateAppointment = async(updatedAppointment) => {
+        try {
+            const result = await updateAppointment(
+                updatedAppointment.id,
+                updatedAppointment
+            );
+            setAppointments(
+                appointments.map((appointment) =>
+                    appointment.id === updatedAppointment.id
+                        ? updatedAppointment
+                        : appointment       
+            )
+            );
+            console.log("The result from update :", result);
+            setSuccessMessage(result.data.message);
+            setShowSuccessAlert(true);
+        } catch (error) {
+            console.error(error);
+        }
     }
 
     return (
