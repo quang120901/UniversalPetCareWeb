@@ -11,7 +11,15 @@ const PatientActions = ({ onCancel, onUpdate, isDisabled }) => {
                 })
                 .catch(() => {
                     setIsProcessing(false); // Reset loading state on failure
+                });
+        } else {
+            onCancel()
+                .then(() => {
+                    setIsProcessing(false); // Reset loading state on success
                 })
+                .catch(() => {
+                    setIsProcessing(false); // Reset loading state on failure
+                });
         }
     }
 
