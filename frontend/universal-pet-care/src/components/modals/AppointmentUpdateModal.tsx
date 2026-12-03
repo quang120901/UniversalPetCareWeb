@@ -1,4 +1,6 @@
 import React, { useState } from "react";
+import { Form, Modal } from "react-bootstrap";
+import DatePicker from "react-datepicker";
 
 const AppointmentUpdateModal = ({
     show,
@@ -25,9 +27,25 @@ const AppointmentUpdateModal = ({
     };
 
     return (
-        <div>
+        <Modal>
+            <Modal.Header>
+                <Modal.Title>Update Appointment</Modal.Title>
+            </Modal.Header>
 
-        </div>
+            <Modal.Body>
+                <Form>
+                    <Form.Group controlId="appointmentDate">
+                        <Form.Label className="me-2">Date</Form.Label>
+                        <DatePicker
+                            selected={appointmentDate}
+                            onChange={(date) => setAppointmentDate(date)}
+                            dateFormat='yyyy-MM-dd'
+                            className="form-control"
+                        />
+                    </Form.Group>
+                </Form>
+            </Modal.Body>
+        </Modal>
     )
 }
 
