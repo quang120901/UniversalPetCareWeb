@@ -26,3 +26,14 @@ export const updateAppointment = async (appointmentId, appointmentData) => {
     throw error;
   }
 }
+
+export async function cancelAppointment(appointmentId) {
+  try {
+    const response = await api.put(
+      `/appointments/appointment/${appointmentId}/cancel`
+    );
+    return response.data;
+  } catch (error) {
+    throw error;
+  }
+}
