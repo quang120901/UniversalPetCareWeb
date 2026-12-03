@@ -27,8 +27,8 @@ const AppointmentUpdateModal = ({
     };
 
     return (
-        <Modal>
-            <Modal.Header>
+        <Modal show={show} onHide={handleClose}>
+            <Modal.Header closeButton>
                 <Modal.Title>Update Appointment</Modal.Title>
             </Modal.Header>
 
