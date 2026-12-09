@@ -10,6 +10,8 @@ import UseMessageAlerts from "../hooks/UseMessageAlerts";
 import { approveAppointment, cancelAppointment, declineAppointment, updateAppointment } from "./AppointmentService";
 import UserInformation from "../common/UserInformation";
 import { Link, useParams } from "react-router-dom";
+import AlertMessage from "../common/AlertMessage";
+import AppointmentFilter from "./AppointmentFilter";
 
 const UserAppointments = ({ user, appointments:initialAppointments }) => {
     const [appointments, setAppointments] = useState(initialAppointments)
@@ -119,7 +121,15 @@ const UserAppointments = ({ user, appointments:initialAppointments }) => {
     }, [selectedStatus, appointments])
 
     return (
-        <Container className="p-5">
+        <Container className="p-3">
+            {showSuccessAlert && (
+                <AlertMessage type={"success"} message={successMessage} />
+            )}
+            {showErrorAlert && (
+                <AlertMessage type={"danger"} message={errorMessage} />
+            )}
+
+            <AppointmentFilter onClearFilters={handleClearFilter} statuses={statuses}/>
             <Accordion className="mt-4 mb-5">
                 {appointments.map((appointment, index) => {
                     const formattedStatus = formatAppointmentStatus(appointment.status);
