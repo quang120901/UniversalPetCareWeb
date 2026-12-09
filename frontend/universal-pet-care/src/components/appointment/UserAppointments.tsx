@@ -157,7 +157,10 @@ const UserAppointments = ({ user, appointments:initialAppointments }) => {
                                 </Col>
 
                                 {isApproved && (
-                                    <UserInformation userType={user.userType} appointment={appointment}/>
+                                    <UserInformation
+                                        userType={user.userType} 
+                                        appointment={appointment}
+                                    />
                                 )}
                             </Row>
                             
