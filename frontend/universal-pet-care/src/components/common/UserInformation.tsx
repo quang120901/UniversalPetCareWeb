@@ -22,6 +22,11 @@ const UserInformation = ({ userType, appointment}) => {
                         Name: Dr. {appointment.veterinarian.firstName}{" "}
                         {appointment.veterinarian.lastName}
                     </p>
+                    <p className="text-info">
+                        Specialization: {appointment.veterinarian.specialization}
+                    </p>
+                    <p>Email: {appointment.veterinarian.email}</p>
+                    <p>Phone Number: {appointment.veterinarian.phoneNumber}</p>
                 </React.Fragment>
             )}
 
