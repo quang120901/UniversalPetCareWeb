@@ -9,6 +9,7 @@ import VeterinarianActions from "../actions/VeterinarianActions";
 import UseMessageAlerts from "../hooks/UseMessageAlerts";
 import { approveAppointment, cancelAppointment, declineAppointment, updateAppointment } from "./AppointmentService";
 import UserInformation from "../common/UserInformation";
+import { Link, useParams } from "react-router-dom";
 
 const UserAppointments = ({ user, appointments:initialAppointments }) => {
     const [appointments, setAppointments] = useState(initialAppointments)
@@ -26,6 +27,8 @@ const UserAppointments = ({ user, appointments:initialAppointments }) => {
     showErrorAlert,
     setShowErrorAlert,
   } = UseMessageAlerts();
+
+    const{recipientId} = useParams()
 
     // For Vets:
 
@@ -163,6 +166,8 @@ const UserAppointments = ({ user, appointments:initialAppointments }) => {
                                     />
                                 )}
                             </Row>
+
+                            <Link to={`/book-appointment/${recipientId}/new-appointment`}>Book New Appointment</Link>
                             
                             {user && user.userType === UserType.PATIENT && (
                                 <div>
