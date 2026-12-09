@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Accordion, Button, Col, Container, Row } from "react-bootstrap";
 import ReactDatePicker from "react-datepicker";
 import PetsTable from "../pet/PetsTable";
@@ -107,6 +107,16 @@ const UserAppointments = ({ user, appointments:initialAppointments }) => {
     }
 
     const statuses = Array.from(new Set(appointments.map((appointment) => appointment.status)))
+
+    useEffect(() => {
+        let filter = appointments;
+        if(selectedStatus && selectedStatus !== "all") {
+            filter = appointments.filter(
+                (appointment) => appointment.status === selectedStatus
+            )
+        }
+        setFilteredAppointments(filter);
+    }, [selectedStatus, appointments])
 
     return (
         <Container className="p-5">
