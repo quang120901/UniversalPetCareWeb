@@ -8,6 +8,7 @@ import PatientActions from "../actions/PatientActions";
 import VeterinarianActions from "../actions/VeterinarianActions";
 import UseMessageAlerts from "../hooks/UseMessageAlerts";
 import { approveAppointment, cancelAppointment, declineAppointment, updateAppointment } from "./AppointmentService";
+import UserInformation from "../common/UserInformation";
 
 const UserAppointments = ({ user, appointments:initialAppointments }) => {
     const [appointments, setAppointments] = useState(initialAppointments)
@@ -96,11 +97,12 @@ const UserAppointments = ({ user, appointments:initialAppointments }) => {
             <Accordion className="mt-4 mb-5">
                 {appointments.map((appointment, index) => {
                     const formattedStatus = formatAppointmentStatus(appointment.status);
+
                     const statusColor = colors[formattedStatus] || colors["default"];
 
-
-
                     const isWaitingForApproval = formattedStatus === "waiting-for-approval";
+
+                    const isApproved = formattedStatus === "approved";
 
                     return(<Accordion.Item eventKey={index} key={index} className="mb-2">
                         <Accordion.Header>
@@ -153,6 +155,10 @@ const UserAppointments = ({ user, appointments:initialAppointments }) => {
                                         isPatient={user.userType === UserType.PATIENT}
                                     />
                                 </Col>
+
+                                {isApproved && (
+                                    <UserInformation userType={user.userType} appointment={appointment}/>
+                                )}
                             </Row>
                             
                             {user && user.userType === UserType.PATIENT && (
