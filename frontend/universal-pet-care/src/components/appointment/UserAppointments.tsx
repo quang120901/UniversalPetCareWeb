@@ -14,6 +14,9 @@ import { Link, useParams } from "react-router-dom";
 const UserAppointments = ({ user, appointments:initialAppointments }) => {
     const [appointments, setAppointments] = useState(initialAppointments)
 
+    const [selectedStatus, setSelectedStatus] = useState("");
+    const [filteredAppointments, setFilteredAppointments] = useState([]);
+
     const handlePetsUpdate = () => {    }
     const colors = useColorMapping();
 
