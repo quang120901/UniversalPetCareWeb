@@ -1,5 +1,6 @@
 import React from "react";
-import { Col, Container, Form, InputGroup, Row } from "react-bootstrap";
+import { Button, Col, Container, Form, InputGroup, Row } from "react-bootstrap";
+import { formatAppointmentStatus } from "../utils/utilities";
 
 const AppointmentFilter = ({
     statuses = [],
@@ -21,10 +22,16 @@ const AppointmentFilter = ({
                                     <option value="all">all</option>
                                     {statuses.map((status, index) => (
                                         <option key={index} value={status}>
-                                            {status}
+                                            {formatAppointmentStatus(status)}
                                         </option>
                                     ))}
                                 </Form.Select>
+                                <Button
+                                    variant="secondary"
+                                    type="button"
+                                    onClick={onClearFilters}>
+                                    Clear filter
+                                </Button>
                             </InputGroup>
                         </Form.Group>
                     </Form>
