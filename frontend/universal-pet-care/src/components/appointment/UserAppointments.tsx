@@ -98,6 +98,16 @@ const UserAppointments = ({ user, appointments:initialAppointments }) => {
         }
     }
 
+    const onSelectStatus = (status) => {
+        setSelectedStatus(status);
+    }
+
+    const handleClearFilter = () => {
+        setSelectedStatus("all");
+    }
+
+    const statuses = Array.from(new Set(appointments.map((appointment) => appointment.status)))
+
     return (
         <Container className="p-5">
             <Accordion className="mt-4 mb-5">
