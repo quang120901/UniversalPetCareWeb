@@ -129,7 +129,10 @@ const UserAppointments = ({ user, appointments:initialAppointments }) => {
                 <AlertMessage type={"danger"} message={errorMessage} />
             )}
 
-            <AppointmentFilter onClearFilters={handleClearFilter} statuses={statuses}/>
+            <AppointmentFilter 
+                onClearFilters={handleClearFilter} 
+                statuses={statuses} 
+                onSelectStatus={onSelectStatus}/>
             <Accordion className="mt-4 mb-5">
                 {appointments.map((appointment, index) => {
                     const formattedStatus = formatAppointmentStatus(appointment.status);
