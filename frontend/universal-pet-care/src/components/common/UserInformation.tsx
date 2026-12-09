@@ -6,16 +6,20 @@ const UserInformation = ({ userType, appointment}) => {
             <h5>{userType === "VET" ? "Patient " : "Veterinarian "} Information</h5>
             {userType === "VET" ? (
                 <React.Fragment>
-                    <p className="text-info">Appointment No: {appointment.appointmentNo}</p>
+                    <p className="text-info">
+                        Appointment No: {appointment.appointmentNo}
+                    </p>
                     <p>
                         Name: {appointment.patient.firstName} {appointment.patient.lastName}
                     </p>
                     <p>Email: {appointment.patient.email}</p>
-                    <p className="text-primary">Phone Number: {appointment.patient.phoneNumber}</p>
+                    <p className="text-primary">
+                        Phone Number: {appointment.patient.phoneNumber}
+                    </p>
                 </React.Fragment>
             ) : (
                 <React.Fragment>
-                    <p className="text-primary">
+                    <p className="text-info">
                         Appointment No: {appointment.appointmentNo}
                     </p>
                     <p>
@@ -31,7 +35,6 @@ const UserInformation = ({ userType, appointment}) => {
                     </p>
                 </React.Fragment>
             )}
-
         </div>
     )
 }
