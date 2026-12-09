@@ -167,7 +167,11 @@ const UserAppointments = ({ user, appointments:initialAppointments }) => {
                                 )}
                             </Row>
 
-                            <Link to={`/book-appointment/${recipientId}/new-appointment`}>Book New Appointment</Link>
+                            {user.userType === UserType.PATIENT && (
+                                <Link to={`/book-appointment/${recipientId}/new-appointment`}>
+                                    Book New Appointment
+                                </Link>
+                            )}
                             
                             {user && user.userType === UserType.PATIENT && (
                                 <div>
