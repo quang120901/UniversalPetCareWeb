@@ -1,8 +1,29 @@
 import React from "react";
 
-const UserInformation = ({}) => {
+const UserInformation = ({ userType, appointment}) => {
     return (
-        <div>
+        <div className="mt-2 mb-2" style={{ backgroundColor: "whiteSmoke" }}>
+            <h5>{userType === "VET" ? "Patient " : "Veterinarian "} Information</h5>
+            {userType === "VET" ? (
+                <React.Fragment>
+                    <p>Appointment No: {appointment.appointmentNo}</p>
+                    <p>
+                        Name: {appointment.patient.firstName} {appointment.patient.lastName}
+                    </p>
+                    <p>Email: {appointment.patient.email}</p>
+                    <p>Phone Number: {appointment.patient.phoneNumber}</p>
+                </React.Fragment>
+            ) : (
+                <React.Fragment>
+                    <p className="text-primary">
+                        Appointment No: {appointment.appointmentNo}
+                    </p>
+                    <p>
+                        Name: Dr. {appointment.veterinarian.firstName}{" "}
+                        {appointment.veterinarian.lastName}
+                    </p>
+                </React.Fragment>
+            )}
 
         </div>
     )
