@@ -13,7 +13,7 @@ const UserInformation = ({ userType, appointment}) => {
                         Name: {appointment.patient.firstName} {appointment.patient.lastName}
                     </p>
                     <p>Email: {appointment.patient.email}</p>
-                    <p className="text-primary">
+                    <p className="text-info">
                         Phone Number: {appointment.patient.phoneNumber}
                     </p>
                 </React.Fragment>
@@ -30,7 +30,7 @@ const UserInformation = ({ userType, appointment}) => {
                         Specialization: {appointment.veterinarian.specialization}
                     </p>
                     <p>Email: {appointment.veterinarian.email}</p>
-                    <p className="text-primary">
+                    <p className="text-info">
                         Phone Number: {appointment.veterinarian.phoneNumber}
                     </p>
                 </React.Fragment>
