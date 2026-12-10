@@ -36,3 +36,12 @@ export const updatePet = async (petId, updatedPet) => {
     throw error
   }
 }
+
+export const deletePet = async (id) => {
+  try {
+    const response = await api.delete(`/pets/pet/${id}/delete`);
+    return response.data;
+  } catch (error) {
+    throw error
+  }
+}
