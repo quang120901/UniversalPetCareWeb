@@ -7,7 +7,7 @@ import useColorMapping from "../hooks/ColorMapping";
 import PatientActions from "../actions/PatientActions";
 import VeterinarianActions from "../actions/VeterinarianActions";
 import UseMessageAlerts from "../hooks/UseMessageAlerts";
-import { approveAppointment, cancelAppointment, declineAppointment, updateAppointment } from "./AppointmentService";
+import { approveAppointment, cancelAppointment, declineAppointment, getAppointmentById, updateAppointment } from "./AppointmentService";
 import UserInformation from "../common/UserInformation";
 import { Link, useParams } from "react-router-dom";
 import AlertMessage from "../common/AlertMessage";

@@ -59,3 +59,13 @@ export async function declineAppointment(appointmentId) {
     throw error;
   }
 }
+
+export const getAppointmentById = async (appointmentId) => {
+  try {
+    const result = await api.get(
+      `/appointments/appointment/${appointmentId}/fetch/appointment`
+    )
+  } catch (error) {
+    throw error;
+  }
+}
