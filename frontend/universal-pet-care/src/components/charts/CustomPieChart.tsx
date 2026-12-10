@@ -1,6 +1,6 @@
 import React from "react";
 import useColorMapping from "../hooks/ColorMapping";
-import { Cell, Pie, PieChart, ResponsiveContainer } from "recharts";
+import { Cell, Legend, Pie, PieChart, ResponsiveContainer, Tooltip } from "recharts";
 
 const CustomPieChart = (
     data,
@@ -26,6 +26,8 @@ const CustomPieChart = (
                                 <Cell key={`cell-${index}`} fill={colors[entry.name]} />
                             ))}
                         </Pie>
+                        <Tooltip />
+                        <Legend layout="vertical" />
                 </PieChart>
             </ResponsiveContainer>
         </section>
