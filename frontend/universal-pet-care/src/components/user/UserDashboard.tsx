@@ -11,6 +11,10 @@ import UserAppointments from "../appointment/UserAppointments";
 const UserDashboard = () => {
     const [user, setUser] = useState(null);
     const [appointments, setAppointments] = useState([]);
+    const [activeKey, setActiveKey] = useState(() => {
+        const storedActiveKey = localStorage.getItem("activeKey");
+        return storedActiveKey ? storedActiveKey : "profile";
+    })
 
     const {
     successMessage,
