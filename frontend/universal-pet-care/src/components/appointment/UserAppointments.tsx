@@ -20,7 +20,7 @@ const UserAppointments = ({ user, appointments:initialAppointments }) => {
     const [selectedStatus, setSelectedStatus] = useState("");
     const [filteredAppointments, setFilteredAppointments] = useState([]);
     const [currentPage, setCurrentPage] = useState(1);
-    const [appointmentsPerPage] = useState(2)
+    const [appointmentsPerPage] = useState(4)
 
     const handlePetsUpdate = () => {    }
     const colors = useColorMapping();
