@@ -82,7 +82,11 @@ const UserDashboard = () => {
             {showSuccessAlert && (
                 <AlertMessage type={"success"} message={successMessage} />
             )}
-            <Tabs className="mb-2" justify>
+            <Tabs 
+                className="mb-2" 
+                justify
+                activeKey={activeKey}
+                onSelect={handleTabSelect}>
                 <Tab eventKey='profile' title={<h3>Profile</h3>}>
                     {user && (
                         <UserProfile user={user} 
