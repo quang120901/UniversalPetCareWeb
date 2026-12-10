@@ -40,6 +40,7 @@ const UserAppointments = ({ user, appointments:initialAppointments }) => {
 
     const fetchAppointment = async(appointmentId) => {
         try {
+            console.log("The appointment Id: ", appointmentId);
             const response = await getAppointmentById(appointmentId);
             const updatedAppointment = response.data;
             setAppointments(
