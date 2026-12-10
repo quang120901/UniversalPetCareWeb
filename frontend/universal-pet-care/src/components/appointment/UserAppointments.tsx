@@ -134,7 +134,7 @@ const UserAppointments = ({ user, appointments:initialAppointments }) => {
                 statuses={statuses} 
                 onSelectStatus={onSelectStatus}/>
             <Accordion className="mt-4 mb-5">
-                {appointments.map((appointment, index) => {
+                {filteredAppointments.map((appointment, index) => {
                     const formattedStatus = formatAppointmentStatus(appointment.status);
 
                     const statusColor = colors[formattedStatus] || colors["default"];
