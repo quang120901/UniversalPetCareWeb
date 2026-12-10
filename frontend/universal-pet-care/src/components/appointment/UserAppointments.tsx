@@ -38,6 +38,32 @@ const UserAppointments = ({ user, appointments:initialAppointments }) => {
 
     const{recipientId} = useParams()
 
+    const fetchAppointment = async(appointmentId) => {
+        try {
+            const response = await getAppointmentById(appointmentId);
+            const updatedAppointment = response.data;
+            setAppointments(
+                appointments.map((appointment) =>
+                    appointment.id === updatedAppointment.id
+                        ? updatedAppointment
+                        : appointment       
+            )
+            );
+        } catch (error) {
+            console.error(error);
+        }
+    }
+
+
+    const handlePetsUpdate = async(updateAppointmentId) => {
+        try {
+            await fetchAppointment(updateAppointmentId);
+            
+        } catch (error) {
+            console.error(error);
+        }
+    }
+
     // For Vets:
 
     // Approve Appointment
