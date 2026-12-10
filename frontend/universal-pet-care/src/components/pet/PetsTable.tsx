@@ -5,6 +5,7 @@ import AlertMessage from "../common/AlertMessage";
 import { Button, Table } from "react-bootstrap";
 import EditablePetRow from "./EditablePetRow";
 import { BsPencilFill, BsTrashFill } from "react-icons/bs";
+import { deletePet, updatePet } from "./PetService";
 
 const PetsTable = ({ pets, appointmentId, onPetsUpdate, isEditable, isPatient }) => {
     const [editModeId, setEditModeId] = useState(null);
