@@ -12,12 +12,15 @@ import UserInformation from "../common/UserInformation";
 import { Link, useParams } from "react-router-dom";
 import AlertMessage from "../common/AlertMessage";
 import AppointmentFilter from "./AppointmentFilter";
+import Paginator from "../common/Paginator";
 
 const UserAppointments = ({ user, appointments:initialAppointments }) => {
     const [appointments, setAppointments] = useState(initialAppointments)
 
     const [selectedStatus, setSelectedStatus] = useState("");
     const [filteredAppointments, setFilteredAppointments] = useState([]);
+    const [currentPage, setCurrentPage] = useState(1);
+    const [appointmentsPerPage] = useState(2)
 
     const handlePetsUpdate = () => {    }
     const colors = useColorMapping();
@@ -120,6 +123,14 @@ const UserAppointments = ({ user, appointments:initialAppointments }) => {
         setFilteredAppointments(filter);
     }, [selectedStatus, appointments])
 
+    const indexOfLastVet = currentPage * appointmentsPerPage;
+    const indexOfFirstVet = indexOfLastVet - appointmentsPerPage;
+
+    const currentAppointments = filteredAppointments.slice(
+        indexOfFirstVet,
+        indexOfLastVet
+    );
+
     return (
         <Container className="p-3">
             {showSuccessAlert && (
@@ -134,7 +145,7 @@ const UserAppointments = ({ user, appointments:initialAppointments }) => {
                 statuses={statuses} 
                 onSelectStatus={onSelectStatus}/>
             <Accordion className="mt-4 mb-5">
-                {filteredAppointments.map((appointment, index) => {
+                {currentAppointments.map((appointment, index) => {
                     const formattedStatus = formatAppointmentStatus(appointment.status);
 
                     const statusColor = colors[formattedStatus] || colors["default"];
@@ -232,6 +243,13 @@ const UserAppointments = ({ user, appointments:initialAppointments }) => {
                     </Accordion.Item>)
                 })}
             </Accordion>
+
+            <Paginator 
+                itemsPerPage={appointmentsPerPage} 
+                totalItems={filteredAppointments.length}
+                paginate={setCurrentPage}
+                currentPage={currentPage}
+            />
         </Container>
     )
 }
