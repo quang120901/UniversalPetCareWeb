@@ -70,6 +70,11 @@ const UserDashboard = () => {
         }
     }
 
+    const handleTabSelect = (key) => {
+        setActiveKey(key);
+        localStorage.setItem("activeKey", key);
+    }
+
     return (
         <Container>
             {showErrorAlert && (<AlertMessage type={"danger"} message={errorMessage} />)}
