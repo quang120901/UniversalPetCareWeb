@@ -9,9 +9,9 @@ const AppointmentFilter = ({
     onClearFilters,
 }) => {
     return (
-        <Container>
+        <Container className="mt-5">
             <Row>
-                <Col>
+                <Col xs={12} md={6}>
                     <Form>
                         <Form.Group>
                             <Form.Label>Filter appointments by status:</Form.Label>
