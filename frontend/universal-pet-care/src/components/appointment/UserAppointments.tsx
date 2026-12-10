@@ -54,6 +54,9 @@ const UserAppointments = ({ user, appointments:initialAppointments }) => {
         }
     }
 
+    useEffect(() => {
+        fetchAppointment();
+    }, [])
 
     const handlePetsUpdate = async(updateAppointmentId) => {
         try {
