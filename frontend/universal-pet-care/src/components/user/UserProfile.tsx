@@ -5,6 +5,7 @@ import { Link } from "react-router-dom";
 import ImageUploaderModal from "../modals/ImageUploaderModal";
 import ChangePasswordModal from "../modals/ChangePasswordModal";
 import DeleteConfirmationModal from "../modals/DeleteConfirmationModal";
+import style from "../../components/user/UserProfile.module.css"
 
 const UserProfile = ({ user, handleRemovePhoto, handleDeleteAccount }) => {
     const [showImageUploaderModal, setShowImageUploaderModal] = useState(false);
@@ -140,7 +141,7 @@ const UserProfile = ({ user, handleRemovePhoto, handleDeleteAccount }) => {
                                 <Col md={4}>Account status :</Col>
                                 <Col md={4}>
                                     <Card.Text
-                                        className={user.enabled ? "active" : "inactive"}>
+                                        className={user.enabled ? style.active : style.inactive}>
                                         {user.enabled ? "Active" : "Inactive"}
                                     </Card.Text>
                                 </Col>
