@@ -39,10 +39,10 @@ const PetsTable = ({ pets, appointmentId, onPetsUpdate, isEditable, isPatient })
         if (petToDelete) {
             try {
                 const response = await deletePet(petToDelete);
+                onPetsUpdate(appointmentId);
                 setSuccessMessage(response.message);
                 setShowDeleteModal(false);
                 setShowSuccessAlert(true);
-                onPetsUpdate(appointmentId);
             } catch (error) {
                 setErrorMessage(error.message);
                 setShowErrorAlert(true);
@@ -53,6 +53,7 @@ const PetsTable = ({ pets, appointmentId, onPetsUpdate, isEditable, isPatient })
     const handleSavePetUpdate = async (petId, updatedPet) => {
         try {
             const response = await updatePet(petId, updatedPet);
+            onPetsUpdate(appointmentId);
             setSuccessMessage(response.message);
             setEditModeId(null);
             setShowSuccessAlert(true);
