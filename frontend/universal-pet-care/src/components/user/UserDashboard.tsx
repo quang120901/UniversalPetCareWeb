@@ -13,6 +13,7 @@ import { formatAppointmentStatus } from "../utils/utilities";
 const UserDashboard = () => {
     const [user, setUser] = useState(null);
     const [appointments, setAppointments] = useState([]);
+    const [appointmentData, setAppointmentData] = useState([]);
     const [activeKey, setActiveKey] = useState(() => {
         const storedActiveKey = localStorage.getItem("activeKey");
         return storedActiveKey ? storedActiveKey : "profile";
@@ -121,7 +122,7 @@ const UserDashboard = () => {
                 <Tab eventKey='status' title={<h3>Appointments Overview</h3>}>
                 <Row>
                     <Col>
-                        <CustomPieChart data={appointments}/>
+                        <CustomPieChart data={appointmentData}/>
                     </Col>
                 </Row>
                 </Tab>
