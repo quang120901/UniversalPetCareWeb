@@ -8,6 +8,7 @@ import AlertMessage from "../common/AlertMessage";
 import Review from "../review/Review";
 import UserAppointments from "../appointment/UserAppointments";
 import CustomPieChart from "../charts/CustomPieChart";
+import { formatAppointmentStatus } from "../utils/utilities";
 
 const UserDashboard = () => {
     const [user, setUser] = useState(null);
@@ -46,6 +47,29 @@ const UserDashboard = () => {
         }
         getUser();
     }, [userId]);
+
+
+    useEffect(() => {
+        if (user && user.appointments) {
+            const statusCounts = user.appointments.reduce((acc, appointment) => {
+                const formattedStatus = formatAppointmentStatus(appointment.status);
+                if (!acc[formattedStatus]) {
+                    acc[formattedStatus] = {
+                        name: formattedStatus,
+                        value: 1,
+                    };
+                } else {
+                    acc[formattedStatus].value += 1;
+                }
+                return acc;
+            }, {});
+
+            const transformedData = Object.values(statusCounts);
+            setAppointmentData(transformedData);
+            setAppointments(user.appointments);
+            console.log("Here is the transform data: ", transformedData);
+        }
+    }, [user])
 
     const handleRemovePhoto = async () => {
         try {
