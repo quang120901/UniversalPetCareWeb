@@ -52,3 +52,30 @@ export async function deleteUser(userId) {
     throw error;
   }
  }
+
+export async function countVeterinarians() {
+  try {
+    const result = await api.get("/users/count/veterinarians");
+    return result.data;
+  } catch (error) {
+    throw error
+  }
+}
+
+export async function countPatients() {
+  try {
+    const result = await api.get("/users/count/patients");
+    return result.data;
+  } catch (error) {
+    throw error
+  }
+}
+
+export async function countUsers() {
+  try {
+    const result = await api.get("/users/count/users");
+    return result.data;
+  } catch (error) {
+    throw error
+  }
+}
