@@ -32,6 +32,8 @@ import com.springboot.universalpetcare.ultis.FeedBackMessage;
 import com.springboot.universalpetcare.ultis.UrlMapping;
 
 import lombok.RequiredArgsConstructor;
+import org.springframework.web.bind.annotation.RequestParam;
+
 
 @CrossOrigin ("http://localhost:5174")
 @RequiredArgsConstructor
@@ -111,5 +113,20 @@ public class UserController {
         } catch (Exception e) {
             return ResponseEntity.status(INTERNAL_SERVER_ERROR).body(new ApiResponse(e.getMessage(), null));
         }
+    }
+
+    @GetMapping(UrlMapping.Count_All_VETS)
+    public long countVeterinarians() {
+        return userService.countVeterinarians();
+    }
+
+    @GetMapping(UrlMapping.Count_All_PATIENTS)
+    public long countPatients() {
+        return userService.countPatients();
+    }
+
+    @GetMapping(UrlMapping.Count_All_USERS)
+    public long countUsers() {
+        return userService.countAllUsers();
     }
 }
