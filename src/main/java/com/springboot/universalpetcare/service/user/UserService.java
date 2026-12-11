@@ -179,4 +179,19 @@ public class UserService implements IUserService {
             reviewDto.setVeterinarianImage(null);
         }
     }
+
+    @Override
+    public long countVeterinarians() {
+        return userRepository.countByUserType("VET");
+    }
+
+    @Override
+    public long countPatients() {
+        return userRepository.countByUserType("PATIENT");
+    }
+
+    @Override
+    public long countAllUsers() {
+        return userRepository.count();
+    }
 }
