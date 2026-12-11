@@ -7,6 +7,7 @@ import { deleteUserPhoto } from "../modals/ImageUploaderService";
 import AlertMessage from "../common/AlertMessage";
 import Review from "../review/Review";
 import UserAppointments from "../appointment/UserAppointments";
+import CustomPieChart from "../charts/CustomPieChart";
 
 const UserDashboard = () => {
     const [user, setUser] = useState(null);
@@ -93,7 +94,13 @@ const UserDashboard = () => {
                         handleRemovePhoto={handleRemovePhoto}
                         handleDeleteAccount={handleDeleteAccount} />)}
                 </Tab>
-                <Tab eventKey='status' title={<h3>Appointments Overview</h3>}></Tab>
+                <Tab eventKey='status' title={<h3>Appointments Overview</h3>}>
+                <Row>
+                    <Col>
+                        <CustomPieChart data={appointments}/>
+                    </Col>
+                </Row>
+                </Tab>
                 <Tab eventKey='appointments' title={<h3>Appointment Details</h3>}></Tab>
                     <Row>
                         <Col>
