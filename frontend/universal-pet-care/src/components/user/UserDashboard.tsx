@@ -159,7 +159,7 @@ const UserDashboard = () => {
                                             ))
 
                                         ) : (
-                                            <NoDataAvailable dataType={"appointment data"}/>
+                                            <NoDataAvailable dataType={"review data"}/>
                                         )}
                                     </Col>
                                 </Row>
