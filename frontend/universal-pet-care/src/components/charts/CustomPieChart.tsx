@@ -2,13 +2,13 @@ import React from "react";
 import useColorMapping from "../hooks/ColorMapping";
 import { Cell, Legend, Pie, PieChart, ResponsiveContainer, Tooltip } from "recharts";
 
-const CustomPieChart = (
+const CustomPieChart = ({
     data,
     dataKey = "value",
     nameKey = "name",
     width = "80%",
-    height = 400
-) => {
+    height = 400,
+}) => {
 
     const colors = useColorMapping();
 
