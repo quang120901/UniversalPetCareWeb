@@ -15,4 +15,7 @@ public interface IUserService {
     void delete(Long userId);
     UserDto getUserWithDetails(Long userId) throws SQLException;
     List<UserDto> getAllUsers();
+    long countVeterinarians();
+    long countPatients();
+    long countAllUsers();
 }
