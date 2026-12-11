@@ -1,9 +1,9 @@
 import React from "react";
 
-const NoDataAvailable = ({ dataType, message }) => {
+const NoDataAvailable = ({ dataType, errorMessage }) => {
     return (
         <div className="text-center mt-5">
-            <p>No {dataType} at available at the moment</p>
+            <h4>No {dataType} at available at the moment</h4>
             {errorMessage && <p className="text-danger">{ errorMessage }</p>}
         </div>
     )
