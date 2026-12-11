@@ -9,6 +9,12 @@ public class UrlMapping {
     public static final String DELETE_USER_BY_ID ="/user/{userId}/delete";
     public static final String GET_ALL_USERS = "/all-users";
 
+
+    public static final String Count_All_USERS = "/count/users";
+    public static final String Count_All_VETS = "/count/veterinarians";
+    public static final String Count_All_PATIENTS = "/count/patients";
+
+
     /*========================== Start Appointment API =================================*/
     public static final String APPOINTMENTS = API+"/appointments";
     public static final String ALL_APPOINTMENT = "/all" ;
