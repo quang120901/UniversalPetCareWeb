@@ -32,8 +32,6 @@ import com.springboot.universalpetcare.ultis.FeedBackMessage;
 import com.springboot.universalpetcare.ultis.UrlMapping;
 
 import lombok.RequiredArgsConstructor;
-import org.springframework.web.bind.annotation.RequestParam;
-
 
 @CrossOrigin ("http://localhost:5174")
 @RequiredArgsConstructor
