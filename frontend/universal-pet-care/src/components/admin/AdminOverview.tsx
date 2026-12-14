@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { countPatients, countUsers, countVeterinarians } from "../../user/UserService";
+import { countPatients, countUsers, countVeterinarians } from "../user/UserService";
 
 const AdminOverview = () => {
     const [userCount, setUserCount] = useState(0);
