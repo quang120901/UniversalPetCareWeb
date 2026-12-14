@@ -17,6 +17,7 @@ import Login from "./components/auth/Login";
 import UserProfile from "./components/user/UserProfile";
 import UserDashboard from "./components/user/UserDashboard";
 import UserUpdate from "./components/user/UserUpdate";
+import AdminDashboard from "./components/admin/AdminDashboard";
 
 function App() {
   const router = createBrowserRouter(
@@ -37,6 +38,7 @@ function App() {
         <Route path='/update-user/:userId/update' element={<UserUpdate />} />
         <Route path='/login' element={<Login />} />
         <Route path='/user-dashboard/:userId/my-dashboard' element={<UserDashboard />} />
+        <Route path='/user-dashboard/' element={<AdminDashboard />} />
       </Route>
     )
   );
