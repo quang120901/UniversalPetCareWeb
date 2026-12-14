@@ -29,7 +29,7 @@ const AdminOverview = () => {
         <main>
             <h5 className="chart-title">Activities Overview</h5>
 
-            <div>
+            <div className="main-cards">
                 <CardComponent
                     label={"USERS"}
                     count={userCount}
