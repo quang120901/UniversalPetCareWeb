@@ -24,9 +24,9 @@ const AdminOverview = () => {
     }, []);
  
     return (
-        <div>
-
-        </div>
+        <main>
+            <h5 className="chart-title">Activities Overview</h5>
+        </main>
     )
 }
 
