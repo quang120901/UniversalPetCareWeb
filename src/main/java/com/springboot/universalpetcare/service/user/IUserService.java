@@ -2,6 +2,7 @@ package com.springboot.universalpetcare.service.user;
 
 import java.sql.SQLException;
 import java.util.List;
+import java.util.Map;
 
 import com.springboot.universalpetcare.dto.UserDto;
 import com.springboot.universalpetcare.model.User;
@@ -18,4 +19,5 @@ public interface IUserService {
     long countVeterinarians();
     long countPatients();
     long countAllUsers();
+    Map<String, Map<String, Long>> aggregateUsersByMonthAndType();
 }
