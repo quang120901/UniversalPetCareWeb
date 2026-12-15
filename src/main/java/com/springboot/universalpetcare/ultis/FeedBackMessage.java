@@ -19,4 +19,5 @@ public class FeedBackMessage {
     public static final String INCORRECT_PASSWORD = "Incorrect password";
     public static final String PASSWORD_MISMATCH = "Password confirmation mismatch";
     public static final String APPOINTMENT_CANNOT_BE_CANCELLED = "Error cancelling appointment";
+    public static final String APPOINTMENT_ALREADY_APPROVED = "Appointment already approve";
 }
