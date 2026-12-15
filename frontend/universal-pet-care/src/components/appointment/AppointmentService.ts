@@ -70,3 +70,13 @@ export const getAppointmentById = async (appointmentId) => {
     throw error;
   }
 }
+
+export async function countAppointments() {
+  try {
+    const result = await api.get("/appointments/count/appointments");
+    console.log("The result ", result.data);
+    return result.data;
+  } catch (error) {
+    throw error;
+  }
+}
