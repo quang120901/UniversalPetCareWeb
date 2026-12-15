@@ -1,5 +1,6 @@
 package com.springboot.universalpetcare.controller;
 
+import com.springboot.universalpetcare.repository.AppointmentRepository;
 import java.util.List;
 
 import org.springframework.http.ResponseEntity;
@@ -139,5 +140,10 @@ public class AppointmentController {
         } catch (ResourceNotFoundException e) {
             return ResponseEntity.status(NOT_FOUND).body(new ApiResponse(e.getMessage(), null));
         }   
+    }
+
+    @GetMapping(UrlMapping.COUNT_APPOINTMENT)
+    public long countAppointments() {
+        return appointmentService.countAppointment();
     }
 }
