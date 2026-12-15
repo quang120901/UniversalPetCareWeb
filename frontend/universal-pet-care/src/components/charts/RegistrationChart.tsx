@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { Bar, BarChart, Legend, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 
 const RegistrationChart = () => {
     const [userData, setUserData] = useState([]);
@@ -29,9 +30,17 @@ const RegistrationChart = () => {
     }, []);
 
     return (
-        <div>
-
-        </div>
+        <ResponsiveContainer width={"60%"} height={400}>
+            <h5 className="chart-title mb-5">Users Registration</h5>
+            <BarChart data={userData}>
+                <XAxis dataKey='name' angle={-50} textAnchor="end" height={70} />
+                <YAxis />
+                <Tooltip />
+                <Legend />
+                <Bar dataKey={"Veterinarian"} fill='#2f6a32'/>
+                <Bar dataKey={"Patient"} fill='#d26161'/>
+            </BarChart>
+        </ResponsiveContainer>
     )
 }
 
