@@ -37,8 +37,8 @@ const RegistrationChart = () => {
                 <YAxis />
                 <Tooltip />
                 <Legend />
-                <Bar dataKey={"Veterinarian"} fill='#2f6a32'/>
-                <Bar dataKey={"Patient"} fill='#d26161'/>
+                <Bar dataKey={"Veterinarians"} fill='#2f6a32'/>
+                <Bar dataKey={"Patients"} fill='#d26161'/>
             </BarChart>
         </ResponsiveContainer>
     )
