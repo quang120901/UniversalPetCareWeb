@@ -3,6 +3,7 @@ import { countPatients, countUsers, countVeterinarians } from "../user/UserServi
 import CardComponent from "../cards/CardComponent";
 import { BsPeopleFill } from "react-icons/bs";
 import { countAppointments } from "../appointment/AppointmentService";
+import RegistrationChart from "../charts/RegistrationChart";
 
 const AdminOverview = () => {
     const [userCount, setUserCount] = useState(0);
@@ -57,6 +58,10 @@ const AdminOverview = () => {
                     count={patientCount}
                     IconComponent={BsPeopleFill}
                 />
+            </div>
+
+            <div className="charts">
+                <RegistrationChart />
             </div>
         </main>
     )
