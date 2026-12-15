@@ -4,6 +4,7 @@ import static org.springframework.http.HttpStatus.INTERNAL_SERVER_ERROR;
 import static org.springframework.http.HttpStatus.NOT_FOUND;
 
 import java.util.List;
+import java.util.Map;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -126,5 +127,15 @@ public class UserController {
     @GetMapping(UrlMapping.Count_All_USERS)
     public long countUsers() {
         return userService.countAllUsers();
+    }
+
+    @GetMapping(UrlMapping.AGGREGATE_USERS)
+    public ResponseEntity<ApiResponse> aggregateUsersByMonthAndType() {
+        try {
+            Map<String, Map<String, Long>> aggregatedUsers = userService.aggregateUsersByMonthAndType();
+            return ResponseEntity.ok(new ApiResponse(FeedBackMessage.RESOURCE_FOUND, aggregatedUsers));
+        } catch (Exception e) {
+            return ResponseEntity.status(INTERNAL_SERVER_ERROR).body(new ApiResponse(e.getMessage(), null));
+        }
     }
 }
