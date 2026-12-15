@@ -65,6 +65,7 @@ export const getAppointmentById = async (appointmentId) => {
     const result = await api.get(
       `/appointments/appointment/${appointmentId}/fetch/appointment`
     )
+    return result.data;
   } catch (error) {
     throw error;
   }
