@@ -79,3 +79,12 @@ export async function countUsers() {
     throw error
   }
 }
+
+export const getAggregateUsersByMonthAndType = async () => {
+  try {
+    const response = await api.get("/users/aggregated-users");
+    return response.data;
+  } catch (error) {
+    throw error;
+  }
+}
