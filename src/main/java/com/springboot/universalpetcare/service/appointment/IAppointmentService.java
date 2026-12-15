@@ -19,4 +19,5 @@ public interface IAppointmentService {
     Appointment cancelAppointment(Long appointmentId);
     Appointment approveAppointment(Long appointmentId);
     Appointment declineAppointment(Long appointmentId);
+    long countAppointment();
 }
