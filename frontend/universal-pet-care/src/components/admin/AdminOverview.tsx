@@ -2,11 +2,13 @@ import React, { useEffect, useState } from "react";
 import { countPatients, countUsers, countVeterinarians } from "../user/UserService";
 import CardComponent from "../cards/CardComponent";
 import { BsPeopleFill } from "react-icons/bs";
+import { countAppointments } from "../appointment/AppointmentService";
 
 const AdminOverview = () => {
     const [userCount, setUserCount] = useState(0);
     const [veterinarianCount, setVeterinarianCount] = useState(0);
     const [patientCount, setPatientCount] = useState(0);
+    const [apointmentCount, setApointmentCount] = useState(0);
 
     useEffect(() => {
         const fetchCounts = async () => {
@@ -14,9 +16,11 @@ const AdminOverview = () => {
                 const usrCount = await countUsers;
                 const vetCount = await countVeterinarians;
                 const patCount = await countPatients;
+                const appCount = await countAppointments;
                 setUserCount(usrCount);
                 setVeterinarianCount(vetCount);
                 setPatientCount(patCount)
+                setApointmentCount(appCount);
             } catch (error) {
                 console.error("Error fetching counts:", error);
             }
@@ -38,7 +42,7 @@ const AdminOverview = () => {
 
                 <CardComponent
                     label={"APPOINTMENTS"}
-                    //count={}
+                    count={apointmentCount}
                     IconComponent={BsPeopleFill}
                 />
 
