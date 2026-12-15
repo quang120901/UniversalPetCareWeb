@@ -13,6 +13,7 @@ public class UrlMapping {
     public static final String Count_All_USERS = "/count/users";
     public static final String Count_All_VETS = "/count/veterinarians";
     public static final String Count_All_PATIENTS = "/count/patients";
+    public static final String AGGREGATE_USERS = "/aggregated-users";
 
 
     /*========================== Start Appointment API =================================*/
