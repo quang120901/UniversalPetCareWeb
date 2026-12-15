@@ -135,4 +135,9 @@ public class AppointmentService implements IAppointmentService {
                     return appointmentRepository.saveAndFlush(appointment);
                 }).orElseThrow(() -> new ResourceNotFoundException(FeedBackMessage.RESOURCE_NOT_FOUND));
     }
+
+    @Override
+    public long countAppointment() {
+        return appointmentRepository.count();
+    }
 }
