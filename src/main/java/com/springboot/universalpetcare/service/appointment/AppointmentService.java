@@ -2,7 +2,9 @@ package com.springboot.universalpetcare.service.appointment;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
 
@@ -139,5 +141,18 @@ public class AppointmentService implements IAppointmentService {
     @Override
     public long countAppointment() {
         return appointmentRepository.count();
+    }
+
+    
+
+    private Map<String, Object> createStatusSummaryMap(AppointmentStatus status, Long value) {
+        Map<String, Object> summaryMap = new HashMap<>();
+        summaryMap.put("status", status);
+        summaryMap.put("value", value);
+        return summaryMap;
+    }
+
+    private String formatAppointmentStatus(AppointmentStatus appointmentStatus) {
+        return appointmentStatus.toString().replace("_", "-").toLowerCase();
     }
 }
