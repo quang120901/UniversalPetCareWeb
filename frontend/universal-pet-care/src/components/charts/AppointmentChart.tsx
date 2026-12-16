@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import CustomPieChart from "./CustomPieChart";
+import { getAppointmentsSummary } from "../appointment/AppointmentService";
 
 const AppointmentChart = () => {
     const [appointmentData, setApointmentData] = useState([]);
@@ -8,7 +9,8 @@ const AppointmentChart = () => {
     useEffect(() => {
         const getAppointmentsInfo = async () => {
             try {
-                const response = await getApointmentsSummary();
+                const response = await getAppointmentsSummary();
+                setApointmentData(response.data);
             } catch (error) {
                 setErrorMessage(error.message);
             }
