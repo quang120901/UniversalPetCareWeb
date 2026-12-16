@@ -7,6 +7,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
+import java.util.stream.Collector;
+import java.util.stream.Collectors;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -143,11 +145,21 @@ public class AppointmentService implements IAppointmentService {
         return appointmentRepository.count();
     }
 
-    
+    @Override
+    public List<Map<String, Object>> getAppointmentSummary() {
+        return getAllAppointments()
+                .stream()
+                .collect(Collectors.groupingBy(Appointment::getStatus, Collectors.counting()))
+                .entrySet()
+                .stream()
+                .filter(entry -> entry.getValue() > 0)
+                .map(entry -> createStatusSummaryMap(entry.getKey(), entry.getValue()))
+                .collect(Collectors.toList());
+    }
 
     private Map<String, Object> createStatusSummaryMap(AppointmentStatus status, Long value) {
         Map<String, Object> summaryMap = new HashMap<>();
-        summaryMap.put("status", status);
+        summaryMap.put("status", formatAppointmentStatus(status));
         summaryMap.put("value", value);
         return summaryMap;
     }
