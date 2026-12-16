@@ -1,6 +1,7 @@
 package com.springboot.universalpetcare.service.appointment;
 
 import java.util.List;
+import java.util.Map;
 
 import com.springboot.universalpetcare.dto.AppointmentDto;
 import com.springboot.universalpetcare.model.Appointment;
@@ -20,4 +21,5 @@ public interface IAppointmentService {
     Appointment approveAppointment(Long appointmentId);
     Appointment declineAppointment(Long appointmentId);
     long countAppointment();
+    List<Map<String, Object>> getAppointmentSummary();
 }
