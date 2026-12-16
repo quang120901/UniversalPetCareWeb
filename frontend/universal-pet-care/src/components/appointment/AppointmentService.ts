@@ -80,3 +80,14 @@ export async function countAppointments() {
     throw error;
   }
 }
+
+export const getAppointmentsSummary = async () => {
+  try {
+    const response = await api.get(
+      "/appointments/summary/appointments-summary"
+    )
+    return response.data;
+  } catch (error) {
+    throw error;
+  }
+}
