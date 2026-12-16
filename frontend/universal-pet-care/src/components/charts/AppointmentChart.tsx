@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import CustomPieChart from "./CustomPieChart";
 
 const AppointmentChart = () => {
     const [appointmentData, setApointmentData] = useState([]);
@@ -17,7 +18,8 @@ const AppointmentChart = () => {
 
     return (
         <div>
-
+            <h5 className="mb-4 chart-title">Appointments</h5>
+            <CustomPieChart data={appointmentData} />
         </div>
     )
 }
