@@ -159,7 +159,7 @@ public class AppointmentService implements IAppointmentService {
 
     private Map<String, Object> createStatusSummaryMap(AppointmentStatus status, Long value) {
         Map<String, Object> summaryMap = new HashMap<>();
-        summaryMap.put("status", formatAppointmentStatus(status));
+        summaryMap.put("name", formatAppointmentStatus(status));
         summaryMap.put("value", value);
         return summaryMap;
     }
