@@ -1,7 +1,7 @@
 package com.springboot.universalpetcare.controller;
 
-import com.springboot.universalpetcare.repository.AppointmentRepository;
 import java.util.List;
+import java.util.Map;
 
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -145,5 +145,15 @@ public class AppointmentController {
     @GetMapping(UrlMapping.COUNT_APPOINTMENT)
     public long countAppointments() {
         return appointmentService.countAppointment();
+    }
+
+    @GetMapping("/summary/appointments-summary")
+    public ResponseEntity<ApiResponse> getAppointmentSummary() {
+        try {
+            List<Map<String, Object>> summary = appointmentService.getAppointmentSummary();
+            return ResponseEntity.ok(new ApiResponse("Appointment summary retrieved successfully", summary));
+        } catch (Exception e) {
+            return ResponseEntity.status(INTERNAL_SERVER_ERROR).body(new ApiResponse("Error retrieving appointment summary: " + e.getMessage(), null));
+        }
     }
 }
