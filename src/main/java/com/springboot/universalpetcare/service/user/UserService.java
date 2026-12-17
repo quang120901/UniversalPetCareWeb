@@ -208,7 +208,7 @@ public class UserService implements IUserService {
     }
 
     @Override
-    public Map<String, Map<String, Long>> aggregateUserByEnabledStatusAndType() {
+    public Map<String, Map<String, Long>> aggregateUsersByEnabledStatusAndType() {
         List<User> users = userRepository.findAll();
         return users.stream()
                 .collect(Collectors.groupingBy(user -> user.isEnabled() ? "Enabled" : "Non-Enabled", 
