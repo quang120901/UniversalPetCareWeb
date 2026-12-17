@@ -20,5 +20,5 @@ public interface IUserService {
     long countPatients();
     long countAllUsers();
     Map<String, Map<String, Long>> aggregateUsersByMonthAndType();
-    Map<String, Map<String, Long>> aggregateUserByEnabledStatusAndType();
+    Map<String, Map<String, Long>> aggregateUsersByEnabledStatusAndType();
 }
