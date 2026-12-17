@@ -10,7 +10,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
-import java.util.stream.Collector;
 import java.util.stream.Collectors;
 
 import org.springframework.data.domain.Page;
@@ -205,7 +204,15 @@ public class UserService implements IUserService {
         List<User> users = userRepository.findAll();
         return users.stream().collect(Collectors.groupingBy(user -> Month.of(user.getCreatedAt().getMonthValue())
                 .getDisplayName(TextStyle.FULL, Locale.ENGLISH),
-                Collectors.groupingBy(User ::getUserType, Collectors.counting())
-    ));
+                Collectors.groupingBy(User ::getUserType, Collectors.counting())));
     }
+
+    @Override
+    public Map<String, Map<String, Long>> aggregateUserByEnabledStatusAndType() {
+        List<User> users = userRepository.findAll();
+        return users.stream()
+                .collect(Collectors.groupingBy(user -> user.isEnabled() ? "Enabled" : "Non-Enabled", 
+                    Collectors.groupingBy(User ::getUserType, Collectors.counting())));
+    }
+
 }
