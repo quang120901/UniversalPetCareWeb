@@ -3,6 +3,7 @@ package com.springboot.universalpetcare.controller;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.List;
+import java.util.Map;
 
 import static org.springframework.http.HttpStatus.INTERNAL_SERVER_ERROR;
 import static org.springframework.http.HttpStatus.NOT_FOUND;
@@ -62,5 +63,9 @@ public class VeterinarianController {
         }
     }
 
-    
+    @GetMapping(UrlMapping.VET_AGGREGATE_BY_SPECIALIZATION)
+    public ResponseEntity<List<Map<String, Object>>> aggregateVetsBySpecialization() {
+        List<Map<String, Object>> aggregatedVets = veterinarianService.aggregateVetBySpecialization();
+        return ResponseEntity.ok(aggregatedVets);
+    }
 }
