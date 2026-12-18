@@ -111,6 +111,7 @@ public class VeterinarianService implements IVeterinarianService  {
         return !requestedStartTime.isBefore(unavailableStartTime) && !requestedEndTime.isAfter(unavailableEndTime);
     }
 
+    @Override
     public List<Map<String, Object>> aggregateVetBySpecialization() {
         List<Object[]> results = veterinarianRepository.countVetsBySpecialization();
         return results.stream()
