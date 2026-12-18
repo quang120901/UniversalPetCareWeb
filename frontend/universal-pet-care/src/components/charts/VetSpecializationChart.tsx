@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { generateColor } from "../utils/utilities";
 import { Bar, BarChart, Cell, Legend, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
+import { aggregateVetBySpecialization } from "../user/UserService";
 
 const VetSpecializationChart = () => {
     const [vetSpecialization, setVetSpecialization] = useState([]);
