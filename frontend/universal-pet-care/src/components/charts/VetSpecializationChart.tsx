@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { generateColor } from "../utils/utilities";
-import { BarChart, ResponsiveContainer, XAxis, YAxis } from "recharts";
+import { BarChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 
 const VetSpecializationChart = () => {
     const [vetSpecialization, setVetSpecialization] = useState([]);
@@ -34,6 +34,23 @@ const VetSpecializationChart = () => {
                     height={70}
                 />
                 <YAxis/>
+
+                <Tooltip
+                    content={(props) => {
+                        const { payload } = props;
+                        if (payload && payload.length) {
+                            return (
+                                <div style={{ backgroundColor: "#aab5b0" }} className="p-4">
+                                    <p className="text-primary">
+                                        {payload[0].payload.specialization}:{" "}
+                                        {payload[0].payload.count}
+                                    </p>
+                                </div>
+                            )
+                        }
+                        return null;
+                    }}
+                />
             </BarChart>
         </ResponsiveContainer>
     )
