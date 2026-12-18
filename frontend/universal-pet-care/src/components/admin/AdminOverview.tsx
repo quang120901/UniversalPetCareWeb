@@ -6,6 +6,7 @@ import { countAppointments } from "../appointment/AppointmentService";
 import RegistrationChart from "../charts/RegistrationChart";
 import AppointmentChart from "../charts/AppointmentChart";
 import AccountChart from "../charts/AccountChart";
+import VetSpecializationChart from "../charts/VetSpecializationChart";
 
 const AdminOverview = () => {
     const [userCount, setUserCount] = useState(0);
@@ -73,6 +74,10 @@ const AdminOverview = () => {
 
                 <div className="chart-container">
                     <AccountChart />
+                </div>
+
+                <div className="chart-container">
+                    <VetSpecializationChart />
                 </div>
             </div>
         </main>
