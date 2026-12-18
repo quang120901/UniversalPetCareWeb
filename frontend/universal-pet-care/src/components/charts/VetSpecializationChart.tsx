@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { generateColor } from "../utils/utilities";
-import { BarChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
+import { Bar, BarChart, Cell, Legend, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 
 const VetSpecializationChart = () => {
     const [vetSpecialization, setVetSpecialization] = useState([]);
@@ -51,6 +51,13 @@ const VetSpecializationChart = () => {
                         return null;
                     }}
                 />
+                <Legend layout="vertical" />
+                <Bar dataKey='count' fill='#8884d8'>
+                    {vetSpecialization.map((entry, index) => (
+                        <Cell key={`cell-${index}`} fill={entry.color} />
+                    ))}
+                </Bar>
+
             </BarChart>
         </ResponsiveContainer>
     )
