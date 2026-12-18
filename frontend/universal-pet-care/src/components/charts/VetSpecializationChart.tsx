@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { generateColor } from "../utils/utilities";
+import { BarChart, ResponsiveContainer, XAxis, YAxis } from "recharts";
 
 const VetSpecializationChart = () => {
     const [vetSpecialization, setVetSpecialization] = useState([]);
@@ -23,9 +24,18 @@ const VetSpecializationChart = () => {
     })
 
     return (
-        <div>
-
-        </div>
+        <ResponsiveContainer width={"80%"} height={400}>
+            <h5 className="mb-4 mt-4 chart-title">Veterinarians by Specialization</h5>
+            <BarChart data={vetSpecialization}>
+                <XAxis
+                    dataKey="specialization"
+                    angle={-30}
+                    textAnchor="end"
+                    height={70}
+                />
+                <YAxis/>
+            </BarChart>
+        </ResponsiveContainer>
     )
 }
 
