@@ -5,6 +5,8 @@ import java.sql.SQLException;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
 
 import org.springframework.stereotype.Service;
 
@@ -109,5 +111,10 @@ public class VeterinarianService implements IVeterinarianService  {
         return !requestedStartTime.isBefore(unavailableStartTime) && !requestedEndTime.isAfter(unavailableEndTime);
     }
 
-
+    public List<Map<String, Object>> aggregateVetBySpecialization() {
+        List<Object[]> results = veterinarianRepository.countVetsBySpecialization();
+        return results.stream()
+                .map(result -> Map.of("specialization", result[0], "count", result[1]))
+                .collect(Collectors.toList());
+    }
 }
