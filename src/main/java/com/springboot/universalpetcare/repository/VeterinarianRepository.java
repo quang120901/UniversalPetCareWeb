@@ -14,4 +14,6 @@ public interface VeterinarianRepository extends JpaRepository<Veterinarian, Long
 
     @Query ("SELECT DISTINCT v.specialization FROM Veterinarian v")
     List<String> getSpecializations();
+
+    List<Object[]> countVetsBySpecialization();
 }
