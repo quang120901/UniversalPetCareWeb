@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import AdminDashboardSideBar from "./AdminDashboardSideBar";
 import AdminOverview from "./AdminOverview";
 
 const AdminDashboard = () => {
@@ -14,9 +15,19 @@ const AdminDashboard = () => {
     };
 
     return (
-        <div>
-            <AdminOverview />
-        </div>
+        <main className="admin-body">
+            <div className="grid-container">
+                <AdminDashboardSideBar 
+                    openSidebarToggle={openSidebarToggle}
+                    OpenSidebar={OpenSidebar}
+                    onNavigate={handleNavigate}
+                    activeTab={activeContent}
+                />
+                <div className="main-container">
+                    {activeContent === "overview" && <AdminOverview />}
+                </div>
+            </div>
+        </main>
     )
 }
 
