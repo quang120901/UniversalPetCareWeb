@@ -1,10 +1,23 @@
 import React from "react";
+import { BsFillHospitalFill, BsX } from "react-icons/bs";
 
-const AdminDashboardSideBar = () => {
+const AdminDashboardSideBar = ({
+    openSidebarToggle,
+    OpenSidebar,
+    onNavigate,
+    activeTab,
+}) => {
     return (
-        <div>
-
-        </div>
+        <aside id="sidebar" className={openSidebarToggle ? "sidebar-responsive" : ""}>
+            <div className="sidebar-title">
+                <div className="sidebar-brand">
+                    <BsFillHospitalFill className="icon-header"/> UniPet Care
+                </div>
+                <span className="icon icon-close" onClick={OpenSidebar}>
+                    <BsX/>
+                </span>
+            </div>
+        </aside>
     )
 }
 
