@@ -1,5 +1,5 @@
 import React from "react";
-import { BsFillHospitalFill, BsGrid1X2Fill, BsX } from "react-icons/bs";
+import { BsFillHospitalFill, BsGrid1X2Fill, BsPeopleFill, BsX } from "react-icons/bs";
 
 const AdminDashboardSideBar = ({
     openSidebarToggle,
@@ -17,12 +17,26 @@ const AdminDashboardSideBar = ({
                     <BsX />
                 </span>
             </div>
-            
+
             <ul>
                 <li className={`sidebar-list-item ${activeTab === "overview" ? "active" : ""}`}
                     onClick={() => onNavigate("overview")}>
                     <a href="#">
                         <BsGrid1X2Fill className="icon" /> Dashboard Overview
+                    </a>
+                </li>
+
+                <li className={`sidebar-list-item ${activeTab === "veterinarians" ? "active" : ""}`}
+                    onClick={() => onNavigate("veterinarians")}>
+                    <a href="#">
+                        <BsPeopleFill className="icon" /> Veterinarians
+                    </a>
+                </li>
+
+                <li className={`sidebar-list-item ${activeTab === "patients" ? "active" : ""}`}
+                    onClick={() => onNavigate("patients")}>
+                    <a href="#">
+                        <BsPeopleFill className="icon" /> Patients
                     </a>
                 </li>
             </ul>
