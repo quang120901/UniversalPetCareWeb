@@ -2,7 +2,7 @@ import React from "react";
 import { Button, Form, InputGroup } from "react-bootstrap";
 
 const VetFilter = ({
-    specialization = [],
+    specializations = [],
     selectedSpecialization,
     onSelectSpecialization,
     onClearFilters,
@@ -15,7 +15,7 @@ const VetFilter = ({
                 value={selectedSpecialization}
                 onChange={(e) => onSelectSpecialization(e.target.value)}>
                     <option value=''>Select specialization</option>
-                    {specialization.map((specialization, index) => (
+                    {specializations.map((specialization, index) => (
                         <option key={index} value={specialization}>
                             {specialization}
                         </option>
