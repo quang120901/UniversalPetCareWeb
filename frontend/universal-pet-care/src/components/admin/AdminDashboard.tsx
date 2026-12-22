@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import AdminDashboardSideBar from "./AdminDashboardSideBar";
 import AdminOverview from "./AdminOverview";
 import VeterinarianComponent from "./VeterinarianComponent";
+import PatientComponent from "./PatientComponent";
 
 const AdminDashboard = () => {
     const [openSidebarToggle, setOpenSidebarToggle] = useState(false);
@@ -27,6 +28,7 @@ const AdminDashboard = () => {
                 <div className="main-container">
                     {activeContent === "overview" && <AdminOverview />}
                     {activeContent === "veterianarians" && <VeterinarianComponent />}
+                    {activeContent === "patients" && <PatientComponent />}
                 </div>
             </div>
         </main>
