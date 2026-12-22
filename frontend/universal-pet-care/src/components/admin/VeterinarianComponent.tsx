@@ -6,7 +6,7 @@ import DeleteConfirmationModal from "../modals/DeleteConfirmationModal";
 import { Col, OverlayTrigger, Row, Table, Tooltip } from "react-bootstrap";
 import AlertMessage from "../common/AlertMessage";
 import { Link } from "react-router-dom";
-import { BsEyeFill, BsLockFill, BsPencilFill, BsPlusSquareFill } from "react-icons/bs";
+import { BsEyeFill, BsLockFill, BsPencilFill, BsPlusSquareFill, BsTrashFill } from "react-icons/bs";
 
 const VeterinarianComponent = () => {
     const [veterinarians, setVeterinarians] = useState([]);
@@ -140,11 +140,27 @@ const VeterinarianComponent = () => {
                             <OverlayTrigger
                                 overlay={ 
                                     <Tooltip id={`tooltip-view-${index}`}>
-                                        Unlock vet information
+                                        Unlock vet account
                                     </Tooltip>
                                 }>
                                 <Link to={"/"}>
                                     <BsLockFill />
+                                </Link> 
+                            </OverlayTrigger>
+                        </td>
+
+                        <td>
+                            <OverlayTrigger
+                                overlay={ 
+                                    <Tooltip id={`tooltip-view-${index}`}>
+                                        delete vet account
+                                    </Tooltip>
+                                }>
+                                <Link
+                                    to={"#"}
+                                    className="text-danger"
+                                    onClick={() => handleShowDeleteModal(vet.id)}>
+                                    <BsTrashFill />
                                 </Link> 
                             </OverlayTrigger>
                         </td>
