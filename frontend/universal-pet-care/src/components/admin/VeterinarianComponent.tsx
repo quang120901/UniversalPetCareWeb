@@ -8,6 +8,7 @@ import AlertMessage from "../common/AlertMessage";
 import { Link } from "react-router-dom";
 import { BsEyeFill, BsLockFill, BsPencilFill, BsPlusSquareFill, BsTrashFill, BsUnlockFill } from "react-icons/bs";
 import VetFilter from "../veterinarian/VetFilter";
+import Paginator from "../common/Paginator";
 
 const VeterinarianComponent = () => {
     const [veterinarians, setVeterinarians] = useState([]);
@@ -15,6 +16,8 @@ const VeterinarianComponent = () => {
     const [vetToDelete, setVetToDelete] = useState(null);
     const [filteredVets, setFilteredVets] = useState([]);
     const [selectedSpecialization, setSelectedSpecialization] = useState("");
+
+
     const [currentPage, setCurrentPage] = useState(1);
     const [vetsPerPage] = useState(7);
 
@@ -196,7 +199,7 @@ const VeterinarianComponent = () => {
                 </thead>
                 <tbody>
 
-                    {filteredVets.map((vet, index) => (
+                    {currentVets.map((vet, index) => (
                         <tr key={index}>
                             <td>Dr. {vet.firstName}</td>
                             <td>{vet.lastName}</td>
@@ -270,6 +273,11 @@ const VeterinarianComponent = () => {
 
                 </tbody>
             </Table>
+            <Paginator
+                paginate={setCurrentPage}
+                currentPage={currentPage}
+                itemsPerPage={vetsPerPage}
+                totalItems={filteredVets.length}/>
         </main>
     )
 }
