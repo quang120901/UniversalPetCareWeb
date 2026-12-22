@@ -8,7 +8,7 @@ const VetFilter = ({
     onClearFilters,
 }) => {
     return (
-        <InputGroup className="bb-4">
+        <InputGroup className="mb-4">
             <InputGroup.Text>Filter by specialization</InputGroup.Text>
             <Form.Select
                 className="form-control"
