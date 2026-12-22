@@ -15,6 +15,12 @@ const VeterinarianComponent = () => {
     const [vetToDelete, setVetToDelete] = useState(null);
     const [filteredVets, setFilteredVets] = useState([]);
     const [selectedSpecialization, setSelectedSpecialization] = useState("");
+    const [currentPage, setCurrentPage] = useState(1);
+    const [vetsPerPage] = useState(7);
+
+    const indexOfLastVet = currentPage * vetsPerPage;
+    const indexOfFirstVet = indexOfLastVet - vetsPerPage;
+    const currentVets = filteredVets.slice(indexOfFirstVet, indexOfLastVet);
 
     const {
         successMessage,
