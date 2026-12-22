@@ -103,7 +103,7 @@ const VeterinarianComponent = () => {
                 <tbody>
 
                     {veterinarians.map((vet, index) => (
-                        <tr>
+                        <tr key={index}>
                             <td>Dr. {vet.firstName}</td>
                             <td>{vet.lastName}</td>
                             <td>{vet.email}</td>
