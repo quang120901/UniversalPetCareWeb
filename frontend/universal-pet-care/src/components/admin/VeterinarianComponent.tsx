@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import UseMessageAlerts from "../hooks/UseMessageAlerts";
 import { getVeterinarians } from "../veterinarian/VeterinarianService";
-import { deleteUser, lockUserAccount, unLockUserAccount } from "../user/UserService";
+import { deleteUser, lockUserAccount, unLockUserAccount, updateUser } from "../user/UserService";
 import DeleteConfirmationModal from "../modals/DeleteConfirmationModal";
 import { Col, OverlayTrigger, Row, Table, Tooltip } from "react-bootstrap";
 import AlertMessage from "../common/AlertMessage";
@@ -96,7 +96,23 @@ const VeterinarianComponent = () => {
         setEditVetId(vetId);
     }
 
-    
+    const handleSaveUpdate = async (vetId, editedVet) => {
+        try {
+            const response = await updateUser(editedVet, vetId);
+
+            setVeterinarians((prevVets) =>
+                prevVets.map((vet) =>
+                    vet.id === vetId ? { ...vet, ...editedVet } : vet
+            )
+        );
+        setEditVetId(null);
+        setSuccessMessage(response.message);
+        setShowSuccessAlert(true);
+        } catch (error) {
+            setErrorMessage(error.message);
+            setShowErrorAlert(true);
+        }
+    }
 
     return (
         <main className="mt-2">
