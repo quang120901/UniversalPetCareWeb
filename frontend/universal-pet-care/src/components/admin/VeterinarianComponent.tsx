@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import UseMessageAlerts from "../hooks/UseMessageAlerts";
 import { getVeterinarians } from "../veterinarian/VeterinarianService";
-import { deleteUser } from "../user/UserService";
+import { deleteUser, lockUserAccount, unLockUserAccount } from "../user/UserService";
 import DeleteConfirmationModal from "../modals/DeleteConfirmationModal";
 import { Col, OverlayTrigger, Row, Table, Tooltip } from "react-bootstrap";
 import AlertMessage from "../common/AlertMessage";
@@ -57,6 +57,33 @@ const VeterinarianComponent = () => {
     const handleShowDeleteModal = (vetId) => {
         setVetToDelete(vetId);
         setShowDeleteModal(true);
+    }
+
+    // Function to toggle lock/unlock user account
+    const handleToggleAccountLock = async (vet) => {
+        try {
+            let response;
+            if (vet.enabled) {
+                response = await lockUserAccount(vet.id);
+            } else {
+                response = await unLockUserAccount(vet.id);
+            }
+            // Optimistically update the UI to reflect the new 'enabled' state
+            setVeterinarians(
+                veterinarians.map((theVet) => 
+                    theVet.id === vet.id
+                        ? { ...theVet, enabled: !theVet.enabled }
+                        : theVet
+                    )
+            );
+            setSuccessMessage(response.message);
+            setShowErrorAlert(false);
+            setShowSuccessAlert(true);
+        } catch (error) {
+            setErrorMessage(error.response.data.message)
+            setShowSuccessAlert(false)
+            setShowErrorAlert(true)
+        }
     }
 
     return (
