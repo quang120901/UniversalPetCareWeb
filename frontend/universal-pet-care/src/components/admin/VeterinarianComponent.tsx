@@ -12,6 +12,8 @@ const VeterinarianComponent = () => {
     const [veterinarians, setVeterinarians] = useState([]);
     const [showDeleteModal, setShowDeleteModal] = useState(false);
     const [vetToDelete, setVetToDelete] = useState(null);
+    const [filteredVets, setFilteredVets] = useState([]);
+    const [selectedSpecialization, setSelectedSpecialization] = useState("");
 
     const {
         successMessage,
@@ -179,7 +181,7 @@ const VeterinarianComponent = () => {
                                         {vet.enabled ? <BsUnlockFill /> : <BsLockFill />}
                                     </span>
 
-                                    
+
                                 </OverlayTrigger>
                             </td>
 
