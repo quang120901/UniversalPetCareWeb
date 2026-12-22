@@ -6,7 +6,7 @@ import DeleteConfirmationModal from "../modals/DeleteConfirmationModal";
 import { Col, OverlayTrigger, Row, Table, Tooltip } from "react-bootstrap";
 import AlertMessage from "../common/AlertMessage";
 import { Link } from "react-router-dom";
-import { BsEyeFill, BsPlusSquareFill } from "react-icons/bs";
+import { BsEyeFill, BsLockFill, BsPencilFill, BsPlusSquareFill } from "react-icons/bs";
 
 const VeterinarianComponent = () => {
     const [veterinarians, setVeterinarians] = useState([]);
@@ -119,6 +119,32 @@ const VeterinarianComponent = () => {
                                 }>
                                 <Link to={"/"} className="text-info">
                                     <BsEyeFill />
+                                </Link> 
+                            </OverlayTrigger>
+                        </td>
+
+                        <td>
+                            <OverlayTrigger
+                                overlay={ 
+                                    <Tooltip id={`tooltip-view-${index}`}>
+                                        edit vet information
+                                    </Tooltip>
+                                }>
+                                <Link to={`/update-profile/${vet.id}`} className="text-warning">
+                                    <BsPencilFill />
+                                </Link> 
+                            </OverlayTrigger>
+                        </td>
+
+                        <td>
+                            <OverlayTrigger
+                                overlay={ 
+                                    <Tooltip id={`tooltip-view-${index}`}>
+                                        Unlock vet information
+                                    </Tooltip>
+                                }>
+                                <Link to={"/"}>
+                                    <BsLockFill />
                                 </Link> 
                             </OverlayTrigger>
                         </td>
