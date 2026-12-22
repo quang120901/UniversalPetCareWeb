@@ -40,7 +40,7 @@ const VeterinarianComponent = () => {
     }, []);
 
     const handleDeleteAccount = async () => {
-        if(vetToDelete) {
+        if (vetToDelete) {
             try {
                 const response = await deleteUser(vetToDelete);
                 setSuccessMessage(response.message);
@@ -101,70 +101,74 @@ const VeterinarianComponent = () => {
                     </tr>
                 </thead>
                 <tbody>
-                    <tr>
-                        <td>Dr. {vet.firstName}</td>
-                        <td>{vet.lastName}</td>
-                        <td>{vet.email}</td>
-                        <td>{vet.phoneNumber}</td>
-                        <td>{vet.gender}</td>
-                        <td>{vet.specialization}</td>
-                        <td>{vet.createdAt}</td>
 
-                        <td>
-                            <OverlayTrigger
-                                overlay={ 
-                                    <Tooltip id={`tooltip-view-${index}`}>
-                                        View vet information
-                                    </Tooltip>
-                                }>
-                                <Link to={"/"} className="text-info">
-                                    <BsEyeFill />
-                                </Link> 
-                            </OverlayTrigger>
-                        </td>
+                    {veterinarians.map((vet, index) => (
+                        <tr>
+                            <td>Dr. {vet.firstName}</td>
+                            <td>{vet.lastName}</td>
+                            <td>{vet.email}</td>
+                            <td>{vet.phoneNumber}</td>
+                            <td>{vet.gender}</td>
+                            <td>{vet.specialization}</td>
+                            <td>{vet.createdAt}</td>
 
-                        <td>
-                            <OverlayTrigger
-                                overlay={ 
-                                    <Tooltip id={`tooltip-view-${index}`}>
-                                        edit vet information
-                                    </Tooltip>
-                                }>
-                                <Link to={`/update-profile/${vet.id}`} className="text-warning">
-                                    <BsPencilFill />
-                                </Link> 
-                            </OverlayTrigger>
-                        </td>
+                            <td>
+                                <OverlayTrigger
+                                    overlay={
+                                        <Tooltip id={`tooltip-view-${index}`}>
+                                            View vet information
+                                        </Tooltip>
+                                    }>
+                                    <Link to={"/"} className="text-info">
+                                        <BsEyeFill />
+                                    </Link>
+                                </OverlayTrigger>
+                            </td>
 
-                        <td>
-                            <OverlayTrigger
-                                overlay={ 
-                                    <Tooltip id={`tooltip-view-${index}`}>
-                                        Unlock vet account
-                                    </Tooltip>
-                                }>
-                                <Link to={"/"}>
-                                    <BsLockFill />
-                                </Link> 
-                            </OverlayTrigger>
-                        </td>
+                            <td>
+                                <OverlayTrigger
+                                    overlay={
+                                        <Tooltip id={`tooltip-view-${index}`}>
+                                            edit vet information
+                                        </Tooltip>
+                                    }>
+                                    <Link to={`/update-profile/${vet.id}`} className="text-warning">
+                                        <BsPencilFill />
+                                    </Link>
+                                </OverlayTrigger>
+                            </td>
 
-                        <td>
-                            <OverlayTrigger
-                                overlay={ 
-                                    <Tooltip id={`tooltip-view-${index}`}>
-                                        delete vet account
-                                    </Tooltip>
-                                }>
-                                <Link
-                                    to={"#"}
-                                    className="text-danger"
-                                    onClick={() => handleShowDeleteModal(vet.id)}>
-                                    <BsTrashFill />
-                                </Link> 
-                            </OverlayTrigger>
-                        </td>
-                    </tr>
+                            <td>
+                                <OverlayTrigger
+                                    overlay={
+                                        <Tooltip id={`tooltip-view-${index}`}>
+                                            Unlock vet account
+                                        </Tooltip>
+                                    }>
+                                    <Link to={"/"}>
+                                        <BsLockFill />
+                                    </Link>
+                                </OverlayTrigger>
+                            </td>
+
+                            <td>
+                                <OverlayTrigger
+                                    overlay={
+                                        <Tooltip id={`tooltip-view-${index}`}>
+                                            delete vet account
+                                        </Tooltip>
+                                    }>
+                                    <Link
+                                        to={"#"}
+                                        className="text-danger"
+                                        onClick={() => handleShowDeleteModal(vet.id)}>
+                                        <BsTrashFill />
+                                    </Link>
+                                </OverlayTrigger>
+                            </td>
+                        </tr>
+                    ))}
+
                 </tbody>
             </Table>
         </main>
