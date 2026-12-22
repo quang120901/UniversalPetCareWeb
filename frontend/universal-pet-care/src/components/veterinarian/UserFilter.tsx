@@ -1,7 +1,7 @@
 import React from "react";
 import { Button, Form, InputGroup } from "react-bootstrap";
 
-const VetFilter = ({
+const UserFilter = ({
     label,
     values = [],
     selectedValue,
@@ -29,4 +29,4 @@ const VetFilter = ({
     )
 }
 
-export default VetFilter;
+export default UserFilter;

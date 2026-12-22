@@ -7,8 +7,8 @@ import { Col, OverlayTrigger, Row, Table, Tooltip } from "react-bootstrap";
 import AlertMessage from "../common/AlertMessage";
 import { Link } from "react-router-dom";
 import { BsEyeFill, BsLockFill, BsPencilFill, BsPlusSquareFill, BsTrashFill, BsUnlockFill } from "react-icons/bs";
-import VetFilter from "../veterinarian/VetFilter";
 import Paginator from "../common/Paginator";
+import UserFilter from "../veterinarian/UserFilter";
 
 const VeterinarianComponent = () => {
     const [veterinarians, setVeterinarians] = useState([]);
@@ -175,7 +175,7 @@ const VeterinarianComponent = () => {
             <Row className="mb=4">
                 <Col md={6}>
                     {" "}
-                    <VetFilter
+                    <UserFilter
                     values={specializations}
                     selectedValue={selectedSpecialization}
                     onSelectedValue={setSelectedSpecialization}
