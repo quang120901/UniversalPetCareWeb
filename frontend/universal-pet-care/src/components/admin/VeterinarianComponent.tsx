@@ -7,6 +7,7 @@ import { Col, OverlayTrigger, Row, Table, Tooltip } from "react-bootstrap";
 import AlertMessage from "../common/AlertMessage";
 import { Link } from "react-router-dom";
 import { BsEyeFill, BsLockFill, BsPencilFill, BsPlusSquareFill, BsTrashFill, BsUnlockFill } from "react-icons/bs";
+import VetFilter from "../veterinarian/VetFilter";
 
 const VeterinarianComponent = () => {
     const [veterinarians, setVeterinarians] = useState([]);
@@ -161,6 +162,16 @@ const VeterinarianComponent = () => {
                     </div>
                 </Col>
             </Row>
+
+            <Row>
+                <VetFilter
+                    specializations={specializations}
+                    selectedSpecialization={selectedSpecialization}
+                    onSelectSpecialization={setSelectedSpecialization}
+                    onClearFilters={handleClearFilters}
+                />
+            </Row>
+
             <Table>
                 <thead>
                     <tr>
@@ -176,7 +187,7 @@ const VeterinarianComponent = () => {
                 </thead>
                 <tbody>
 
-                    {veterinarians.map((vet, index) => (
+                    {filteredVets.map((vet, index) => (
                         <tr key={index}>
                             <td>Dr. {vet.firstName}</td>
                             <td>{vet.lastName}</td>
