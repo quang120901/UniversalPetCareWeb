@@ -1,5 +1,7 @@
 import React, { useEffect, useState } from "react";
 import UseMessageAlerts from "../hooks/UseMessageAlerts";
+import { OverlayTrigger, Table, Tooltip } from "react-bootstrap";
+import { Link } from "react-router-dom";
 
 const PatientComponent = () => {
     const [patients, setPatients] = useState([]);
@@ -30,9 +32,46 @@ const PatientComponent = () => {
     }, []);
 
     return (
-        <div>
+        <main>
+            <Table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>First Name</th>
+                        <th>Last Name</th>
+                        <th>Email</th>
+                        <th>Mobile</th>
+                        <th>Gender</th>
+                        <th>Registered on</th>
+                        <th colSpan={2}>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>{patient.id}</td>
+                        <td>{patient.firstName}</td>
+                        <td>{patient.lastName}</td>
+                        <td>{patient.email}</td>
+                        <td>{patient.phoneNumber}</td>
+                        <td>{patient.gender}</td>
+                        <td>{patient.createdAt}</td>
+                        <td>
+                            <OverlayTrigger
+                                overlay={
+                                    <Tooltip id={`tooltip-view-${index}`}>
+                                        View patient details
+                                    </Tooltip>
+                                }>
+                                <Link>
+                                    <BsEye
+                                </Link>
 
-        </div>
+                            </OverlayTrigger>
+                        </td>
+                    </tr>
+                </tbody>
+            </Table>
+        </main>
     )
 }
 
