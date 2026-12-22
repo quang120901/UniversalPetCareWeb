@@ -8,7 +8,7 @@ import AlertMessage from "../common/AlertMessage";
 import { Link } from "react-router-dom";
 import { BsEyeFill, BsLockFill, BsPencilFill, BsPlusSquareFill, BsTrashFill, BsUnlockFill } from "react-icons/bs";
 import Paginator from "../common/Paginator";
-import UserFilter from "../veterinarian/UserFilter";
+import UserFilter from "../user/UserFilter";
 
 const VeterinarianComponent = () => {
     const [veterinarians, setVeterinarians] = useState([]);
