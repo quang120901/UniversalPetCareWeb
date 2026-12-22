@@ -2,22 +2,23 @@ import React from "react";
 import { Button, Form, InputGroup } from "react-bootstrap";
 
 const VetFilter = ({
-    specializations = [],
-    selectedSpecialization,
-    onSelectSpecialization,
+    label,
+    values = [],
+    selectedValue,
+    onSelectedValue,
     onClearFilters,
 }) => {
     return (
         <InputGroup className="mb-2">
-            <InputGroup.Text>Filter by specialization</InputGroup.Text>
+            <InputGroup.Text>Filter by { label }</InputGroup.Text>
             <Form.Select
                 className="form-control"
-                value={selectedSpecialization}
-                onChange={(e) => onSelectSpecialization(e.target.value)}>
-                    <option value=''>Select specialization</option>
-                    {specializations.map((specialization, index) => (
-                        <option key={index} value={specialization}>
-                            {specialization}
+                value={selectedValue}
+                onChange={(e) => onSelectedValue(e.target.value)}>
+                    <option value=''>Select { label.toLowerCase() }</option>
+                    {values.map((value, index) => (
+                        <option key={index} value={value}>
+                            {value}
                         </option>
                     ))}
             </Form.Select>
