@@ -3,7 +3,7 @@ import UseMessageAlerts from "../hooks/UseMessageAlerts";
 import { getVeterinarians } from "../veterinarian/VeterinarianService";
 import { deleteUser } from "../user/UserService";
 import DeleteConfirmationModal from "../modals/DeleteConfirmationModal";
-import { Col, Row } from "react-bootstrap";
+import { Col, Row, Table } from "react-bootstrap";
 import AlertMessage from "../common/AlertMessage";
 import { Link } from "react-router-dom";
 import { BsPlusSquareFill } from "react-icons/bs";
@@ -87,6 +87,20 @@ const VeterinarianComponent = () => {
                     </div>
                 </Col>
             </Row>
+            <Table>
+                <thead>
+                    <tr>
+                        <th>First Name</th>
+                        <th>Last Name</th>
+                        <th>Email</th>
+                        <th>Mobile</th>
+                        <th>Gender</th>
+                        <th>Specialization</th>
+                        <th>Registered on</th>
+                        <th colSpan={4}>Action</th>
+                    </tr>
+                </thead>
+            </Table>
         </main>
     )
 }
