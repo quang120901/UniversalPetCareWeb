@@ -2,6 +2,9 @@ import React, { useEffect, useState } from "react";
 import UseMessageAlerts from "../hooks/UseMessageAlerts";
 import { getVeterinarians } from "../veterinarian/VeterinarianService";
 import { deleteUser } from "../user/UserService";
+import DeleteConfirmationModal from "../modals/DeleteConfirmationModal";
+import { Col, Row } from "react-bootstrap";
+import AlertMessage from "../common/AlertMessage";
 
 const VeterinarianComponent = () => {
     const [veterinarians, setVeterinarians] = useState([]);
@@ -55,9 +58,26 @@ const VeterinarianComponent = () => {
     }
 
     return (
-        <div>
+        <main className="mt-2">
+            <DeleteConfirmationModal
+                show={showDeleteModal}
+                onHide={() => setShowDeleteModal(false)}
+                onConfirm={handleDeleteAccount}
+                itemToDelete="veterinarian"
+            />
 
-        </div>
+            <Row>
+                <Col>
+                    {showErrorAlert && (
+                        <AlertMessage type='danger' message={errorMessage} />
+                    )}
+                    {showSuccessAlert && (
+                        <AlertMessage type='success' message={successMessage} />
+                    )}
+                </Col>
+                <Col></Col>
+            </Row>
+        </main>
     )
 }
 
