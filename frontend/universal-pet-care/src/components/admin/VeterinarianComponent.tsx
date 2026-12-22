@@ -3,10 +3,10 @@ import UseMessageAlerts from "../hooks/UseMessageAlerts";
 import { getVeterinarians } from "../veterinarian/VeterinarianService";
 import { deleteUser } from "../user/UserService";
 import DeleteConfirmationModal from "../modals/DeleteConfirmationModal";
-import { Col, Row, Table } from "react-bootstrap";
+import { Col, OverlayTrigger, Row, Table, Tooltip } from "react-bootstrap";
 import AlertMessage from "../common/AlertMessage";
 import { Link } from "react-router-dom";
-import { BsPlusSquareFill } from "react-icons/bs";
+import { BsEyeFill, BsPlusSquareFill } from "react-icons/bs";
 
 const VeterinarianComponent = () => {
     const [veterinarians, setVeterinarians] = useState([]);
@@ -100,6 +100,30 @@ const VeterinarianComponent = () => {
                         <th colSpan={4}>Action</th>
                     </tr>
                 </thead>
+                <tbody>
+                    <tr>
+                        <td>Dr. {vet.firstName}</td>
+                        <td>{vet.lastName}</td>
+                        <td>{vet.email}</td>
+                        <td>{vet.phoneNumber}</td>
+                        <td>{vet.gender}</td>
+                        <td>{vet.specialization}</td>
+                        <td>{vet.createdAt}</td>
+
+                        <td>
+                            <OverlayTrigger
+                                overlay={ 
+                                    <Tooltip id={`tooltip-view-${index}`}>
+                                        View vet information
+                                    </Tooltip>
+                                }>
+                                <Link to={"/"} className="text-info">
+                                    <BsEyeFill />
+                                </Link> 
+                            </OverlayTrigger>
+                        </td>
+                    </tr>
+                </tbody>
             </Table>
         </main>
     )
