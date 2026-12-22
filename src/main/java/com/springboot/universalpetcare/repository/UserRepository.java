@@ -7,6 +7,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
+import org.springframework.transaction.annotation.Transactional;
 
 import com.springboot.universalpetcare.model.User;
 import com.springboot.universalpetcare.model.Veterinarian;
@@ -24,6 +25,7 @@ public interface UserRepository extends JpaRepository<User, Long> {
                    @Param("phoneNumber") String phoneNumber);
     List<Veterinarian> findAllByUserType(String string);
     long countByUserType(String type);
+    @Transactional
     @Modifying
     @Query("UPDATE User u SET u.isEnabled = :enabled WHERE u.id = :userId")
     void updateUserEnabledStatus(@Param("userId")Long userId, @Param("enabled") boolean enabled);
