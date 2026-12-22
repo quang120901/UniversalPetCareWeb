@@ -60,29 +60,31 @@ const PatientComponent = () => {
                     </tr>
                 </thead>
                 <tbody>
-                    <tr>
-                        <td>{patient.id}</td>
-                        <td>{patient.firstName}</td>
-                        <td>{patient.lastName}</td>
-                        <td>{patient.email}</td>
-                        <td>{patient.phoneNumber}</td>
-                        <td>{patient.gender}</td>
-                        <td>{patient.createdAt}</td>
-                        <td>
-                            <OverlayTrigger
-                                overlay={
-                                    <Tooltip id={`tooltip-view-${index}`}>
-                                        View patient details
-                                    </Tooltip>
-                                }>
-                                <Link
-                                    to={`/user-dashboard/${patient.id}/my-dashboard`}
-                                    className="text-info">
-                                    <BsEyeFill />
-                                </Link>
-                            </OverlayTrigger>
-                        </td>
-                    </tr>
+                    {patients.map((patient, index) => (
+                        <tr key={index}>
+                            <td>{patient.id}</td>
+                            <td>{patient.firstName}</td>
+                            <td>{patient.lastName}</td>
+                            <td>{patient.email}</td>
+                            <td>{patient.phoneNumber}</td>
+                            <td>{patient.gender}</td>
+                            <td>{patient.createdAt}</td>
+                            <td>
+                                <OverlayTrigger
+                                    overlay={
+                                        <Tooltip id={`tooltip-view-${index}`}>
+                                            View patient details
+                                        </Tooltip>
+                                    }>
+                                    <Link
+                                        to={`/user-dashboard/${patient.id}/my-dashboard`}
+                                        className="text-info">
+                                        <BsEyeFill />
+                                    </Link>
+                                </OverlayTrigger>
+                            </td>
+                        </tr>
+                    ))}
                 </tbody>
             </Table>
         </main>
