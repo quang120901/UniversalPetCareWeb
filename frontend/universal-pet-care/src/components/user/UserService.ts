@@ -106,3 +106,25 @@ export const aggregateVetBySpecialization = async () => {
     throw error;
   }
 }
+
+/* This function disables a user account */
+export async function lockUserAccount(userId) {
+  try {
+    const result = await api.put(`/users/account/${userId}/lock-user-account`);
+    return result.data;
+  } catch (error) {
+    throw error;
+  }
+}
+
+/* This function enables a user account */
+export async function unLockUserAccount(userId) {
+  try {
+    const result = await api.put(
+      `/users/account/${userId}/unLock-user-account`
+    );
+    return result.data;
+  } catch (error) {
+    throw error;
+  }
+}
