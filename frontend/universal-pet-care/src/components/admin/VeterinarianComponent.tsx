@@ -88,6 +88,16 @@ const VeterinarianComponent = () => {
         }
     }
 
+    const handleCancelClick = () => {
+        setEditVetId(null);
+    }
+
+    const handleEditClick = (vetId) => {
+        setEditVetId(vetId);
+    }
+
+    
+
     return (
         <main className="mt-2">
             <DeleteConfirmationModal
