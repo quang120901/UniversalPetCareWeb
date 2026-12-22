@@ -148,4 +148,15 @@ public class UserController {
             return ResponseEntity.status(INTERNAL_SERVER_ERROR).body(new ApiResponse(e.getMessage(), null));
         }
     }
+
+    @PutMapping("/account/{userId}/lock-user-account")
+    public ResponseEntity<ApiResponse> lockUserAccount(@PathVariable Long userId) {
+        try {
+            userService.lockUserAccount(userId);
+            return ResponseEntity.ok(new ApiResponse("User account locked successfully", null));    
+        } catch (Exception e) {
+            return ResponseEntity.status(INTERNAL_SERVER_ERROR).body(new ApiResponse(e.getMessage(), null));
+        }
+        
+    }
 }
