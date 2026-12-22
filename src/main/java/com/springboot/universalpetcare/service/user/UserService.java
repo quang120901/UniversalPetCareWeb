@@ -215,4 +215,12 @@ public class UserService implements IUserService {
                     Collectors.groupingBy(User ::getUserType, Collectors.counting())));
     }
 
+
+    public void lockUserAccount(Long userId) {
+        userRepository.updateUserEnabledStatus(userId, false);
+    }
+
+    public void unLockUserAccount(Long userId) {
+        userRepository.updateUserEnabledStatus(userId, true);
+    }
 }
