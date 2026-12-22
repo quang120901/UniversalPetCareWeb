@@ -35,6 +35,7 @@ const PatientComponent = () => {
 
     return (
         <main>
+            <h5>List of Patients</h5>
             <Row>
                 <Col>The patients filter component is coming here:</Col>
                 <Col>
