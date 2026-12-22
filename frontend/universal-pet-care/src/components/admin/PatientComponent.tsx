@@ -1,8 +1,9 @@
 import React, { useEffect, useState } from "react";
 import UseMessageAlerts from "../hooks/UseMessageAlerts";
-import { OverlayTrigger, Table, Tooltip } from "react-bootstrap";
+import { Col, OverlayTrigger, Row, Table, Tooltip } from "react-bootstrap";
 import { Link } from "react-router-dom";
 import { BsEyeFill } from "react-icons/bs";
+import AlertMessage from "../common/AlertMessage";
 
 const PatientComponent = () => {
     const [patients, setPatients] = useState([]);
@@ -34,6 +35,17 @@ const PatientComponent = () => {
 
     return (
         <main>
+            <Row>
+                <Col>The patients filter component is coming here:</Col>
+                <Col>
+                    {showErrorAlert && (
+                        <AlertMessage type='danger' message={errorMessage} />
+                    )}
+                    {showErrorAlert && (
+                        <AlertMessage type='success' message={successMessage} />
+                    )}
+                </Col>
+            </Row>
             <Table>
                 <thead>
                     <tr>
