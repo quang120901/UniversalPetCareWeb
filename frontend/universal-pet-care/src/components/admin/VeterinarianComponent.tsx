@@ -114,6 +114,25 @@ const VeterinarianComponent = () => {
         }
     }
 
+    useEffect(() => {
+        let filterd = veterinarians;
+        if(selectedSpecialization) {
+            filterd = filterd.filter(
+                (vet) => vet.specialization === selectedSpecialization
+            );
+        }
+        setFilteredVets(filterd);
+    }, [selectedSpecialization, veterinarians]);
+
+    // Here extract the specialization from the veterinarin list.
+    const specializations = Array.from(
+        new Set(veterinarians.map((vet) => vet.specialization))
+    );
+
+    const handleClearFilters = () => {
+        setSelectedSpecialization("");
+    };
+
     return (
         <main className="mt-2">
             <DeleteConfirmationModal
