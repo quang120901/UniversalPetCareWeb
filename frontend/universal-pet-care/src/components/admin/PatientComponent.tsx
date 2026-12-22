@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import UseMessageAlerts from "../hooks/UseMessageAlerts";
 import { OverlayTrigger, Table, Tooltip } from "react-bootstrap";
 import { Link } from "react-router-dom";
+import { BsEyeFill } from "react-icons/bs";
 
 const PatientComponent = () => {
     const [patients, setPatients] = useState([]);
@@ -62,10 +63,11 @@ const PatientComponent = () => {
                                         View patient details
                                     </Tooltip>
                                 }>
-                                <Link>
-                                    <BsEye
+                                <Link
+                                    to={`/user-dashboard/${patient.id}/my-dashboard`}
+                                    className="text-info">
+                                    <BsEyeFill />
                                 </Link>
-
                             </OverlayTrigger>
                         </td>
                     </tr>
