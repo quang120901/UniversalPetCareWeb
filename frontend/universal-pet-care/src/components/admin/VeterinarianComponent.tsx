@@ -176,10 +176,11 @@ const VeterinarianComponent = () => {
                 <Col md={6}>
                     {" "}
                     <VetFilter
-                    specializations={specializations}
-                    selectedSpecialization={selectedSpecialization}
-                    onSelectSpecialization={setSelectedSpecialization}
+                    values={specializations}
+                    selectedValue={selectedSpecialization}
+                    onSelectedValue={setSelectedSpecialization}
                     onClearFilters={handleClearFilters}
+                    label={"specializations"}
                 />
                 </Col>
             </Row>
