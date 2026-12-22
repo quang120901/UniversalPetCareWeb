@@ -24,6 +24,9 @@ public interface UserRepository extends JpaRepository<User, Long> {
                    @Param("phoneNumber") String phoneNumber);
     List<Veterinarian> findAllByUserType(String string);
     long countByUserType(String type);
+    @Modifying
+    @Query("UPDATE User u SET u.isEnabled = :enabled WHERE u.id = :userId")
+    void updateUserEnabledStatus(@Param("userId")Long userId, @Param("enabled") boolean enabled);
 
 
 }
