@@ -5,6 +5,8 @@ import { deleteUser } from "../user/UserService";
 import DeleteConfirmationModal from "../modals/DeleteConfirmationModal";
 import { Col, Row } from "react-bootstrap";
 import AlertMessage from "../common/AlertMessage";
+import { Link } from "react-router-dom";
+import { BsPlusSquareFill } from "react-icons/bs";
 
 const VeterinarianComponent = () => {
     const [veterinarians, setVeterinarians] = useState([]);
@@ -75,7 +77,15 @@ const VeterinarianComponent = () => {
                         <AlertMessage type='success' message={successMessage} />
                     )}
                 </Col>
-                <Col></Col>
+                <Col>
+                    {" "}
+                    <div className="d-flex justify-content-end">
+                        <Link to={"/user-registration"}>
+                            {" "}
+                            <BsPlusSquareFill />
+                        </Link>
+                    </div>
+                </Col>
             </Row>
         </main>
     )
