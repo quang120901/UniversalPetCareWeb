@@ -1,5 +1,5 @@
 import React from "react";
-import { Form, InputGroup } from "react-bootstrap";
+import { Button, Form, InputGroup } from "react-bootstrap";
 
 const VetFilter = ({
     specialization = [],
@@ -8,14 +8,22 @@ const VetFilter = ({
     onClearFilters,
 }) => {
     return (
-        <InputGroup>
+        <InputGroup className="bb-4">
             <InputGroup.Text>Filter by specialization</InputGroup.Text>
             <Form.Select
                 className="form-control"
                 value={selectedSpecialization}
                 onChange={(e) => onSelectSpecialization(e.target.value)}>
                     <option value=''>Select specialization</option>
+                    {specialization.map((specialization, index) => (
+                        <option key={index} value={specialization}>
+                            {specialization}
+                        </option>
+                    ))}
             </Form.Select>
+            <Button variant="secondary" onClick={onClearFilters}>
+                Clear Filter
+            </Button>
         </InputGroup>
     )
 }
