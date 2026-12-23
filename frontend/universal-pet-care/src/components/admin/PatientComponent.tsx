@@ -47,7 +47,7 @@ const PatientComponent = () => {
                     )}
                 </Col>
             </Row>
-            <Table>
+            <Table bordered hover striped>
                 <thead>
                     <tr>
                         <th>ID</th>
