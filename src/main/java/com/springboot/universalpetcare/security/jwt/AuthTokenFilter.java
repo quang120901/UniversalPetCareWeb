@@ -33,7 +33,7 @@ public class AuthTokenFilter extends OncePerRequestFilter{
         try {
             String jwt = parseJwt(request);
             if(StringUtils.hasText(jwt) && jwtUltils.validateToken(jwt)) {
-                String email = jwtUltils.getUserNameFromToken(jwt)
+                String email = jwtUltils.getUserNameFromToken(jwt);
                 UserDetails userDetails = userDetailsService.loadUserByUsername(email);
                 var authentication = 
                         new UsernamePasswordAuthenticationToken(userDetails, null, userDetails.getAuthorities());
