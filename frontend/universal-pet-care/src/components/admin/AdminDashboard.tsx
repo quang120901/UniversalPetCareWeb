@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import AdminDashboardSideBar from "./AdminDashboardSideBar";
 import AdminOverview from "./AdminOverview";
 import VeterinarianComponent from "./VeterinarianComponent";
@@ -14,7 +14,13 @@ const AdminDashboard = () => {
 
     const handleNavigate = (component) => {
         setActiveContent(component);
+        localStorage.setItem("activeContent", component);
     };
+
+    useEffect(() => {
+        const storedActiveContent = localStorage.getItem("activeContent") || "overview";
+        setActiveContent(storedActiveContent);
+    })
 
     return (
         <main className="admin-body">
