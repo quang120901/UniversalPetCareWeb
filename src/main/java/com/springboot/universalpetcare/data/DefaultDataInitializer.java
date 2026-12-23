@@ -1,7 +1,6 @@
 package com.springboot.universalpetcare.data;
 
 import org.springframework.boot.context.event.ApplicationReadyEvent;
-import org.springframework.context.ApplicationEvent;
 import org.springframework.context.ApplicationListener;
 import org.springframework.stereotype.Component;
 
@@ -15,14 +14,15 @@ import lombok.RequiredArgsConstructor;
 
 @Component
 @RequiredArgsConstructor
-public class DefaultDataInitializer implements ApplicationListener<ApplicationEvent> {
+public class DefaultDataInitializer implements ApplicationListener<ApplicationReadyEvent> {
     private final UserRepository userRepository;
     private final VeterinarianRepository veterinarianRepository;
     private final PatientRepository patientRepository;
 
     @Override
     public void onApplicationEvent(ApplicationReadyEvent event) {
-        
+        createDefaultVetIfNotExits();
+        createDefaultPatientIfNotExits();
     }
 
 
