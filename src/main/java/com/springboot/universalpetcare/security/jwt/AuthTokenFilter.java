@@ -2,6 +2,10 @@ package com.springboot.universalpetcare.security.jwt;
 
 import java.io.IOException;
 
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.security.web.authentication.WebAuthenticationDetailsSource;
 import org.springframework.util.StringUtils;
 import org.springframework.web.filter.OncePerRequestFilter;
 
@@ -27,10 +31,19 @@ public class AuthTokenFilter extends OncePerRequestFilter{
                                     @NonNull FilterChain filterChain)
             throws ServletException, IOException {
         try {
-            
+            String jwt = parseJwt(request);
+            if(StringUtils.hasText(jwt) && jwtUltils.validateToken(jwt)) {
+                String email = jwtUltils.getUserNameFromToken(jwt)
+                UserDetails userDetails = userDetailsService.loadUserByUsername(email);
+                var authentication = 
+                        new UsernamePasswordAuthenticationToken(userDetails, null, userDetails.getAuthorities());
+                authentication.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
+                SecurityContextHolder.getContext().setAuthentication(authentication);
+            }
         } catch (Exception e) {
-            // TODO: handle exception
+            throw new  ServletException(e.getMessage());
         }
+        filterChain.doFilter(request, response);
     }
 
     private String parseJwt(HttpServletRequest request) {
