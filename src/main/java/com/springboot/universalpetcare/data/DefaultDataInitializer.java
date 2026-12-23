@@ -1,13 +1,50 @@
 package com.springboot.universalpetcare.data;
 
+import org.springframework.boot.context.event.ApplicationReadyEvent;
 import org.springframework.context.ApplicationEvent;
 import org.springframework.context.ApplicationListener;
 import org.springframework.stereotype.Component;
+
+import com.springboot.universalpetcare.model.Veterinarian;
+import com.springboot.universalpetcare.repository.PatientRepository;
+import com.springboot.universalpetcare.repository.UserRepository;
+import com.springboot.universalpetcare.repository.VeterinarianRepository;
 
 import lombok.RequiredArgsConstructor;
 
 @Component
 @RequiredArgsConstructor
 public class DefaultDataInitializer implements ApplicationListener<ApplicationEvent> {
-       
+    private final UserRepository userRepository;
+    private final VeterinarianRepository veterinarianRepository;
+    private final PatientRepository patientRepository;
+
+    @Override
+    public void onApplicationEvent(ApplicationReadyEvent event) {
+        
+    }
+
+
+    private void createDefaultVetIfNotExits() {
+        for(int i = 1; i<=30; i++) {
+            String defaultEmail = "vet"+i+"@gmail.com";
+            if(userRepository.existsByEmail(defaultEmail)) {
+                continue;
+            }
+            Veterinarian vet = new Veterinarian();
+            vet.setFirstName("Vet");
+            vet.setLastName("Number" + i);
+            vet.setGender("Not Specified");
+            vet.setPhoneNumber("1234567890");
+            vet.setEmail(defaultEmail);
+            vet.setPassword("password" + i);
+            vet.setUserType("VET");
+            vet.setSpecialization("Dermatologist");
+            Veterinarian theVet = veterinarianRepository.save(vet);
+            theVet.setEnabled(true);
+            System.out.println("Default vet user " + i + " created successfully.");
+        }
+    }
+
+    
 }
