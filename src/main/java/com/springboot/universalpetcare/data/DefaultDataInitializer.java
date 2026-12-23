@@ -5,6 +5,7 @@ import org.springframework.context.ApplicationEvent;
 import org.springframework.context.ApplicationListener;
 import org.springframework.stereotype.Component;
 
+import com.springboot.universalpetcare.model.Patient;
 import com.springboot.universalpetcare.model.Veterinarian;
 import com.springboot.universalpetcare.repository.PatientRepository;
 import com.springboot.universalpetcare.repository.UserRepository;
@@ -46,5 +47,23 @@ public class DefaultDataInitializer implements ApplicationListener<ApplicationEv
         }
     }
 
-    
+    private void createDefaultPatientIfNotExits() {
+        for(int i = 1; i<=30; i++) {
+            String defaultEmail = "pat"+i+"@gmail.com";
+            if(userRepository.existsByEmail(defaultEmail)) {
+                continue;
+            }
+            Patient pat = new Patient();
+            pat.setFirstName("Pat");
+            pat.setLastName("Patient" + i);
+            pat.setGender("Not Specified");
+            pat.setPhoneNumber("1234567890");
+            pat.setEmail(defaultEmail);
+            pat.setPassword("password" + i);
+            pat.setUserType("PATIENT");
+            Patient  thePatient = patientRepository.save(pat);
+            thePatient.setEnabled(true);
+            System.out.println("Default vet user " + i + " created successfully.");
+        }
+    }
 }
