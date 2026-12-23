@@ -1,4 +1,4 @@
-package com.springboot.universalpetcare.security.config.user;
+package com.springboot.universalpetcare.security.user;
 
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;

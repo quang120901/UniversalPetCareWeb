@@ -1,4 +1,4 @@
-package com.springboot.universalpetcare.security.config.user;
+package com.springboot.universalpetcare.security.user;
 
 import java.util.Collection;
 import java.util.List;
