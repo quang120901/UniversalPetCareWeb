@@ -1,10 +1,14 @@
 package com.springboot.universalpetcare.model;
 
+import java.util.Collection;
+import java.util.HashSet;
+
 import org.hibernate.annotations.NaturalId;
 
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.ManyToMany;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -18,6 +22,9 @@ public class Role {
     private Long id;
     @NaturalId
     private String name;
+
+    @ManyToMany
+    private Collection<User> users = new HashSet<>();
 
     public Role(String name) {
         this.name = name;
