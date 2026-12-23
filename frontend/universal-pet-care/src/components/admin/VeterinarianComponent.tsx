@@ -185,7 +185,7 @@ const VeterinarianComponent = () => {
                 </Col>
             </Row>
 
-            <Table>
+            <Table bordered hover striped>
                 <thead>
                     <tr>
                         <th>First Name</th>
