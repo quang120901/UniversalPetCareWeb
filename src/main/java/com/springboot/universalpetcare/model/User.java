@@ -2,6 +2,8 @@ package com.springboot.universalpetcare.model;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.Collection;
+import java.util.HashSet;
 import java.util.List;
 
 import org.hibernate.annotations.CreationTimestamp;
@@ -15,6 +17,9 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Inheritance;
 import jakarta.persistence.InheritanceType;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.JoinTable;
+import jakarta.persistence.ManyToMany;
 import jakarta.persistence.OneToOne;
 import jakarta.persistence.Transient;
 import lombok.AllArgsConstructor;
@@ -55,6 +60,14 @@ public class User {
    private List<Review> reviews = new ArrayList<>();
     @OneToOne(cascade = CascadeType.ALL, fetch = FetchType.EAGER, orphanRemoval = true)
     private Photo photo;
+
+    @ManyToMany(fetch = FetchType.EAGER, cascade = {CascadeType.DETACH, CascadeType.MERGE,
+                                                    CascadeType.PERSIST, CascadeType.REFRESH})
+    @JoinTable(name = "user_roles",
+             joinColumns = @JoinColumn(name="user_id",
+              referencedColumnName = "id"), inverseJoinColumns = @JoinColumn(name="role_id",
+               referencedColumnName = "id"))
+    private Collection<Role> roles = new HashSet<>();
 
 
     public void removeUserPhoto(){
