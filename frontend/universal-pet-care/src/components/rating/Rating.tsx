@@ -51,6 +51,13 @@ const Rating = ({ veterinarianId, onReviewSubmit }) => {
         onReviewSubmit();
       }
     } catch (error) {
+      if (error.response.data.status === 401) {
+        setErrorMessage("Please, login to submit a review");
+        setShowErrorAlert(true);
+      } else {
+        setErrorMessage(error.response.data.message);
+        setShowErrorAlert(true);
+      }
       setErrorMessage(error.message);
       setShowErrorAlert(true);
     }
