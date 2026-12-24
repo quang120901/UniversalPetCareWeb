@@ -2,6 +2,8 @@ package com.springboot.universalpetcare.model;
 
 import java.util.Date;
 
+import com.springboot.universalpetcare.ultis.SystemUtils;
+
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -31,6 +33,6 @@ public class VerificationToken {
     public VerificationToken(String token, User user) {
         this.token = token;
         this.user = user;
-        this.expirationDate = new Date();
+        this.expirationDate = SystemUtils.getExpirationTime();
     }
 }
