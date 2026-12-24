@@ -1,5 +1,6 @@
 package com.springboot.universalpetcare.service.token;
 
+import java.util.Calendar;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -57,20 +58,22 @@ public class VerificationTokenService implements IVerificationTokenService{
 
     @Override
     public Optional<VerificationToken> findByToken(String token) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'findByToken'");
+        return tokenRepository.findByToken(token);
     }
 
     @Override
     public void deleteVerificationToken(Long tokenId) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'deleteVerificationToken'");
+        tokenRepository.deleteById(tokenId);
     }
 
     @Override
     public boolean isTokenExpired(String token) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'isTokenExpired'");
+        Optional<VerificationToken> theToken = findByToken(token);
+        if (theToken.isEmpty()) {
+            return true;
+        }
+        VerificationToken verificationToken = theToken.get();
+        return verificationToken.getExpirationDate().getTime() <= Calendar.getInstance().getTime().getTime();
     }
-    
+
 }
