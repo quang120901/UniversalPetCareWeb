@@ -9,7 +9,7 @@ public class SystemUtils {
     public static Date getExpirationTime() {
         Calendar calendar = Calendar.getInstance();
         calendar.getTimeInMillis(new Date().getTime());
-        calendar.add(Calendar.SECOND, EXPIRATION_TIME);
+        calendar.add(Calendar.MINUTE, EXPIRATION_TIME);
         return new Date(calendar.getTime().getTime());
     }
 }
