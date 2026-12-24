@@ -8,6 +8,7 @@ import org.springframework.security.core.Authentication;
 import org.springframework.security.core.AuthenticationException;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -30,7 +31,7 @@ public class AuthController {
     private final JwtUltils jwtUltils;
     
     @PostMapping("/login")
-    public ResponseEntity<ApiResponse> login(@Valid LoginRequest request) {
+    public ResponseEntity<ApiResponse> login(@Valid @RequestBody LoginRequest request) {
         try {
             Authentication authentication =
                     authenticationManager
@@ -43,7 +44,7 @@ public class AuthController {
         } catch (DisabledException e) {
             return ResponseEntity.status(UNAUTHORIZED).body(new ApiResponse("Sorry, your account is disabled, please contact the service desk", null));
         } catch (AuthenticationException e) {
-            return ResponseEntity.status(UNAUTHORIZED).body(new ApiResponse("Authentication Failed", "Invalid username or password"));
+            return ResponseEntity.status(UNAUTHORIZED).body(new ApiResponse(e.getMessage(), "Invalid username or password"));
         }
     }
 }
