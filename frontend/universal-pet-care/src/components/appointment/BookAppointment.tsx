@@ -138,8 +138,13 @@ const BookAppointment = () => {
       handleReset();
       setShowSuccessAlert(true);
     } catch (error) {
-      setErrorMessage(error.response.data.message);
-      setShowErrorAlert(true);
+      if(error.response.data.status === 401) {
+        setErrorMessage("Please, login to book appointment.")
+        setShowErrorAlert(true);
+      } else {
+        setErrorMessage(error.response.data.message);
+        setShowErrorAlert(true);
+      }
     } finally {
       setIsProcessing(false);
     }
