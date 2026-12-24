@@ -1,5 +1,6 @@
 package com.springboot.universalpetcare.factory;
 
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 
 import com.springboot.universalpetcare.exception.AlreadyExistsException;
@@ -12,6 +13,7 @@ import lombok.RequiredArgsConstructor;
 @Component
 @RequiredArgsConstructor
 public class SimpleUserFactory implements UserFactory {
+    private final PasswordEncoder passwordEncoder;
     private final UserRepository userRepository;
     private final VeterinarianFactory veterinarianFactory;
     private final PatientFactory patientFactory;
@@ -22,6 +24,9 @@ public class SimpleUserFactory implements UserFactory {
         if(userRepository.existsByEmail(registrationRequest.getEmail())) {
             throw new AlreadyExistsException("User with email " + registrationRequest.getEmail() + " already exists.");
         }
+
+        registrationRequest.setPassword(passwordEncoder.encode(registrationRequest.getPassword()));
+
         switch (registrationRequest.getUserType()) {
             case "VETERINARIAN"->{return veterinarianFactory.createVeterinarian(registrationRequest);
             }
