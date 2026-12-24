@@ -1,6 +1,7 @@
 package com.springboot.universalpetcare.service.token;
 
 import java.util.Optional;
+import java.util.UUID;
 
 import org.springframework.stereotype.Service;
 
@@ -8,6 +9,7 @@ import com.springboot.universalpetcare.model.User;
 import com.springboot.universalpetcare.model.VerificationToken;
 import com.springboot.universalpetcare.repository.UserRepository;
 import com.springboot.universalpetcare.repository.VerificationTokenRepository;
+import com.springboot.universalpetcare.ultis.SystemUtils;
 
 import lombok.RequiredArgsConstructor;
 
@@ -15,7 +17,7 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor
 public class VerificationTokenService implements IVerificationTokenService{
     private final UserRepository userRepository;
-    private final VerificationTokenRepository verificationTokenRepository;
+    private final VerificationTokenRepository tokenRepository;
 
     @Override
     public String validateToken(String token) {
@@ -37,14 +39,20 @@ public class VerificationTokenService implements IVerificationTokenService{
 
     @Override
     public void saveVerificationTokenForUser(String token, User user) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'saveVerificationTokenForUser'");
+        var verificationToken = new VerificationToken(token, user);
+        tokenRepository.save(verificationToken);
     }
 
     @Override
     public VerificationToken generateNewVerificationToken(String oldToken) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'generateNewVerificationToken'");
+        Optional<VerificationToken> theToken = findByToken(oldToken);
+        if(theToken.isPresent()) {
+            var verificationToken = theToken.get();
+            verificationToken.setToken(UUID.randomUUID().toString());
+            verificationToken.setExpirationDate(SystemUtils.getExpirationTime());
+            tokenRepository.save(verificationToken);
+        }
+        throw new IllegalArgumentException("Invalid verification token " + oldToken);
     }
 
     @Override
