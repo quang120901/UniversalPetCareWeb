@@ -9,6 +9,7 @@ import lombok.RequiredArgsConstructor;
 import com.springboot.universalpetcare.repository.UserRepository;
 import com.springboot.universalpetcare.respone.ApiResponse;
 import com.springboot.universalpetcare.service.token.IVerificationTokenService;
+import com.springboot.universalpetcare.ultis.FeedBackMessage;
 import com.springboot.universalpetcare.ultis.UrlMapping;
 
 
@@ -20,7 +21,13 @@ public class VerificationTokenController {
     private final UserRepository userRepository;
 
     public ResponseEntity<ApiResponse> validateToken(String token) {
-        String theToken = verificationTokenService.validateToken(token);
-        ApiResponse response = 
+        String result = verificationTokenService.validateToken(token);
+        ApiResponse response = switch(result) {
+            case "INVALID" -> new ApiResponse(FeedBackMessage.INVALID_TOKEN, null);
+            case "VERIFIED" -> new ApiResponse(FeedBackMessage.INVALID_TOKEN, null);
+            case "EXPIRED" -> new ApiResponse(FeedBackMessage.INVALID_TOKEN, null);
+            case "VALID" -> new ApiResponse(FeedBackMessage.INVALID_TOKEN, null);
+            default -> new ApiResponse(FeedBackMessage.INVALID_TOKEN, null);
+        }
     }
 }
