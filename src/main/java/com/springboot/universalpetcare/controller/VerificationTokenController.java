@@ -1,13 +1,16 @@
 package com.springboot.universalpetcare.controller;
 
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import lombok.RequiredArgsConstructor;
 
 import com.springboot.universalpetcare.model.User;
+import com.springboot.universalpetcare.model.VerificationToken;
 import com.springboot.universalpetcare.repository.UserRepository;
 import com.springboot.universalpetcare.request.VerificationTokenRequest;
 import com.springboot.universalpetcare.respone.ApiResponse;
@@ -52,4 +55,12 @@ public class VerificationTokenController {
         verificationTokenService.saveVerificationTokenForUser(request.getToken(), user);
         return ResponseEntity.ok(new ApiResponse(FeedBackMessage.TOKEN_SAVED_SUCCESS, null));
     }
+
+    @PutMapping("/generate-new-token")
+    public ResponseEntity<ApiResponse> generateNewVerificationToken(@RequestParam String oldToken) {
+        VerificationToken newToken = verificationTokenService.generateNewVerificationToken(oldToken);
+        return ResponseEntity.ok(new ApiResponse("", newToken));
+    }
+
+    
 }
