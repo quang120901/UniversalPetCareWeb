@@ -27,4 +27,8 @@ public class FeedBackMessage {
     public static final String EXPIRED_TOKEN = "INVALID";
     public static final String VALID_VERIFICATION_TOKEN = "INVALID";
     public static final String TOKEN_VALIDATION_ERROR = "INVALID";
+    public static final String TOKEN_SAVED_SUCCESS = "Verification token saved successfully";
+    public static final String TOKEN_DELETE_SUCCESS = "User token deleted successfully";
+
+
 }
