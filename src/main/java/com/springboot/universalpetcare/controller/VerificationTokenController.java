@@ -1,6 +1,7 @@
 package com.springboot.universalpetcare.controller;
 
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -62,5 +63,9 @@ public class VerificationTokenController {
         return ResponseEntity.ok(new ApiResponse("", newToken));
     }
 
-    
+    @DeleteMapping("/delete-token")
+    public ResponseEntity<ApiResponse> deleteUserToken(@RequestParam Long userId) {
+        verificationTokenService.deleteVerificationToken(userId);
+        return ResponseEntity.ok(new ApiResponse("User token deleted successfully", null));
+    }
 }
