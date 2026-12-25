@@ -2,6 +2,8 @@ package com.springboot.universalpetcare.controller;
 
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -39,6 +41,7 @@ public class VerificationTokenController {
         return ResponseEntity.ok(response);
     }
 
+    @GetMapping(UrlMapping.CHECK_TOKEN_EXPIRATION)
     public ResponseEntity<ApiResponse> checkTokenExpiration(String token) {
         boolean isExpired = verificationTokenService.isTokenExpired(token);
         ApiResponse response;
@@ -50,6 +53,7 @@ public class VerificationTokenController {
         return ResponseEntity.ok(response);
     }
 
+    @PostMapping(UrlMapping.SAVE_TOKEN)
     public ResponseEntity<ApiResponse> saveVerificationTokenForUser(@RequestBody VerificationTokenRequest request) {
         User user = userRepository.findById(request.getUser().getId())
                         .orElseThrow(() -> new RuntimeException(FeedBackMessage.RESOURCE_NOT_FOUND));
@@ -57,15 +61,15 @@ public class VerificationTokenController {
         return ResponseEntity.ok(new ApiResponse(FeedBackMessage.TOKEN_SAVED_SUCCESS, null));
     }
 
-    @PutMapping("/generate-new-token")
+    @PutMapping(UrlMapping.GENERATE_NEW_TOKEN_FOR_USER)
     public ResponseEntity<ApiResponse> generateNewVerificationToken(@RequestParam String oldToken) {
         VerificationToken newToken = verificationTokenService.generateNewVerificationToken(oldToken);
         return ResponseEntity.ok(new ApiResponse("", newToken));
     }
 
-    @DeleteMapping("/delete-token")
+    @DeleteMapping(UrlMapping.DELETE_TOKEN)
     public ResponseEntity<ApiResponse> deleteUserToken(@RequestParam Long userId) {
         verificationTokenService.deleteVerificationToken(userId);
-        return ResponseEntity.ok(new ApiResponse("User token deleted successfully", null));
+        return ResponseEntity.ok(new ApiResponse(FeedBackMessage.TOKEN_DELETE_SUCCESS, null));
     }
 }
