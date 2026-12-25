@@ -83,5 +83,10 @@ public class UrlMapping {
 
     /*============================ Start Change Password ===================================*/
     public static final String TOKEN_VERIFICATION = API+"/verification" ;
+    public static final String VALIDATE_TOKEN = "/validate-token" ;
+    public static final String CHECK_TOKEN_EXPIRATION = "/check-token-expiration" ;
+    public static final String SAVE_TOKEN = "/user/save-token" ;
+    public static final String GENERATE_NEW_TOKEN_FOR_USER = "/generate-new-token" ;
+    public static final String DELETE_TOKEN = "/delete-token" ;
     /*============================ End Change Password ===================================*/
 }
