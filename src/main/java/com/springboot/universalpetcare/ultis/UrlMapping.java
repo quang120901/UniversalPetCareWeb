@@ -28,7 +28,6 @@ public class UrlMapping {
     public static final String APPROVE_APPOINTMENT = "/appointment/{id}/approve";
     public static final String DECLINE_APPOINTMENT = "/appointment/{id}/decline";
     public static final String COUNT_APPOINTMENT = "/count/appointments";
-
     /*========================= End Appointment API ================================*/
 
     /*============================ Start Pet API ===================================*/
@@ -51,6 +50,7 @@ public class UrlMapping {
     public static final String GET_PHOTO_BY_ID = "/photo/{photoId}/photo" ;
     /*============================ End Photo API ===================================*/
 
+
     /*============================ Start Review API ===================================*/
     public static final String REVIEWS = API+"/reviews" ;
     public static final String SUBMIT_REVIEW = "/submit-review" ;
@@ -60,6 +60,7 @@ public class UrlMapping {
     public static final String GET_AVERAGE_RATING ="/vet/{vetId}/get-average-rating";
     /*============================ End Review API ===================================*/
 
+
     /*============================ Start Veterinarian API ===================================*/
     public static final String VETERINARIANS = API+"/veterinarians";
     public static final String GET_ALL_VETERINARIANS = "/get-all-veterinarians";
@@ -68,10 +69,19 @@ public class UrlMapping {
     public static final String VET_AGGREGATE_BY_SPECIALIZATION = "vet/get-all-specialization" ;
     /*============================ End Veterinarian API ===================================*/
 
+
     /*============================ Start Change Password ===================================*/
     public static final String CHANGE_PASSWORD = "/user/{userId}/change-password" ;
-
-
     /*============================ End Change Password ===================================*/
 
+
+    /*============================ Start Patient ===================================*/
+    public static final String PATIENTS = API+"/patients" ;
+    public static final String GET_ALL_PATIENTS = "/get-all-patients" ;
+    /*============================ End Patient ===================================*/
+
+
+    /*============================ Start Change Password ===================================*/
+    public static final String TOKTOKEN_VERIFICATION = API+"/verification" ;
+    /*============================ End Change Password ===================================*/
 }
