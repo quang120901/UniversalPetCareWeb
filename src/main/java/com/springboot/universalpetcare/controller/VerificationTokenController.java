@@ -31,4 +31,15 @@ public class VerificationTokenController {
         };
         return ResponseEntity.ok(response);
     }
+
+    public ResponseEntity<ApiResponse> checkTokenExpiration(String token) {
+        boolean isExpired = verificationTokenService.isTokenExpired(token);
+        ApiResponse response;
+        if (isExpired) {
+            response = new ApiResponse(FeedBackMessage.EXPIRED_TOKEN, null);
+        } else {
+            response = new ApiResponse(FeedBackMessage.VALID_VERIFICATION_TOKEN, null);
+        }
+        return ResponseEntity.ok(response);
+    }
 }
