@@ -31,6 +31,10 @@ public class NotificationEventListener implements ApplicationListener<Applicatio
     @Override
     public void onApplicationEvent(ApplicationEvent event) {
         Object source = event.getSource();
+        if(source instanceof User) {
+            RegistrationCompleteEvent registrationCompleteEvent = (RegistrationCompleteEvent) event;
+            handleSendRegistrationVerificationEmail(registrationCompleteEvent);
+        }
     }
 
 
