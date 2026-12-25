@@ -1,12 +1,15 @@
 package com.springboot.universalpetcare.controller;
 
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import lombok.RequiredArgsConstructor;
 
+import com.springboot.universalpetcare.model.User;
 import com.springboot.universalpetcare.repository.UserRepository;
+import com.springboot.universalpetcare.request.VerificationTokenRequest;
 import com.springboot.universalpetcare.respone.ApiResponse;
 import com.springboot.universalpetcare.service.token.IVerificationTokenService;
 import com.springboot.universalpetcare.ultis.FeedBackMessage;
@@ -41,5 +44,12 @@ public class VerificationTokenController {
             response = new ApiResponse(FeedBackMessage.VALID_VERIFICATION_TOKEN, null);
         }
         return ResponseEntity.ok(response);
+    }
+
+    public ResponseEntity<ApiResponse> saveVerificationTokenForUser(@RequestBody VerificationTokenRequest request) {
+        User user = userRepository.findById(request.getUser().getId())
+                        .orElseThrow(() -> new RuntimeException(FeedBackMessage.RESOURCE_NOT_FOUND));
+        verificationTokenService.saveVerificationTokenForUser(request.getToken(), user);
+        return ResponseEntity.ok(new ApiResponse(FeedBackMessage.TOKEN_SAVED_SUCCESS, null));
     }
 }
