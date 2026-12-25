@@ -23,4 +23,8 @@ public class FeedBackMessage {
     public static final String ADDED_SUCCESS = "Pet added to appointment successfully";
 
     public static final String INVALID_TOKEN = "INVALID";
+    public static final String TOKEN_ALREADY_VERIFIED = "INVALID";
+    public static final String EXPIRED_TOKEN = "INVALID";
+    public static final String VALID_VERIFICATION_TOKEN = "INVALID";
+    public static final String TOKEN_VALIDATION_ERROR = "INVALID";
 }

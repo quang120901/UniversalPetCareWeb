@@ -24,10 +24,11 @@ public class VerificationTokenController {
         String result = verificationTokenService.validateToken(token);
         ApiResponse response = switch(result) {
             case "INVALID" -> new ApiResponse(FeedBackMessage.INVALID_TOKEN, null);
-            case "VERIFIED" -> new ApiResponse(FeedBackMessage.INVALID_TOKEN, null);
-            case "EXPIRED" -> new ApiResponse(FeedBackMessage.INVALID_TOKEN, null);
-            case "VALID" -> new ApiResponse(FeedBackMessage.INVALID_TOKEN, null);
-            default -> new ApiResponse(FeedBackMessage.INVALID_TOKEN, null);
-        }
+            case "VERIFIED" -> new ApiResponse(FeedBackMessage.TOKEN_ALREADY_VERIFIED, null);
+            case "EXPIRED" -> new ApiResponse(FeedBackMessage.EXPIRED_TOKEN, null);
+            case "VALID" -> new ApiResponse(FeedBackMessage.VALID_VERIFICATION_TOKEN, null);
+            default -> new ApiResponse(FeedBackMessage.TOKEN_VALIDATION_ERROR, null);
+        };
+        return ResponseEntity.ok(response);
     }
 }
