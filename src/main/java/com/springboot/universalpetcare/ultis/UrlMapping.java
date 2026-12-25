@@ -82,6 +82,6 @@ public class UrlMapping {
 
 
     /*============================ Start Change Password ===================================*/
-    public static final String TOKTOKEN_VERIFICATION = API+"/verification" ;
+    public static final String TOKEN_VERIFICATION = API+"/verification" ;
     /*============================ End Change Password ===================================*/
 }
