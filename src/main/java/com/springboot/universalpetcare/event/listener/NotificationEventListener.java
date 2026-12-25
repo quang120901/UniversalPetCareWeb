@@ -48,6 +48,18 @@ public class NotificationEventListener implements ApplicationListener<Applicatio
         } catch (MessagingException | UnsupportedEncodingException e) {
             throw new RuntimeException(e);
         }
-
     }
+
+    private void sendRegistrationVerificationEmail(User user, String url) throws MessagingException, UnsupportedEncodingException {
+        String subject = "Verify Your Email";
+        String senderName = "Universal Pet Care";
+        String mailContent = "<p> Hi, " + user.getFirstName() + ", </p>" +
+                "<p>Thank you for registering with us," +
+                "Please, follow the link below to complete your registration.</p>" +
+                "<a href=\"" + url + "\">Verify your email</a>" +
+                "<p> Thank you <br> Universal Pet Care Email Verification Service";
+        emailService.sendEmail(user.getEmail(), subject, senderName, mailContent);
+    }
+        /*============== End user registration email verification ==============*/
+
 }
