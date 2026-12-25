@@ -22,5 +22,5 @@ public class FeedBackMessage {
     public static final String APPOINTMENT_ALREADY_APPROVED = "This appointment is already approved";
     public static final String ADDED_SUCCESS = "Pet added to appointment successfully";
 
-    public static final String INVALID = "INVALID";
+    public static final String INVALID_TOKEN = "INVALID";
 }
