@@ -10,6 +10,7 @@ import com.springboot.universalpetcare.model.User;
 import com.springboot.universalpetcare.model.VerificationToken;
 import com.springboot.universalpetcare.repository.UserRepository;
 import com.springboot.universalpetcare.repository.VerificationTokenRepository;
+import com.springboot.universalpetcare.ultis.FeedBackMessage;
 import com.springboot.universalpetcare.ultis.SystemUtils;
 
 import lombok.RequiredArgsConstructor;
@@ -24,7 +25,7 @@ public class VerificationTokenService implements IVerificationTokenService{
     public String validateToken(String token) {
         Optional<VerificationToken> theToken = findByToken(token);
         if(theToken.isEmpty()) {
-            return "INVALID";
+            return FeedBackMessage.INVALID_TOKEN;
         }
         User user = theToken.get().getUser();
         if(user.isEnabled()) {
