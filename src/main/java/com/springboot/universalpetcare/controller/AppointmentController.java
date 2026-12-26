@@ -144,9 +144,9 @@ public class AppointmentController {
         try {
             Appointment appointment = appointmentService.declineAppointment(id);
             publisher.publishEvent(new AppointmentDeclinedEvent(appointment));
-            return ResponseEntity.ok(new ApiResponse(FeedBackMessage.UPDATE_SUCCESS, appointment));    
-        } catch (ResourceNotFoundException e) {
-            return ResponseEntity.status(NOT_FOUND).body(new ApiResponse(e.getMessage(), null));
+            return ResponseEntity.ok(new ApiResponse(FeedBackMessage.APPOINTMENT_DECLINED_SUCCESS, appointment));    
+        } catch (IllegalStateException e) {
+            return ResponseEntity.status(NOT_ACCEPTABLE).body(new ApiResponse(e.getMessage(), null));
         }   
     }
 
@@ -159,9 +159,9 @@ public class AppointmentController {
     public ResponseEntity<ApiResponse> getAppointmentSummary() {
         try {
             List<Map<String, Object>> summary = appointmentService.getAppointmentSummary();
-            return ResponseEntity.ok(new ApiResponse("Appointment summary retrieved successfully", summary));
+            return ResponseEntity.ok(new ApiResponse(FeedBackMessage.SUCCESS ,summary));
         } catch (Exception e) {
-            return ResponseEntity.status(INTERNAL_SERVER_ERROR).body(new ApiResponse("Error retrieving appointment summary: " + e.getMessage(), null));
+            return ResponseEntity.status(INTERNAL_SERVER_ERROR).body(new ApiResponse(FeedBackMessage.ERROR + e.getMessage(), null));
         }
     }
 }
