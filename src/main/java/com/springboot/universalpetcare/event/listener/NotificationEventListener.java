@@ -40,7 +40,7 @@ public class NotificationEventListener implements ApplicationListener<Applicatio
                     handleSendRegistrationVerificationEmail(registrationCompleteEvent);
                 }
                 break;
-                
+
             case "AppointmentBookedEvent":
                 if(source instanceof Appointment) {
                     AppointmentBookedEvent appointmentBookedEvent = (AppointmentBookedEvent) event;
@@ -56,7 +56,7 @@ public class NotificationEventListener implements ApplicationListener<Applicatio
                 if(source instanceof Appointment) {
                     AppointmentApprovedEvent appointmentApprovedEvent = (AppointmentApprovedEvent) event;
                     try {
-                        handleAppointmentApprovedNotification(appointmentApprovedEvent);(appointmentApprovedEvent);
+                        handleAppointmentApprovedNotification(appointmentApprovedEvent);
                     } catch (MessagingException | UnsupportedEncodingException e) {
                         throw new RuntimeException(e);
                     }
