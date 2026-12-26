@@ -11,6 +11,7 @@ import org.springframework.context.ApplicationListener;
 import org.springframework.stereotype.Component;
 
 import com.springboot.universalpetcare.email.EmailService;
+import com.springboot.universalpetcare.event.AppointmentApprovedEvent;
 import com.springboot.universalpetcare.event.AppointmentBookedEvent;
 import com.springboot.universalpetcare.event.RegistrationCompleteEvent;
 import com.springboot.universalpetcare.model.Appointment;
@@ -31,17 +32,35 @@ public class NotificationEventListener implements ApplicationListener<Applicatio
     @Override
     public void onApplicationEvent(ApplicationEvent event) {
         Object source = event.getSource();
-        if(source instanceof User) {
-            RegistrationCompleteEvent registrationCompleteEvent = (RegistrationCompleteEvent) event;
-            handleSendRegistrationVerificationEmail(registrationCompleteEvent);
-        }
-        if(source instanceof Appointment) {
-            AppointmentBookedEvent appointmentBookedEvent = (AppointmentBookedEvent) event;
-            try {
-                handleAppointmentBookedNotification(appointmentBookedEvent);
-            } catch (MessagingException | UnsupportedEncodingException e) {
-                throw new RuntimeException(e);
-            }
+
+        switch (source.getClass().getSimpleName()) {
+            case "RegistrationCompleteEvent":
+                if(source instanceof User) {
+                    RegistrationCompleteEvent registrationCompleteEvent = (RegistrationCompleteEvent) event;
+                    handleSendRegistrationVerificationEmail(registrationCompleteEvent);
+                }
+                break;
+                
+            case "AppointmentBookedEvent":
+                if(source instanceof Appointment) {
+                    AppointmentBookedEvent appointmentBookedEvent = (AppointmentBookedEvent) event;
+                    try {
+                        handleAppointmentBookedNotification(appointmentBookedEvent);
+                    } catch (MessagingException | UnsupportedEncodingException e) {
+                        throw new RuntimeException(e);
+                    }
+                }
+                break;
+
+            case "AppointmentApprovedEvent":
+                if(source instanceof Appointment) {
+                    AppointmentApprovedEvent appointmentApprovedEvent = (AppointmentApprovedEvent) event;
+                    try {
+                        handleAppointmentApprovedNotification(appointmentApprovedEvent);(appointmentApprovedEvent);
+                    } catch (MessagingException | UnsupportedEncodingException e) {
+                        throw new RuntimeException(e);
+                    }
+                }
         }
     }
 
@@ -91,6 +110,24 @@ public class NotificationEventListener implements ApplicationListener<Applicatio
                 "<p> Best regards.<br> Universal Pet Care Service";
         emailService.sendEmail(user.getEmail(), subject, senderName, mailContent);
     }
-    /*============== Start user registration email verification ==============*/
+    /*============== End user registration email verification ==============*/
 
+
+    /*============== Start Approve Appointment notifications ==============*/
+    private void handleAppointmentApprovedNotification(AppointmentApprovedEvent event) throws MessagingException, UnsupportedEncodingException {
+        Appointment appointment = event.getAppointment();
+        User patient = appointment.getPatient();
+        sendAppointmentApprovedNotification(patient, frontendBaseUrl);
+    }
+
+    private void sendAppointmentApprovedNotification(User user, String url) throws MessagingException, UnsupportedEncodingException {
+        String subject = "Appointment Approved";
+        String senderName = "Universal Pet Care Notification Service";
+        String mailContent = "<p> Hi, " + user.getFirstName() + "</p>" +
+                "<p>Your appointment has been approved:</p>" +
+                "<a href=\"" + url + "\">Please, check the clinic portal to view appointment details " +
+                "and veterinarian information.</a> <br/>" +
+                "<p> Best Regards.<br> Universal Pet Care";
+        emailService.sendEmail(user.getEmail(), subject, senderName, mailContent);
+    }
 }
