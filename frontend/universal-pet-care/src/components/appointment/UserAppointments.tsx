@@ -76,10 +76,12 @@ const UserAppointments = ({ user, appointments: initialAppointments }) => {
             const response = await declineAppointment(appointmentId);
             console.log("The cancellation response: ", response);
             setSuccessMessage(response.message);
+            setShowErrorAlert(false);
             setShowSuccessAlert(true);
         } catch (error) {
             console.log("The cancellation error: ", error);
             setErrorMessage(error.response.data.message);
+            setShowSuccessAlert(false);
             setShowErrorAlert(true);
         }
     }
@@ -89,10 +91,12 @@ const UserAppointments = ({ user, appointments: initialAppointments }) => {
             const response = await approveAppointment(appointmentId);
             console.log("The cancellation response: ", response);
             setSuccessMessage(response.message);
+            setShowErrorAlert(false);
             setShowSuccessAlert(true);
         } catch (error) {
             console.log("The decline error: ", error);
             setErrorMessage(error.response.data.message);
+            setShowSuccessAlert(false);
             setShowErrorAlert(true);
         }
     }
