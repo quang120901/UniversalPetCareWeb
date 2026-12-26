@@ -14,7 +14,7 @@ import AlertMessage from "../common/AlertMessage";
 import AppointmentFilter from "./AppointmentFilter";
 import Paginator from "../common/Paginator";
 
-const UserAppointments = ({ user, appointments:initialAppointments }) => {
+const UserAppointments = ({ user, appointments: initialAppointments }) => {
     const [appointments, setAppointments] = useState(initialAppointments)
 
     const [selectedStatus, setSelectedStatus] = useState("");
@@ -22,23 +22,23 @@ const UserAppointments = ({ user, appointments:initialAppointments }) => {
     const [currentPage, setCurrentPage] = useState(1);
     const [appointmentsPerPage] = useState(4)
 
-    const handlePetsUpdate = () => {    }
+    const handlePetsUpdate = () => { }
     const colors = useColorMapping();
 
     const {
-    successMessage,
-    setSuccessMessage,
-    errorMessage,
-    setErrorMessage,
-    showSuccessAlert,
-    setShowSuccessAlert,
-    showErrorAlert,
-    setShowErrorAlert,
-  } = UseMessageAlerts();
+        successMessage,
+        setSuccessMessage,
+        errorMessage,
+        setErrorMessage,
+        showSuccessAlert,
+        setShowSuccessAlert,
+        showErrorAlert,
+        setShowErrorAlert,
+    } = UseMessageAlerts();
 
-    const{recipientId} = useParams()
+    const { recipientId } = useParams()
 
-    const fetchAppointment = async(appointmentId) => {
+    const fetchAppointment = async (appointmentId) => {
         try {
             console.log("The appointment Id: ", appointmentId);
             const response = await getAppointmentById(appointmentId);
@@ -47,8 +47,8 @@ const UserAppointments = ({ user, appointments:initialAppointments }) => {
                 appointments.map((appointment) =>
                     appointment.id === updatedAppointment.id
                         ? updatedAppointment
-                        : appointment       
-            )
+                        : appointment
+                )
             );
         } catch (error) {
             console.error(error);
@@ -59,10 +59,10 @@ const UserAppointments = ({ user, appointments:initialAppointments }) => {
         fetchAppointment();
     }, [])
 
-    const handlePetsUpdate = async(updateAppointmentId) => {
+    const handlePetsUpdate = async (updateAppointmentId) => {
         try {
             await fetchAppointment(updateAppointmentId);
-            
+
         } catch (error) {
             console.error(error);
         }
@@ -71,27 +71,27 @@ const UserAppointments = ({ user, appointments:initialAppointments }) => {
     // For Vets:
 
     // Approve Appointment
-    const handleDeclineAppointment = async(appointmentId) => {
+    const handleDeclineAppointment = async (appointmentId) => {
         try {
             const response = await declineAppointment(appointmentId);
-            console.log("The cancellation response: ",response);
+            console.log("The cancellation response: ", response);
             setSuccessMessage(response.message);
             setShowSuccessAlert(true);
         } catch (error) {
-            console.log("The cancellation error: ",error);
+            console.log("The cancellation error: ", error);
             setErrorMessage(error.response.data.message);
             setShowErrorAlert(true);
         }
     }
     //Decline Appointment
-    const handleApproveAppointment = async(appointmentId) => {
+    const handleApproveAppointment = async (appointmentId) => {
         try {
             const response = await approveAppointment(appointmentId);
-            console.log("The cancellation response: ",response);
+            console.log("The cancellation response: ", response);
             setSuccessMessage(response.message);
             setShowSuccessAlert(true);
         } catch (error) {
-            console.log("The decline error: ",error);
+            console.log("The decline error: ", error);
             setErrorMessage(error.response.data.message);
             setShowErrorAlert(true);
         }
@@ -100,10 +100,10 @@ const UserAppointments = ({ user, appointments:initialAppointments }) => {
 
     //Patients:
     //Cancel Appointment
-    const handleCancelAppointment = async(id) => {
+    const handleCancelAppointment = async (id) => {
         try {
             const response = await cancelAppointment(id);
-            console.log("The cancellation response: ",response);
+            console.log("The cancellation response: ", response);
             setSuccessMessage(response.message);
             setShowSuccessAlert(true);
         } catch (error) {
@@ -112,7 +112,7 @@ const UserAppointments = ({ user, appointments:initialAppointments }) => {
         }
     }
     //Update Appointment
-    const handleUpdateAppointment = async(updatedAppointment) => {
+    const handleUpdateAppointment = async (updatedAppointment) => {
         try {
             const result = await updateAppointment(
                 updatedAppointment.id,
@@ -122,8 +122,8 @@ const UserAppointments = ({ user, appointments:initialAppointments }) => {
                 appointments.map((appointment) =>
                     appointment.id === updatedAppointment.id
                         ? updatedAppointment
-                        : appointment       
-            )
+                        : appointment
+                )
             );
             console.log("The result from update :", result);
             setSuccessMessage(result.data.message);
@@ -145,7 +145,7 @@ const UserAppointments = ({ user, appointments:initialAppointments }) => {
 
     useEffect(() => {
         let filter = appointments;
-        if(selectedStatus && selectedStatus !== "all") {
+        if (selectedStatus && selectedStatus !== "all") {
             filter = appointments.filter(
                 (appointment) => appointment.status === selectedStatus
             )
@@ -163,17 +163,11 @@ const UserAppointments = ({ user, appointments:initialAppointments }) => {
 
     return (
         <Container className="p-3">
-            {showSuccessAlert && (
-                <AlertMessage type={"success"} message={successMessage} />
-            )}
-            {showErrorAlert && (
-                <AlertMessage type={"danger"} message={errorMessage} />
-            )}
 
-            <AppointmentFilter 
-                onClearFilters={handleClearFilter} 
-                statuses={statuses} 
-                onSelectStatus={onSelectStatus}/>
+            <AppointmentFilter
+                onClearFilters={handleClearFilter}
+                statuses={statuses}
+                onSelectStatus={onSelectStatus} />
             <Accordion className="mt-4 mb-5">
                 {currentAppointments.map((appointment, index) => {
                     const formattedStatus = formatAppointmentStatus(appointment.status);
@@ -184,11 +178,11 @@ const UserAppointments = ({ user, appointments:initialAppointments }) => {
 
                     const isApproved = formattedStatus === "approved";
 
-                    return(<Accordion.Item eventKey={index} key={index} className="mb-2">
+                    return (<Accordion.Item eventKey={index} key={index} className="mb-2">
                         <Accordion.Header>
                             <div>
-                                <div className="mb-3">Date: { appointment.appointmentDate }</div>
-                                <div style={{color: statusColor}}>Status: { formattedStatus }</div>
+                                <div className="mb-3">Date: {appointment.appointmentDate}</div>
+                                <div style={{ color: statusColor }}>Status: {formattedStatus}</div>
                             </div>
                         </Accordion.Header>
                         <Accordion.Body>
@@ -238,24 +232,33 @@ const UserAppointments = ({ user, appointments:initialAppointments }) => {
 
                                 {isApproved && (
                                     <UserInformation
-                                        userType={user.userType} 
+                                        userType={user.userType}
                                         appointment={appointment}
                                     />
                                 )}
                             </Row>
 
+                            {showErrorAlert && (
+                                <AlertMessage type={"danger"} message={errorMessage} />
+                            )}
+
+                            {showSuccessAlert && (
+                                <AlertMessage type={"success"} message={successMessage} />
+                            )}
+
                             {user.userType === UserType.PATIENT && (
-                                <Link to={`/book-appointment/${recipientId}/new-appointment`}>
+                                <Link to={`/book-appointment/${appointment.veterinarianId}/new-appointment`}>
                                     Book New Appointment
                                 </Link>
                             )}
-                            
+
                             {user && user.userType === UserType.PATIENT && (
                                 <div>
                                     <PatientActions
                                         onCancel={handleCancelAppointment}
                                         onUpdate={handleUpdateAppointment}
                                         isDisabled={!isWaitingForApproval}
+                                        appointment={appointment}
                                     />
                                 </div>
                             )}
@@ -266,6 +269,7 @@ const UserAppointments = ({ user, appointments:initialAppointments }) => {
                                         onApprove={handleApproveAppointment}
                                         onDecline={handleDeclineAppointment}
                                         isDisabled={!isWaitingForApproval}
+                                        appointment={appointment}
                                     />
                                 </div>
                             )}
@@ -274,8 +278,8 @@ const UserAppointments = ({ user, appointments:initialAppointments }) => {
                 })}
             </Accordion>
 
-            <Paginator 
-                itemsPerPage={appointmentsPerPage} 
+            <Paginator
+                itemsPerPage={appointmentsPerPage}
                 totalItems={filteredAppointments.length}
                 paginate={setCurrentPage}
                 currentPage={currentPage}
