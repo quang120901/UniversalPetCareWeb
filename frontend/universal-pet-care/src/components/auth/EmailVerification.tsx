@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { verifyEmail } from "./AuthService";
 import ProcessSpinner from "../common/ProcessSpinner";
 
@@ -9,7 +9,18 @@ const EmailVerification = () => {
     const [alertType, setAlertType] = useState("alert-info");
     const [isProcessing, setIsProcessing] = useState(false);
 
-    const verityEmail = async (token) => {
+    useEffect(() => {
+        const queryParams = new URLSearchParams(window.location.search);
+        const token = queryParams.get("token");
+        if(token) {
+            verifyEmailToken(token);
+        } else if (!token) {
+            setVerificationMessage("No token provided.");
+            setAlertType("alert-danger");
+        }
+    }, []);
+
+    const verifyEmailToken = async (token) => {
         setIsProcessing(true);
         try {
             const response = await verifyEmail(token);
