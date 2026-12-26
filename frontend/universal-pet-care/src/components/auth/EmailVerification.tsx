@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { verifyEmail } from "./AuthService";
+import ProcessSpinner from "../common/ProcessSpinner";
 
 const EmailVerification = () => {
     const [verificationMessage, setVerificationMessage] = useState(
@@ -52,8 +53,18 @@ const EmailVerification = () => {
     }
 
     return(
-        <div></div>
-    )
+        <div className="d-flex justify-content-center mt-lg-5">
+            {isProcessing ? (
+                <ProcessSpinner message="Processing your request, please wait..." />
+            ) : (
+                <div className="col-12 col-md-6">
+                    <div className={`alert ${alertType}`} role="alert">
+                        {verificationMessage}
+                    </div>
+                </div>
+            )}
+        </div>
+    );
 };
 
 export default EmailVerification;
