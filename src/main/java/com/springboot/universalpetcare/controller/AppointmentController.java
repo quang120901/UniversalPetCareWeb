@@ -8,7 +8,9 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.springboot.universalpetcare.event.AppointmentApprovedEvent;
 import com.springboot.universalpetcare.event.AppointmentBookedEvent;
+import com.springboot.universalpetcare.event.AppointmentDeclinedEvent;
 import com.springboot.universalpetcare.exception.ResourceNotFoundException;
 import com.springboot.universalpetcare.model.Appointment;
 import com.springboot.universalpetcare.request.AppointmentUpdateRequest;
@@ -130,6 +132,7 @@ public class AppointmentController {
     public ResponseEntity<ApiResponse> approveAppointment(@PathVariable Long id) {
         try {
             Appointment appointment = appointmentService.approveAppointment(id);
+            publisher.publishEvent(new AppointmentApprovedEvent(appointment));
             return ResponseEntity.ok(new ApiResponse(FeedBackMessage.UPDATE_SUCCESS, appointment));    
         } catch (IllegalStateException e) {
             return ResponseEntity.status(NOT_ACCEPTABLE).body(new ApiResponse(e.getMessage(), null));
@@ -140,6 +143,7 @@ public class AppointmentController {
     public ResponseEntity<ApiResponse> declineAppointment(@PathVariable Long id) {
         try {
             Appointment appointment = appointmentService.declineAppointment(id);
+            publisher.publishEvent(new AppointmentDeclinedEvent(appointment));
             return ResponseEntity.ok(new ApiResponse(FeedBackMessage.UPDATE_SUCCESS, appointment));    
         } catch (ResourceNotFoundException e) {
             return ResponseEntity.status(NOT_FOUND).body(new ApiResponse(e.getMessage(), null));
