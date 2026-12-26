@@ -104,11 +104,6 @@ const UserDashboard = () => {
 
     return (
         <Container>
-            {showErrorAlert && (<AlertMessage type={"danger"} message={errorMessage} />)}
-
-            {showSuccessAlert && (
-                <AlertMessage type={"success"} message={successMessage} />
-            )}
             <Tabs 
                 className="mb-2" 
                 justify
