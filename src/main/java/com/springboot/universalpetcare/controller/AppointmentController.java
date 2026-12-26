@@ -3,10 +3,12 @@ package com.springboot.universalpetcare.controller;
 import java.util.List;
 import java.util.Map;
 
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.springboot.universalpetcare.event.AppointmentBookedEvent;
 import com.springboot.universalpetcare.exception.ResourceNotFoundException;
 import com.springboot.universalpetcare.model.Appointment;
 import com.springboot.universalpetcare.request.AppointmentUpdateRequest;
@@ -37,6 +39,7 @@ import com.springboot.universalpetcare.ultis.UrlMapping;
 @RequestMapping(UrlMapping.APPOINTMENTS)
 public class AppointmentController {
     private final AppointmentService appointmentService;
+    private final ApplicationEventPublisher publisher;
 
     @GetMapping(UrlMapping.ALL_APPOINTMENT)
     public String getMethodName(@RequestParam String param) {
@@ -60,6 +63,7 @@ public class AppointmentController {
         @RequestParam Long recipientId) {
             try {
                 Appointment theAppoinment = appointmentService.createAppointment(request, senderId, recipientId);
+                publisher.publishEvent(new AppointmentBookedEvent(theAppoinment));
                 return ResponseEntity.ok(new ApiResponse(FeedBackMessage.CREATE_SUCCESS, theAppoinment));
             } catch (ResourceNotFoundException e) {
                 return ResponseEntity.status(NOT_FOUND).body(new ApiResponse(e.getMessage(), null));
