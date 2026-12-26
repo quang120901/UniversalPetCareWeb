@@ -36,14 +36,14 @@ public class NotificationEventListener implements ApplicationListener<Applicatio
 
         switch (source.getClass().getSimpleName()) {
             case "RegistrationCompleteEvent":
-                if(source instanceof User) {
+                if (source instanceof User) {
                     RegistrationCompleteEvent registrationCompleteEvent = (RegistrationCompleteEvent) event;
                     handleSendRegistrationVerificationEmail(registrationCompleteEvent);
                 }
                 break;
 
             case "AppointmentBookedEvent":
-                if(source instanceof Appointment) {
+                if (source instanceof Appointment) {
                     AppointmentBookedEvent appointmentBookedEvent = (AppointmentBookedEvent) event;
                     try {
                         handleAppointmentBookedNotification(appointmentBookedEvent);
@@ -54,7 +54,7 @@ public class NotificationEventListener implements ApplicationListener<Applicatio
                 break;
 
             case "AppointmentApprovedEvent":
-                if(source instanceof Appointment) {
+                if (source instanceof Appointment) {
                     AppointmentApprovedEvent appointmentApprovedEvent = (AppointmentApprovedEvent) event;
                     try {
                         handleAppointmentApprovedNotification(appointmentApprovedEvent);
@@ -62,10 +62,10 @@ public class NotificationEventListener implements ApplicationListener<Applicatio
                         throw new RuntimeException(e);
                     }
                 }
-            break;
+                break;
 
             case "AppointmentDeclinedEvent":
-                if(source instanceof Appointment) {
+                if (source instanceof Appointment) {
                     AppointmentDeclinedEvent AppointmentDeclinedEvent = (AppointmentDeclinedEvent) event;
                     try {
                         handleAppointmentDeclineNotification(AppointmentDeclinedEvent);
@@ -73,15 +73,14 @@ public class NotificationEventListener implements ApplicationListener<Applicatio
                         throw new RuntimeException(e);
                     }
                 }
-            break;
+                break;
 
             default:
                 break;
         }
     }
 
-
-    /*============== Start user registration email verification ==============*/
+    /* ============== Start user registration email verification ============== */
     private void handleSendRegistrationVerificationEmail(RegistrationCompleteEvent event) {
         User user = event.getUser();
         // Generate a token for the user
@@ -89,7 +88,7 @@ public class NotificationEventListener implements ApplicationListener<Applicatio
         // Save the token for the user
         tokenService.saveVerificationTokenForUser(vToken, user);
         // Build the verification url
-        String verificationUrl = frontendBaseUrl +"/email-verification?token="+vToken;
+        String verificationUrl = frontendBaseUrl + "/email-verification?token=" + vToken;
         try {
             sendRegistrationVerificationEmail(user, verificationUrl);
         } catch (MessagingException | UnsupportedEncodingException e) {
@@ -97,7 +96,8 @@ public class NotificationEventListener implements ApplicationListener<Applicatio
         }
     }
 
-    private void sendRegistrationVerificationEmail(User user, String url) throws MessagingException, UnsupportedEncodingException {
+    private void sendRegistrationVerificationEmail(User user, String url)
+            throws MessagingException, UnsupportedEncodingException {
         String subject = "Verify Your Email";
         String senderName = "Universal Pet Care";
         String mailContent = "<p> Hi, " + user.getFirstName() + ", </p>" +
@@ -107,17 +107,18 @@ public class NotificationEventListener implements ApplicationListener<Applicatio
                 "<p> Thank you <br> Universal Pet Care Email Verification Service";
         emailService.sendEmail(user.getEmail(), subject, senderName, mailContent);
     }
-    /*============== End user registration email verification ==============*/
+    /* ============== End user registration email verification ============== */
 
-
-    /*============== Start user registration email verification ==============*/
-    private void handleAppointmentBookedNotification(AppointmentBookedEvent event) throws MessagingException, UnsupportedEncodingException {
+    /* ============== Start user registration email verification ============== */
+    private void handleAppointmentBookedNotification(AppointmentBookedEvent event)
+            throws MessagingException, UnsupportedEncodingException {
         Appointment appointment = event.getAppointment();
         User veterinary = appointment.getVeterinarian();
         sendAppointmentBookedNotification(veterinary, frontendBaseUrl);
     }
 
-    private void sendAppointmentBookedNotification(User user, String url) throws MessagingException, UnsupportedEncodingException {
+    private void sendAppointmentBookedNotification(User user, String url)
+            throws MessagingException, UnsupportedEncodingException {
         String subject = "New Appointment Notification";
         String senderName = "Universal Pet Care";
         String mailContent = "<p> Hi, " + user.getFirstName() + ", </p>" +
@@ -126,17 +127,18 @@ public class NotificationEventListener implements ApplicationListener<Applicatio
                 "<p> Best regards.<br> Universal Pet Care Service";
         emailService.sendEmail(user.getEmail(), subject, senderName, mailContent);
     }
-    /*============== End user registration email verification ==============*/
+    /* ============== End user registration email verification ============== */
 
-
-    /*============== Start Approve Appointment notifications ==============*/
-    private void handleAppointmentApprovedNotification(AppointmentApprovedEvent event) throws MessagingException, UnsupportedEncodingException {
+    /* ============== Start Approve Appointment notifications ============== */
+    private void handleAppointmentApprovedNotification(AppointmentApprovedEvent event)
+            throws MessagingException, UnsupportedEncodingException {
         Appointment appointment = event.getAppointment();
         User patient = appointment.getPatient();
         sendAppointmentApprovedNotification(patient, frontendBaseUrl);
     }
 
-    private void sendAppointmentApprovedNotification(User user, String url) throws MessagingException, UnsupportedEncodingException {
+    private void sendAppointmentApprovedNotification(User user, String url)
+            throws MessagingException, UnsupportedEncodingException {
         String subject = "Appointment Approved";
         String senderName = "Universal Pet Care Notification Service";
         String mailContent = "<p> Hi, " + user.getFirstName() + "</p>" +
@@ -146,17 +148,18 @@ public class NotificationEventListener implements ApplicationListener<Applicatio
                 "<p> Best Regards.<br> Universal Pet Care";
         emailService.sendEmail(user.getEmail(), subject, senderName, mailContent);
     }
-    /*============== End Approve Appointment notifications ==============*/
+    /* ============== End Approve Appointment notifications ============== */
 
-
-    /*============== Start Decline Appointment notifications ==============*/
-    private void handleAppointmentDeclineNotification(AppointmentDeclinedEvent event) throws MessagingException, UnsupportedEncodingException {
+    /* ============== Start Decline Appointment notifications ============== */
+    private void handleAppointmentDeclineNotification(AppointmentDeclinedEvent event)
+            throws MessagingException, UnsupportedEncodingException {
         Appointment appointment = event.getAppointment();
         User patient = appointment.getPatient();
         sendAppointmentDeclineNotification(patient, frontendBaseUrl);
     }
 
-    private void sendAppointmentDeclineNotification(User user, String url) throws MessagingException, UnsupportedEncodingException {
+    private void sendAppointmentDeclineNotification(User user, String url)
+            throws MessagingException, UnsupportedEncodingException {
         String subject = "Appointment Not Approved";
         String senderName = "Universal Pet Care Notification Service";
         String mailContent = "<p> Hi, " + user.getFirstName() + "</p>" +
@@ -166,6 +169,6 @@ public class NotificationEventListener implements ApplicationListener<Applicatio
                 "<p> Best Regards.<br> Universal Pet Care";
         emailService.sendEmail(user.getEmail(), subject, senderName, mailContent);
     }
-    /*============== End Decline Appointment notifications ==============*/
+    /* ============== End Decline Appointment notifications ============== */
 
 }
