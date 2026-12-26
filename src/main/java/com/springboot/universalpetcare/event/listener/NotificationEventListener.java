@@ -62,6 +62,21 @@ public class NotificationEventListener implements ApplicationListener<Applicatio
                         throw new RuntimeException(e);
                     }
                 }
+            break;
+
+            case "AppointmentDeclinedEvent":
+                if(source instanceof Appointment) {
+                    AppointmentDeclinedEvent AppointmentDeclinedEvent = (AppointmentDeclinedEvent) event;
+                    try {
+                        handleAppointmentDeclineNotification(AppointmentDeclinedEvent);
+                    } catch (MessagingException | UnsupportedEncodingException e) {
+                        throw new RuntimeException(e);
+                    }
+                }
+            break;
+
+            default:
+                break;
         }
     }
 
