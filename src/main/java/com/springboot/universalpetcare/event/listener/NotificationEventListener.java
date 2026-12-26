@@ -1,7 +1,5 @@
 package com.springboot.universalpetcare.event.listener;
 
-import com.springboot.universalpetcare.service.token.VerificationTokenService;
-
 import jakarta.mail.MessagingException;
 
 import java.io.UnsupportedEncodingException;
@@ -13,7 +11,9 @@ import org.springframework.context.ApplicationListener;
 import org.springframework.stereotype.Component;
 
 import com.springboot.universalpetcare.email.EmailService;
+import com.springboot.universalpetcare.event.AppointmentBookedEvent;
 import com.springboot.universalpetcare.event.RegistrationCompleteEvent;
+import com.springboot.universalpetcare.model.Appointment;
 import com.springboot.universalpetcare.model.User;
 import com.springboot.universalpetcare.service.token.IVerificationTokenService;
 
@@ -34,6 +34,14 @@ public class NotificationEventListener implements ApplicationListener<Applicatio
         if(source instanceof User) {
             RegistrationCompleteEvent registrationCompleteEvent = (RegistrationCompleteEvent) event;
             handleSendRegistrationVerificationEmail(registrationCompleteEvent);
+        }
+        if(source instanceof Appointment) {
+            AppointmentBookedEvent appointmentBookedEvent = (AppointmentBookedEvent) event;
+            try {
+                handleAppointmentBookedNotification(appointmentBookedEvent);
+            } catch (MessagingException | UnsupportedEncodingException e) {
+                throw new RuntimeException(e);
+            }
         }
     }
 
@@ -64,6 +72,25 @@ public class NotificationEventListener implements ApplicationListener<Applicatio
                 "<p> Thank you <br> Universal Pet Care Email Verification Service";
         emailService.sendEmail(user.getEmail(), subject, senderName, mailContent);
     }
-        /*============== End user registration email verification ==============*/
+    /*============== End user registration email verification ==============*/
+
+
+    /*============== Start user registration email verification ==============*/
+    private void handleAppointmentBookedNotification(AppointmentBookedEvent event) throws MessagingException, UnsupportedEncodingException {
+        Appointment appointment = event.getAppointment();
+        User veterinary = appointment.getVeterinarian();
+        sendAppointmentBookedNotification(veterinary, frontendBaseUrl);
+    }
+
+    private void sendAppointmentBookedNotification(User user, String url) throws MessagingException, UnsupportedEncodingException {
+        String subject = "New Appointment Notification";
+        String senderName = "Universal Pet Care";
+        String mailContent = "<p> Hi, " + user.getFirstName() + ", </p>" +
+                "<p>You have a new appointment schedule:</p>" +
+                "<a href=\"" + url + "\">Please, check the clinic portal to view appointment details.</a> <br/>" +
+                "<p> Best regards.<br> Universal Pet Care Service";
+        emailService.sendEmail(user.getEmail(), subject, senderName, mailContent);
+    }
+    /*============== Start user registration email verification ==============*/
 
 }
