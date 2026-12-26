@@ -13,6 +13,7 @@ import org.springframework.stereotype.Component;
 import com.springboot.universalpetcare.email.EmailService;
 import com.springboot.universalpetcare.event.AppointmentApprovedEvent;
 import com.springboot.universalpetcare.event.AppointmentBookedEvent;
+import com.springboot.universalpetcare.event.AppointmentDeclinedEvent;
 import com.springboot.universalpetcare.event.RegistrationCompleteEvent;
 import com.springboot.universalpetcare.model.Appointment;
 import com.springboot.universalpetcare.model.User;
@@ -130,4 +131,26 @@ public class NotificationEventListener implements ApplicationListener<Applicatio
                 "<p> Best Regards.<br> Universal Pet Care";
         emailService.sendEmail(user.getEmail(), subject, senderName, mailContent);
     }
+    /*============== End Approve Appointment notifications ==============*/
+
+
+    /*============== Start Decline Appointment notifications ==============*/
+    private void handleAppointmentDeclineNotification(AppointmentDeclinedEvent event) throws MessagingException, UnsupportedEncodingException {
+        Appointment appointment = event.getAppointment();
+        User patient = appointment.getPatient();
+        sendAppointmentDeclineNotification(patient, frontendBaseUrl);
+    }
+
+    private void sendAppointmentDeclineNotification(User user, String url) throws MessagingException, UnsupportedEncodingException {
+        String subject = "Appointment Not Approved";
+        String senderName = "Universal Pet Care Notification Service";
+        String mailContent = "<p> Hi, " + user.getFirstName() + "</p>" +
+                "<p>We are sorry, your appointment was not approved at this time,<br/> " +
+                "Please, kindly make a reschedule for another date. Thanks</p>" +
+                "<a href=\"" + url + "\">Please, check the clinic portal to view appointment details.</a> <br/>" +
+                "<p> Best Regards.<br> Universal Pet Care";
+        emailService.sendEmail(user.getEmail(), subject, senderName, mailContent);
+    }
+    /*============== End Decline Appointment notifications ==============*/
+
 }
