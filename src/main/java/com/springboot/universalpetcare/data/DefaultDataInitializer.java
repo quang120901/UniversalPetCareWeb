@@ -43,12 +43,14 @@ public class DefaultDataInitializer implements ApplicationListener<ApplicationRe
         Set<String> defaultRoles = Set.of("ROLE_ADMIN", "ROLE_PATIENT", "ROLE_VET");
         createDefaultRoleIfNotExits(defaultRoles);
 
+        createDefaultAdminIfNotExists();
         createDefaultVetIfNotExits();
         createDefaultPatientIfNotExits();
     }
 
 
     private void createDefaultVetIfNotExits() {
+        Role vetRole = roleService.getRoleByName("ROLE_VET");
         for(int i = 1; i<=10; i++) {
             String defaultEmail = "vet"+i+"@gmail.com";
             if(userRepository.existsByEmail(defaultEmail)) {
@@ -60,7 +62,7 @@ public class DefaultDataInitializer implements ApplicationListener<ApplicationRe
             vet.setGender("Not Specified");
             vet.setPhoneNumber("1234567890");
             vet.setEmail(defaultEmail);
-            vet.setPassword("password" + i);
+            vet.setPassword(passwordEncoder.encode("password"+i));
             vet.setUserType("VET");
             vet.setSpecialization("Dermatologist");
             Veterinarian theVet = veterinarianRepository.save(vet);
