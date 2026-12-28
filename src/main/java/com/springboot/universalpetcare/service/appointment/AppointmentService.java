@@ -2,6 +2,7 @@ package com.springboot.universalpetcare.service.appointment;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
+import java.time.temporal.ChronoUnit;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -167,5 +168,13 @@ public class AppointmentService implements IAppointmentService {
 
     private String formatAppointmentStatus(AppointmentStatus appointmentStatus) {
         return appointmentStatus.toString().replace("_", "-").toLowerCase();
+    }
+
+    public void setAppointmentStatus(Long appointmentId) {
+        Appointment appointment = getAppointmentById(appointmentId);
+        LocalDate currentDate = LocalDate.now();
+        LocalTime currentTime = LocalTime.now();
+        LocalTime appointmentEndTime = appointment.getAppointmentTime()
+                .plusMinutes(2).truncatedTo(ChronoUnit.MINUTES);
     }
 }
