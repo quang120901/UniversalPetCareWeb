@@ -63,7 +63,7 @@ const VeterinarianListing = () => {
       </React.Fragment>
       ) : (
         <NoDataAvailable 
-        dataType={" vet data "}
+        dataType={" veterinarians data "}
         message={errorMessage}/>
       )}
     
