@@ -17,17 +17,17 @@ import lombok.RequiredArgsConstructor;
 public class RoleController {
     private final IRoleService roleService;
 
-    @GetMapping("all-roles")
+    @GetMapping("/all-roles")
     public List<Role> getAllRoles() {
         return roleService.getAllRoles();
     }
 
-    @GetMapping("get-by-id")
+    @GetMapping("/role/get-by-id/role")
     public Role getRoleById(Long id) {
         return roleService.getRoleById(id);
     }
 
-    @GetMapping("get-by-name")
+    @GetMapping("/role/get-by-name")
     public Role getRoleByName(String roleName) {
         return roleService.getRoleByName(roleName);
     }
