@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Button, Card, Col, Container, Form, InputGroup, Row } from "react-bootstrap";
 import { BsLockFill, BsPersonFill } from "react-icons/bs";
 import { Link, useLocation, useNavigate } from "react-router-dom";
@@ -24,6 +24,13 @@ const Login = () => {
             [name]: value,
         }))
     }
+
+    useEffect(() => {
+        const isAthenticated = localStorage.getItem("authToken");
+        if (isAthenticated) {
+            navigate(from, { replace: true });
+        }
+    })
 
     const handleLogin = async (e) => {
         e.preventDefault()
