@@ -4,6 +4,7 @@ import VeterinarianCard from "./VeterinarianCard";
 import { getVeterinarians } from "./VeterinarianService";
 import VeterinarianSearch from "./VeterinarianSearch";
 import UseMessageAlerts from "../hooks/UseMessageAlerts";
+import NoDataAvailable from "../common/NoDataAvailable";
 
 const VeterinarianListing = () => {
   const [veterinarians, setVeterinarians] = useState([]);
@@ -43,7 +44,9 @@ const VeterinarianListing = () => {
 
   return (
     <Container>
-      <Row className='justify-content-center'>
+      {veterinarians && veterinarians.length > 0 ? (
+  <React.Fragment>
+  <Row className='justify-content-center'>
         <h2 className='text-center mb-4 mt-4'>Meet Our Veterinarians</h2>
       </Row>
 
@@ -57,6 +60,14 @@ const VeterinarianListing = () => {
           ))}
         </Col>
       </Row>
+      </React.Fragment>
+      ) : (
+        <NoDataAvailable 
+        dataType={" vet data "}
+        message={errorMessage}/>
+      )}
+    
+    
     </Container>
   );
 };
