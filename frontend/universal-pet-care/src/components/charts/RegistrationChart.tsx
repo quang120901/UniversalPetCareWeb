@@ -30,17 +30,23 @@ const RegistrationChart = () => {
     }, []);
 
     return (
-        <ResponsiveContainer width={"60%"} height={400}>
-            <h5 className="chart-title mb-5">Users Registration Overview</h5>
-            <BarChart data={userData}>
-                <XAxis dataKey='name' angle={-50} textAnchor="end" height={70} />
-                <YAxis />
-                <Tooltip />
-                <Legend />
-                <Bar dataKey={"Veterinarians"} fill='#2f6a32'/>
-                <Bar dataKey={"Patients"} fill='#d26161'/>
-            </BarChart>
-        </ResponsiveContainer>
+        <section>
+            <React.Fragment>
+               <ResponsiveContainer width={"60%"} height={400}>
+                <h5 className="chart-title mb-5">Users Registration Overview</h5>
+                <BarChart data={userData}>
+                    <XAxis dataKey='name' angle={-50} textAnchor="end" height={70} />
+                    <YAxis />
+                    <Tooltip />
+                    <Legend />
+                    <Bar dataKey={"Veterinarians"} fill='#2f6a32'/>
+                    <Bar dataKey={"Patients"} fill='#d26161'/>
+                </BarChart>
+                </ResponsiveContainer>             
+            </React.Fragment>
+
+        </section>
+
     )
 }
 
