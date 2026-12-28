@@ -1,5 +1,5 @@
 import React from "react";
-import { Navigate, useLocation } from "react-router-dom";
+import { Navigate, Outlet, useLocation } from "react-router-dom";
 
 const ProtectedRoute = ({ children, allowedRoles = [], useOutlet = false }) => {
     const isAuthenticated = localStorage.getItem("authToken");
@@ -18,9 +18,13 @@ const ProtectedRoute = ({ children, allowedRoles = [], useOutlet = false }) => {
         allowedRolesLower.includes(userRole)
     );
 
-    return (
-        <div></div>
-    )
+    if (isAuthorized) {
+        // Optinally render children or an Outlet based on useOutlet flag
+        return useOutlet ? <Outlet /> : children;
+    } else {
+        // Redirect to a default or unauthorized access page if the user doesn't have an allowed role
+        return <Navigate to='/unauthorized' state={{ from: location }} replace />
+    }
 }
 
 export default ProtectedRoute;
