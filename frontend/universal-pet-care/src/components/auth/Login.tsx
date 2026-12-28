@@ -2,12 +2,16 @@ import React, { useState } from "react";
 import { Button, Card, Col, Container, Form, InputGroup, Row } from "react-bootstrap";
 import { BsLockFill, BsPersonFill } from "react-icons/bs";
 import { Link } from "react-router-dom";
+import UseMessageAlerts from "../hooks/UseMessageAlerts";
 
 const Login = () => {
     const [credentials, setCredentials] = useState({
         email: "",
         password: "",
     })
+
+    const { errorMessage, setErrorMessage, showErrorAlert, setShowErrorAlert } =
+    UseMessageAlerts();
 
     const handleInputChange = (e) => {
         const { name, value } = e.target;
@@ -16,6 +20,16 @@ const Login = () => {
             [name]: value,
         }))
     }
+
+    const handleLogin = async (e) => {
+        e.preventDefault()
+        if (!credentials.email || !credentials.password) {
+            setErrorMessage("Please, enter a valid username and password");
+            setShowErrorAlert(true);
+            return;
+        }
+    }
+
     return (
         <Container className="mt-5">
             <Row className="justify-content-center">
