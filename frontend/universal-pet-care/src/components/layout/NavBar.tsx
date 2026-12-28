@@ -1,14 +1,17 @@
 import React from "react";
 import { Container, Nav, Navbar, NavDropdown } from "react-bootstrap";
 import { Link, useParams } from "react-router-dom";
+import { logout } from "../auth/AuthService";
 
 const NavBar = () => {
     const isLoggedIn = localStorage.getItem("authToken");
     const userRoles = localStorage.getItem("userRoles") || [];
     const userId = localStorage.getItem("userId") || "";
 
+    const handleLogout = () => {
+        logout();
+    }
 
-    const { userId } = useParams();
     return (
         <Navbar expand='lg' sticky='top' className='nav-bg'>
             <Container>
@@ -54,7 +57,7 @@ const NavBar = () => {
                                 )}
 
                                 <NavDropdown.Divider />
-                                <NavDropdown.Item to={"/logout"} as={Link}>
+                                <NavDropdown.Item to={"#"} onClick={handleLogout}>
                                     Logout
                                 </NavDropdown.Item>
                             </React.Fragment>
