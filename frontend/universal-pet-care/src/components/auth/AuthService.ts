@@ -17,3 +17,10 @@ export const loginUser = async (email, password) => {
         throw error
     }
 }
+
+export const logout = () => {
+    localStorage.removeItem("authToken");
+    localStorage.removeItem("userId");
+    localStorage.removeItem("userRoles");
+    window.location.href = "/";
+}
