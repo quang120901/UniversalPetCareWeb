@@ -36,7 +36,7 @@ public class RoleService implements IRoleService {
     }
 
     @Override
-    public Collection<Role> setUserRoles(List<String> roles) {
+    public Collection<Role> setUserRole(List<String> roles) {
         return roles.stream().map(roleName ->
                 roleRepository.findByName("ROLE_"+roleName)).toList();   
     }
