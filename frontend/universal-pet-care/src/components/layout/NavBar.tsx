@@ -43,14 +43,16 @@ const NavBar = () => {
                             ) : (
                                 <React.Fragment>
                                     <NavDropdown.Divider />
-                                    <NavDropdown.Item to={"/user-dashboard/${userId}/my-dashboard"} as={Link}>
+                                    <NavDropdown.Item to={`/user-dashboard/${userId}/my-dashboard`} as={Link}>
                                         My Dashboard
                                     </NavDropdown.Item>
 
                                 {userRoles.includes("ROLE_ADMIN") && (
                                     <React.Fragment>
                                         <NavDropdown.Divider />
-                                        <NavDropdown.Item to={"/admin-dashboard"} as={Link}>
+                                        <NavDropdown.Item 
+                                            to={`/admin-dashboard/${userId}/admin-dashboard`} 
+                                            as={Link}>
                                             Admin Dashboard
                                         </NavDropdown.Item>
                                     </React.Fragment>
