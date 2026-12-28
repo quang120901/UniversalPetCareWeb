@@ -171,6 +171,15 @@ public class AppointmentService implements IAppointmentService {
         return appointmentStatus.toString().replace("_", "-").toLowerCase();
     }
 
+    @Override
+    public List<Long> getAppointmentIds() {
+        List<Appointment> appointments = appointmentRepository.findAll();
+        return appointments.stream()
+                .map(Appointment::getId)
+                .collect(Collectors.toList());
+    }
+
+    @Override
     public void setAppointmentStatus(Long appointmentId) {
         Appointment appointment = getAppointmentById(appointmentId);
         LocalDate currentDate = LocalDate.now();
