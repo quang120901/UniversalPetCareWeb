@@ -70,7 +70,7 @@ public class User {
                referencedColumnName = "id"))
     private Collection<Role> roles = new HashSet<>();
 
-    @OneToMany(mappedBy = "user", cascade = CascadeType.REMOVE, orphanRemoval = true)
+    @OneToMany(mappedBy = "user", cascade = CascadeType.REMOVE)
     private List<VerificationToken> verificationTokens = new ArrayList<>();
 
     public void removeUserPhoto(){
