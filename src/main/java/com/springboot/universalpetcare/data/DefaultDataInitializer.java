@@ -70,6 +70,7 @@ public class DefaultDataInitializer implements ApplicationListener<ApplicationRe
     }
 
     private void createDefaultPatientIfNotExits() {
+        Role patientRole = roleService.getRoleByName("ROLE_PATIENT");
         for(int i = 1; i<=10; i++) {
             String defaultEmail = "pat"+i+"@gmail.com";
             if(userRepository.existsByEmail(defaultEmail)) {
@@ -81,8 +82,8 @@ public class DefaultDataInitializer implements ApplicationListener<ApplicationRe
             pat.setGender("Not Specified");
             pat.setPhoneNumber("1234567890");
             pat.setEmail(defaultEmail);
-            pat.setPassword("password" + i);
-            pat.setUserType("PATIENT");
+            pat.setPassword(passwordEncoder.encode("password"+i));
+            pat.setRoles(new HashSet<>(Collections.singletonList(patientRole)));
             Patient  thePatient = patientRepository.save(pat);
             thePatient.setEnabled(true);
             System.out.println("Default vet user " + i + " created successfully.");
@@ -102,7 +103,7 @@ public class DefaultDataInitializer implements ApplicationListener<ApplicationRe
         admin.setGender("Female");
         admin.setPhoneNumber("222222222");
         admin.setEmail(defaultAdminEmail);
-        admin.setPassword("00220033");
+        admin.setPassword(passwordEncoder.encode("00220033"));
         admin.setUserType("ADMIN");
         admin.setRoles(new HashSet<>(Collections.singletonList(adminRole)));
 
