@@ -8,3 +8,12 @@ export const verifyEmail = async (token) => {
         throw error;
     }
 }
+
+export const loginUser = async (email, password) => {
+    try {
+        const response = await api.post("/auth/login", { email, password });
+        return response.data.data;
+    } catch (error) {
+        throw error
+    }
+}
