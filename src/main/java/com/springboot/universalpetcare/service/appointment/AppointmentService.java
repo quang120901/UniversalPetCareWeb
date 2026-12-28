@@ -192,10 +192,17 @@ public class AppointmentService implements IAppointmentService {
                 if (currentDate.isBefore(appointment.getAppointmentDate()) &&
                         currentTime.isAfter(appointment.getAppointmentTime())
                         && !currentTime.isAfter(appointmentEndTime)) {
-
                     // Change to include the end time as part of ON_GOING status
                     appointment.setStatus(AppointmentStatus.ON_GOING);
+                }
+                break;
 
+            case ON_GOING:
+                if (currentDate.isAfter(appointment.getAppointmentDate()) ||
+                        (currentDate.equals(appointment.getAppointmentDate())
+                        && !currentTime.isBefore(appointmentEndTime))) {
+                    // Change to mark as COMPLETED when current time is not before the end time
+                    appointment.setStatus(AppointmentStatus.COMPLETED);
                 }
                 break;
 
