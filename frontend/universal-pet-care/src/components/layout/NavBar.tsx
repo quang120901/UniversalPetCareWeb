@@ -3,8 +3,8 @@ import { Container, Nav, Navbar, NavDropdown } from "react-bootstrap";
 import { Link, useParams } from "react-router-dom";
 
 const NavBar = () => {
-    const isLoggedIn = localStorage.getItem("authToken")
-    const userRoles = localStorage.getItem("userRoles")
+    const isLoggedIn = localStorage.getItem("authToken");
+    const userRoles = localStorage.getItem("userRoles") || [];
     const { userId } = useParams();
 
     return (
