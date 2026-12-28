@@ -1,5 +1,8 @@
 package com.springboot.universalpetcare.data;
 
+import com.springboot.universalpetcare.repository.RoleRepository;
+
+import java.util.HashSet;
 import java.util.Set;
 
 import org.springframework.boot.context.event.ApplicationReadyEvent;
@@ -7,6 +10,7 @@ import org.springframework.context.ApplicationListener;
 import org.springframework.stereotype.Component;
 
 import com.springboot.universalpetcare.model.Patient;
+import com.springboot.universalpetcare.model.Role;
 import com.springboot.universalpetcare.model.Veterinarian;
 import com.springboot.universalpetcare.repository.PatientRepository;
 import com.springboot.universalpetcare.repository.UserRepository;
@@ -17,12 +21,20 @@ import lombok.RequiredArgsConstructor;
 @Component
 @RequiredArgsConstructor
 public class DefaultDataInitializer implements ApplicationListener<ApplicationReadyEvent> {
+    private final RoleRepository roleRepository;
     private final UserRepository userRepository;
     private final VeterinarianRepository veterinarianRepository;
     private final PatientRepository patientRepository;
 
+    DefaultDataInitializer(RoleRepository roleRepository) {
+        this.roleRepository = roleRepository;
+    }
+
     @Override
     public void onApplicationEvent(ApplicationReadyEvent event) {
+        Set<String> defaultRoles = Set.of("ROLE_ADMIN", "ROLE_PATIENT", "ROLE_VET");
+        createDefaultRoleIfNotExits(defaultRoles);
+
         createDefaultVetIfNotExits();
         createDefaultPatientIfNotExits();
     }
@@ -70,6 +82,8 @@ public class DefaultDataInitializer implements ApplicationListener<ApplicationRe
     }
 
     private void createDefaultRoleIfNotExits(Set<String> roles) {
-        roles.stream().
+        roles.stream()
+                .filter(role -> roleRepository.findByName(role).isEmpty())
+                .map(Role :: new).forEach(roleRepository::save);
     }
 }
