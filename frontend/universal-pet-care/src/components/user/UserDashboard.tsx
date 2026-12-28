@@ -31,7 +31,8 @@ const UserDashboard = () => {
     setShowErrorAlert,
   } = UseMessageAlerts();
                     
-    const { userId } = useParams();
+    // const { userId } = useParams();
+    const userId = localStorage.getItem("userId");
 
     useEffect(() => {
         const getUser = async () => {
