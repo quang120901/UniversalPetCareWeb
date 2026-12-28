@@ -13,6 +13,7 @@ const Login = () => {
     const { errorMessage, setErrorMessage, showErrorAlert, setShowErrorAlert } =
     UseMessageAlerts();
     const navigate = useNavigate();
+    const from = location.state?.from?.pathname || "/";
 
     const handleInputChange = (e) => {
         const { name, value } = e.target;
@@ -32,11 +33,17 @@ const Login = () => {
         try {
             const data = await loginUser(credentials.email, credentials.password);
             localStorage.setItem("authToken", data.token);
+            clearLoginForm();
             navigate(from, { replace : true })
         } catch (error) {
             setErrorMessage(error.response.data.message);
             setShowErrorAlert(true);
         }
+    }
+
+    const clearLoginForm = () => {
+        setCredentials({ email: "", password: "" })
+        setShowErrorAlert(false);
     }
 
 
