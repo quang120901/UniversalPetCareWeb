@@ -17,6 +17,7 @@ import UserDashboard from "./components/user/UserDashboard";
 import UserUpdate from "./components/user/UserUpdate";
 import AdminDashboard from "./components/admin/AdminDashboard";
 import EmailVerification from "./components/auth/EmailVerification";
+import ProtectedRoute from "./components/auth/ProtectedRoute";
 
 function App() {
   const router = createBrowserRouter(
