@@ -64,8 +64,8 @@ const Login = () => {
                 <Col sm={6}>
                     <Card>
                         <Card.Body>
-                            <Card.Title className="text-center mb-4"></Card.Title>
-                            <Form>
+                            <Card.Title className="text-center mb-4">Login</Card.Title>
+                            <Form onSubmit={handleLogin}>
                                 <Form.Group className="mb-3" controlId="username">
                                     <Form.Label>Username</Form.Label>
                                     <InputGroup>
