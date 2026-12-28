@@ -48,7 +48,7 @@ const BookAppointment = () => {
   } = UseMessageAlerts();
 
   const { recipientId } = useParams();
-  const senderId = 3;
+  const senderId = localStorage.getItem("userId");
 
   const handleDateChange = (date) => {
     setFormData((prevState) => ({
