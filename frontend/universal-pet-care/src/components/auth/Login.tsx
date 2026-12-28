@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { Button, Card, Col, Container, Form, InputGroup, Row } from "react-bootstrap";
 import { BsLockFill, BsPersonFill } from "react-icons/bs";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import UseMessageAlerts from "../hooks/UseMessageAlerts";
 
 const Login = () => {
@@ -13,6 +13,8 @@ const Login = () => {
     const { errorMessage, setErrorMessage, showErrorAlert, setShowErrorAlert } =
     UseMessageAlerts();
     const navigate = useNavigate();
+    const location = useLocation();
+
     const from = location.state?.from?.pathname || "/";
 
     const handleInputChange = (e) => {
