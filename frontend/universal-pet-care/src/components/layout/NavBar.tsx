@@ -42,22 +42,22 @@ const NavBar = () => {
                                         My Dashboard
                                     </NavDropdown.Item>
 
-                                    {userRoles.includes("ROLE_ADMIN") && (
-                                        <React.Fragment>       
-                                            <NavDropdown.Divider />
-                                            <NavDropdown.Item to={"/admin-dashboard"} as={Link}>
-                                                Admin Dashboard
-                                            </NavDropdown.Item>   <React.Fragment />
-                              
-                                    )}
+                                {userRoles.includes("ROLE_ADMIN") && (
+                                    <React.Fragment>
+                                        <NavDropdown.Divider />
+                                        <NavDropdown.Item to={"/admin-dashboard"} as={Link}>
+                                            Admin Dashboard
+                                        </NavDropdown.Item>
+                                    </React.Fragment>
+                                )}
 
-                                            <NavDropdown.Divider />
-                                            <NavDropdown.Item to={"/logout"} as={Link}>
-                                                Logout
-                                            </NavDropdown.Item>
-                                        </React.Fragment>
-                                    )}
-                                </NavDropdown>
+                                <NavDropdown.Divider />
+                                <NavDropdown.Item to={"/logout"} as={Link}>
+                                    Logout
+                                </NavDropdown.Item>
+                            </React.Fragment>
+                            )}
+                        </NavDropdown>
                     </Nav>
                 </Navbar.Collapse>
             </Container>
