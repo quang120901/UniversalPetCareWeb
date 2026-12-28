@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { Bar, BarChart, Legend, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
+import NoDataAvailable from "../common/NoDataAvailable";
 
 const RegistrationChart = () => {
     const [userData, setUserData] = useState([]);
@@ -31,19 +32,22 @@ const RegistrationChart = () => {
 
     return (
         <section>
-            <React.Fragment>
-               <ResponsiveContainer width={"60%"} height={400}>
-                <h5 className="chart-title mb-5">Users Registration Overview</h5>
-                <BarChart data={userData}>
-                    <XAxis dataKey='name' angle={-50} textAnchor="end" height={70} />
-                    <YAxis />
-                    <Tooltip />
-                    <Legend />
-                    <Bar dataKey={"Veterinarians"} fill='#2f6a32'/>
-                    <Bar dataKey={"Patients"} fill='#d26161'/>
-                </BarChart>
-                </ResponsiveContainer>             
-            </React.Fragment>
+            {userData && userData.length > 0 ? (
+                <React.Fragment>
+                    {" "}
+                <ResponsiveContainer width={"60%"} height={400}>
+                    <h5 className="chart-title mb-5">Users Registration Overview</h5>
+                    <BarChart data={userData}>
+                        <XAxis dataKey='name' angle={-50} textAnchor="end" height={70} />
+                        <YAxis />
+                        <Tooltip />
+                        <Legend />
+                        <Bar dataKey={"Veterinarians"} fill='#2f6a32'/>
+                        <Bar dataKey={"Patients"} fill='#d26161'/>
+                    </BarChart>
+                    </ResponsiveContainer>             
+                </React.Fragment>
+            ) : (<NoDataAvailable dataType={" user registration data "} message={errorMessage} />)}
 
         </section>
 
