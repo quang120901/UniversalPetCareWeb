@@ -3,6 +3,7 @@ import { Button, Card, Col, Container, Form, InputGroup, Row } from "react-boots
 import { BsLockFill, BsPersonFill } from "react-icons/bs";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import UseMessageAlerts from "../hooks/UseMessageAlerts";
+import { loginUser } from "./AuthService";
 
 const Login = () => {
     const [credentials, setCredentials] = useState({
