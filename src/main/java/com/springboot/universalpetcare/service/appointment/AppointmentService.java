@@ -206,8 +206,15 @@ public class AppointmentService implements IAppointmentService {
                 }
                 break;
 
-            default:
+            case WAITING_FOR_APPROVAL:
+                if (currentDate.isAfter(appointment.getAppointmentDate()) ||
+                        (currentDate.equals(appointment.getAppointmentDate())
+                        && currentTime.isAfter(appointment.getAppointmentTime()))) {
+                    // Adjusted to change status to NOT_APPROVED if current time is past the appointment time
+                    appointment.setStatus(AppointmentStatus.NOT_APPROVED);
+                }
                 break;
         }
+        appointmentRepository.save(appointment);
     }
 }
