@@ -31,12 +31,12 @@ const VeterinarianListing = () => {
     } else if (Array.isArray(veterinarians) && veterinarians.length > 0) {
       setVeterinarians(veterinarians);
     } else {
-       setVeterinarians([]);
+      setVeterinarians([]);
     }
-   
+
   };
 
-  
+
 
   if (veterinarians.length === 0) {
     return <p>No veterinarians found at this tiime</p>;
@@ -45,29 +45,29 @@ const VeterinarianListing = () => {
   return (
     <Container>
       {veterinarians && veterinarians.length > 0 ? (
-  <React.Fragment>
-  <Row className='justify-content-center'>
-        <h2 className='text-center mb-4 mt-4'>Meet Our Veterinarians</h2>
-      </Row>
+        <React.Fragment>
+          <Row className='justify-content-center'>
+            <h2 className='text-center mb-4 mt-4'>Meet Our Veterinarians</h2>
+          </Row>
 
-      <Row className='justify-content-center'>
-        <Col md={4}>
-          <VeterinarianSearch onSearchResult={handleSearchResult} />
-        </Col>
-        <Col md={7}>
-          {veterinarians.map((vet, index) => (
-            <VeterinarianCard key={index} vet={vet} />
-          ))}
-        </Col>
-      </Row>
-      </React.Fragment>
+          <Row className='justify-content-center'>
+            <Col md={4}>
+              <VeterinarianSearch onSearchResult={handleSearchResult} />
+            </Col>
+            <Col md={7}>
+              {veterinarians.map((vet, index) => (
+                <VeterinarianCard key={index} vet={vet} />
+              ))}
+            </Col>
+          </Row>
+        </React.Fragment>
       ) : (
-        <NoDataAvailable 
-        dataType={" veterinarians data "}
-        message={errorMessage}/>
+        <NoDataAvailable
+          dataType={" veterinarians data "}
+          message={errorMessage} />
       )}
-    
-    
+
+
     </Container>
   );
 };
