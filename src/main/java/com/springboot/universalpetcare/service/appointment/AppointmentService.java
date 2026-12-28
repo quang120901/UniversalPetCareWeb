@@ -40,8 +40,6 @@ public class AppointmentService implements IAppointmentService {
     private final EntityConverter<Appointment, AppointmentDto> entityConverter;
     private final EntityConverter<Pet, PetDto> petEntityConverter;
 
-
-
     @Transactional
     @Override
     public Appointment createAppointment(BookAppointmentRequest request, Long senderId, Long recipientId) {
@@ -115,29 +113,32 @@ public class AppointmentService implements IAppointmentService {
                 }).toList();
     }
 
-    @Override 
+    @Override
     public Appointment cancelAppointment(Long appointmentId) {
         return appointmentRepository.findById(appointmentId)
                 .filter(appointment -> appointment.getStatus().equals(AppointmentStatus.WAITING_FOR_APPROVAL))
-                .map(appointment -> {appointment.setStatus(AppointmentStatus.CANCELLED);
+                .map(appointment -> {
+                    appointment.setStatus(AppointmentStatus.CANCELLED);
                     return appointmentRepository.saveAndFlush(appointment);
                 }).orElseThrow(() -> new IllegalStateException(FeedBackMessage.APPOINTMENT_UPDATE_NOT_ALLOWED));
     }
 
-    @Override 
+    @Override
     public Appointment approveAppointment(Long appointmentId) {
         return appointmentRepository.findById(appointmentId)
                 .filter(appointment -> appointment.getStatus().equals(AppointmentStatus.WAITING_FOR_APPROVAL))
-                .map(appointment -> {appointment.setStatus(AppointmentStatus.APPROVED);
+                .map(appointment -> {
+                    appointment.setStatus(AppointmentStatus.APPROVED);
                     return appointmentRepository.saveAndFlush(appointment);
                 }).orElseThrow(() -> new IllegalStateException(FeedBackMessage.OPERATION_NOT_ALLOWED));
     }
 
-    @Override 
+    @Override
     public Appointment declineAppointment(Long appointmentId) {
         return appointmentRepository.findById(appointmentId)
                 .filter(appointment -> appointment.getStatus().equals(AppointmentStatus.WAITING_FOR_APPROVAL))
-                .map(appointment -> {appointment.setStatus(AppointmentStatus.NOT_APPROVED);
+                .map(appointment -> {
+                    appointment.setStatus(AppointmentStatus.NOT_APPROVED);
                     return appointmentRepository.saveAndFlush(appointment);
                 }).orElseThrow(() -> new IllegalStateException(FeedBackMessage.OPERATION_NOT_ALLOWED));
     }
@@ -176,16 +177,28 @@ public class AppointmentService implements IAppointmentService {
         LocalTime currentTime = LocalTime.now();
         LocalTime appointmentEndTime = appointment.getAppointmentTime()
                 .plusMinutes(2).truncatedTo(ChronoUnit.MINUTES);
-        
+
         switch (appointment.getStatus()) {
             case APPROVED:
-                if(currentDate.isBefore(appointment.getAppointmentDate()) ||
-                        (currentDate.equals(appointment.getAppointmentDate()) && currentTime.isBefore(appointment.getAppointmentTime()))) {
-                            appointment.setStatus(AppointmentStatus.UP_COMING);
-                            // If already UP_COMING, no change needed.
-                        }
+                if (currentDate.isBefore(appointment.getAppointmentDate()) ||
+                        (currentDate.equals(appointment.getAppointmentDate())
+                                && currentTime.isBefore(appointment.getAppointmentTime()))) {
+                    appointment.setStatus(AppointmentStatus.UP_COMING);
+                    // If already UP_COMING, no change needed.
+                }
                 break;
-        
+
+            case UP_COMING:
+                if (currentDate.isBefore(appointment.getAppointmentDate()) &&
+                        currentTime.isAfter(appointment.getAppointmentTime())
+                        && !currentTime.isAfter(appointmentEndTime)) {
+
+                    // Change to include the end time as part of ON_GOING status
+                    appointment.setStatus(AppointmentStatus.ON_GOING);
+
+                }
+                break;
+
             default:
                 break;
         }
