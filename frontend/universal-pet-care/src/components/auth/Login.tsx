@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { Button, Card, Col, Container, Form, InputGroup, Row } from "react-bootstrap";
 import { BsLockFill, BsPersonFill } from "react-icons/bs";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import UseMessageAlerts from "../hooks/UseMessageAlerts";
 
 const Login = () => {
@@ -12,6 +12,7 @@ const Login = () => {
 
     const { errorMessage, setErrorMessage, showErrorAlert, setShowErrorAlert } =
     UseMessageAlerts();
+    const navigate = useNavigate();
 
     const handleInputChange = (e) => {
         const { name, value } = e.target;
@@ -28,7 +29,17 @@ const Login = () => {
             setShowErrorAlert(true);
             return;
         }
+        try {
+            const data = await loginUser(credentials.email, credentials.password);
+            localStorage.setItem("authToken", data.token);
+            navigate(from, { replace : true })
+        } catch (error) {
+            setErrorMessage(error.response.data.message);
+            setShowErrorAlert(true);
+        }
     }
+
+
 
     return (
         <Container className="mt-5">
