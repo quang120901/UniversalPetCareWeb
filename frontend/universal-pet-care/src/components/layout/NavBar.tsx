@@ -3,7 +3,8 @@ import { Container, Nav, Navbar, NavDropdown } from "react-bootstrap";
 import { Link, useParams } from "react-router-dom";
 
 const NavBar = () => {
-    const {userId} = useParams();
+    const isLoggedIn = localStorage.getItem("authToken")
+    const { userId } = useParams();
 
     return (
         <Navbar expand='lg' sticky='top' className='nav-bg'>
@@ -23,25 +24,32 @@ const NavBar = () => {
                     </Nav>
                     <Nav>
                         <NavDropdown title='Account' id='basic-nav-dropdown'>
-                            <NavDropdown.Item to={"/register-user"} as={Link}>
-                                Register
-                            </NavDropdown.Item>
-                            <NavDropdown.Divider />
-                            <NavDropdown.Item to={"/login"} as={Link}>
-                                Login
-                            </NavDropdown.Item>
-                            <NavDropdown.Divider />
-                            <NavDropdown.Item to={"/user-dashboard/${userId}/my-dashboard"} as={Link}>
-                                My Dashboard
-                            </NavDropdown.Item>
-                            <NavDropdown.Divider />
-                            <NavDropdown.Item to={"/admin-dashboard"} as={Link}>
-                                Admin Dashboard
-                            </NavDropdown.Item>
-                            <NavDropdown.Divider />
-                            <NavDropdown.Item to={"/logout"} as={Link}>
-                                Logout
-                            </NavDropdown.Item>
+                            {!isLoggedIn ? (
+                                <React.Fragment>
+                                    <NavDropdown.Item to={"/register-user"} as={Link}>
+                                        Register
+                                    </NavDropdown.Item>
+                                    <NavDropdown.Divider />
+                                    <NavDropdown.Item to={"/login"} as={Link}>
+                                        Login
+                                    </NavDropdown.Item>
+                                </React.Fragment>
+                            ) : (
+                                <React.Fragment>
+                                    <NavDropdown.Divider />
+                                    <NavDropdown.Item to={"/user-dashboard/${userId}/my-dashboard"} as={Link}>
+                                        My Dashboard
+                                    </NavDropdown.Item>
+                                    <NavDropdown.Divider />
+                                    <NavDropdown.Item to={"/admin-dashboard"} as={Link}>
+                                        Admin Dashboard
+                                    </NavDropdown.Item>
+                                    <NavDropdown.Divider />
+                                    <NavDropdown.Item to={"/logout"} as={Link}>
+                                        Logout
+                                    </NavDropdown.Item>
+                                </React.Fragment>
+                            )}
                         </NavDropdown>
                     </Nav>
                 </Navbar.Collapse>
