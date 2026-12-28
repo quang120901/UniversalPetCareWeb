@@ -176,5 +176,18 @@ public class AppointmentService implements IAppointmentService {
         LocalTime currentTime = LocalTime.now();
         LocalTime appointmentEndTime = appointment.getAppointmentTime()
                 .plusMinutes(2).truncatedTo(ChronoUnit.MINUTES);
+        
+        switch (appointment.getStatus()) {
+            case APPROVED:
+                if(currentDate.isBefore(appointment.getAppointmentDate()) ||
+                        (currentDate.equals(appointment.getAppointmentDate()) && currentTime.isBefore(appointment.getAppointmentTime()))) {
+                            appointment.setStatus(AppointmentStatus.UP_COMING);
+                            // If already UP_COMING, no change needed.
+                        }
+                break;
+        
+            default:
+                break;
+        }
     }
 }
