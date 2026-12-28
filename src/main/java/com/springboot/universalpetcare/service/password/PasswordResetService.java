@@ -7,6 +7,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import com.springboot.universalpetcare.model.User;
+import com.springboot.universalpetcare.model.VerificationToken;
 import com.springboot.universalpetcare.repository.UserRepository;
 import com.springboot.universalpetcare.repository.VerificationTokenRepository;
 import com.springboot.universalpetcare.service.token.VerificationTokenService;
@@ -24,8 +25,7 @@ public class PasswordResetService implements IPasswordResetService{
 
     @Override
     public Optional<User> findUserByPasswordResetToken(String token) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'findUserByPasswordResetToken'");
+        return tokenRepository.findByToken(token).map(VerificationToken::getUser);
     }
 
     @Override
