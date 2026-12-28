@@ -1,5 +1,7 @@
 package com.springboot.universalpetcare.data;
 
+import java.util.Set;
+
 import org.springframework.boot.context.event.ApplicationReadyEvent;
 import org.springframework.context.ApplicationListener;
 import org.springframework.stereotype.Component;
@@ -27,7 +29,7 @@ public class DefaultDataInitializer implements ApplicationListener<ApplicationRe
 
 
     private void createDefaultVetIfNotExits() {
-        for(int i = 1; i<=30; i++) {
+        for(int i = 1; i<=10; i++) {
             String defaultEmail = "vet"+i+"@gmail.com";
             if(userRepository.existsByEmail(defaultEmail)) {
                 continue;
@@ -48,7 +50,7 @@ public class DefaultDataInitializer implements ApplicationListener<ApplicationRe
     }
 
     private void createDefaultPatientIfNotExits() {
-        for(int i = 1; i<=30; i++) {
+        for(int i = 1; i<=10; i++) {
             String defaultEmail = "pat"+i+"@gmail.com";
             if(userRepository.existsByEmail(defaultEmail)) {
                 continue;
@@ -65,5 +67,9 @@ public class DefaultDataInitializer implements ApplicationListener<ApplicationRe
             thePatient.setEnabled(true);
             System.out.println("Default vet user " + i + " created successfully.");
         }
+    }
+
+    private void createDefaultRoleIfNotExits(Set<String> roles) {
+        roles.stream().
     }
 }
