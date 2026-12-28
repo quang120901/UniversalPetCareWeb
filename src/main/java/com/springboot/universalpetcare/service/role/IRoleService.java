@@ -6,7 +6,7 @@ import java.util.List;
 import com.springboot.universalpetcare.model.Role;
 
 public interface IRoleService {
-    List<Role> getRoles();
+    List<Role> getAllRoles();
     Role getRoleById(Long id);
     Role getRoleByName(String roleName);
     void saveRole(Role role);
