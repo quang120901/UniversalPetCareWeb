@@ -32,14 +32,13 @@ public class RoleService implements IRoleService {
 
     @Override
     public void saveRole(Role role) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'saveRole'");
+        roleRepository.save(role);
     }
 
     @Override
     public Collection<Role> setUserRoles(List<String> roles) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'setUserRoles'");
+        return roles.stream().map(roleName ->
+                roleRepository.findByName("ROLE_"+roleName)).toList();   
     }
     
 }
