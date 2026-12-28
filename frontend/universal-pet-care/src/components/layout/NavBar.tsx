@@ -4,6 +4,7 @@ import { Link, useParams } from "react-router-dom";
 
 const NavBar = () => {
     const isLoggedIn = localStorage.getItem("authToken")
+    const userRoles = localStorage.getItem("userRoles")
     const { userId } = useParams();
 
     return (
@@ -40,17 +41,23 @@ const NavBar = () => {
                                     <NavDropdown.Item to={"/user-dashboard/${userId}/my-dashboard"} as={Link}>
                                         My Dashboard
                                     </NavDropdown.Item>
-                                    <NavDropdown.Divider />
-                                    <NavDropdown.Item to={"/admin-dashboard"} as={Link}>
-                                        Admin Dashboard
-                                    </NavDropdown.Item>
-                                    <NavDropdown.Divider />
-                                    <NavDropdown.Item to={"/logout"} as={Link}>
-                                        Logout
-                                    </NavDropdown.Item>
-                                </React.Fragment>
-                            )}
-                        </NavDropdown>
+
+                                    {userRoles.includes("ROLE_ADMIN") && (
+                                        <React.Fragment>       
+                                            <NavDropdown.Divider />
+                                            <NavDropdown.Item to={"/admin-dashboard"} as={Link}>
+                                                Admin Dashboard
+                                            </NavDropdown.Item>   <React.Fragment />
+                              
+                                    )}
+
+                                            <NavDropdown.Divider />
+                                            <NavDropdown.Item to={"/logout"} as={Link}>
+                                                Logout
+                                            </NavDropdown.Item>
+                                        </React.Fragment>
+                                    )}
+                                </NavDropdown>
                     </Nav>
                 </Navbar.Collapse>
             </Container>
