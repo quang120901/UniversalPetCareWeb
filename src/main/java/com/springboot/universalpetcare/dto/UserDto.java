@@ -2,6 +2,7 @@ package com.springboot.universalpetcare.dto;
 
 import java.time.LocalDate;
 import java.util.List;
+import java.util.Set;
 
 import lombok.Data;
 
@@ -22,8 +23,6 @@ public class UserDto {
     private long photoId;
     private byte[] photo;
     private double averageRating;
-    public void setTotalReviewers(Long totalReviewer) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'setTotalReviewers'");
-    }
+    private Set<String> roles;
+    private Long totalReviewers;
 }
