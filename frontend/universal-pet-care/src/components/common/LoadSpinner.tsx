@@ -1,8 +1,13 @@
 import React from "react";
+import { Spinner } from "react-bootstrap";
 
-const LoadSpinner = () => {
+const LoadSpinner = ({variant = "success"}) => {
     return (
-        <div></div>
+        <div
+            className="d-flex justify-content-center align-items-center mt-5"
+            style={{ height: "100%" }}>
+            <Spinner animation="border" variant={variant}/>
+        </div>
     )
 }
 
