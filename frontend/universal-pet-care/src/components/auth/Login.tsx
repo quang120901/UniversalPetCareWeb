@@ -4,6 +4,7 @@ import { BsLockFill, BsPersonFill } from "react-icons/bs";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import UseMessageAlerts from "../hooks/UseMessageAlerts";
 import { loginUser } from "./AuthService";
+import AlertMessage from "../common/AlertMessage";
 
 const Login = () => {
     const [credentials, setCredentials] = useState({
@@ -63,6 +64,10 @@ const Login = () => {
             <Row className="justify-content-center">
                 <Col sm={6}>
                     <Card>
+                        {showErrorAlert && (
+                            <AlertMessage type={"danger"} message={errorMessage} />
+                        )}
+
                         <Card.Body>
                             <Card.Title className="text-center mb-4">Login</Card.Title>
                             <Form onSubmit={handleLogin}>
