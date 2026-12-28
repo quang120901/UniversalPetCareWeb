@@ -31,7 +31,7 @@ public class AppointmentStatusUpdater {
      * hour, every day of the month, every month, and every day of the week.
      */
 
-    @Scheduled(cron = "0 0/5 * 1/1 * ?")
+    @Scheduled(cron = "0 0/2 * 1/1 * ?")
     public void automateAppointmentStatusUpdate() {
         List<Long> appointmentIds = appointmentService.getAppointmentIds();
         for (Long appointmentId : appointmentIds) {
