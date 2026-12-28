@@ -17,20 +17,17 @@ public class RoleService implements IRoleService {
 
     @Override
     public List<Role> getAllRoles() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'getAllRoles'");
+        return roleRepository.findAll();
     }
 
     @Override
     public Role getRoleById(Long id) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'getRoleById'");
+        return roleRepository.findById(id).orElse(null);
     }
 
     @Override
     public Role getRoleByName(String roleName) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'getRoleByName'");
+        return roleRepository.findByName(roleName);
     }
 
     @Override
